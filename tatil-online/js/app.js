@@ -200,3 +200,75 @@ document.addEventListener('DOMContentLoaded', () => {
   renderTeachers();
   renderKitobxonlik();
 });
+// ===== YANGI: VAZIFALAR =====
+function renderTasks() {
+  const list = document.getElementById('taskList');
+  const clsSelect = document.getElementById('taskClass');
+  if (!list) return;
+
+  const classes = getClasses();
+  if (clsSelect) {
+    clsSelect.innerHTML = `<option value="">Barcha sinflar</option>` +
+      classes.map(c => `<option value="${c}">${c}</option>`).join('');
+  }
+
+  function draw() {
+    const cls = clsSelect ? clsSelect.value : '';
+    let arr = [...TASKS];
+    if (cls) arr = arr.filter(t => t.class === cls);
+    arr.sort((a,b) => new Date(a.deadline) - new Date(b.deadline));
+    list.innerHTML = arr.length ? arr.map(t => `
+      <div class="task-card">
+        <span class="subject">${t.subject}</span>
+        <h3>${t.title}</h3>
+        <div class="meta">🏫 ${t.class} sinf</div>
+        <div class="desc">${t.desc}</div>
+        <div class="deadline">⏰ Muddat: ${t.deadline}</div>
+      </div>
+    `).join('') : '<p style="color:#64748b">Bu sinf uchun vazifalar yo\'q.</p>';
+  }
+  if (clsSelect) clsSelect.addEventListener('change', draw);
+  draw();
+}
+
+// ===== YANGI: E'LONLAR =====
+function renderNews() {
+  const list = document.getElementById('newsList');
+  if (!list) return;
+  const arr = [...NEWS].sort((a,b) => new Date(b.date) - new Date(a.date));
+  list.innerHTML = arr.map(n => `
+    <div class="news-card">
+      <div class="date">📅 ${n.date}</div>
+      <h3>${n.title}</h3>
+      <p>${n.text}</p>
+    </div>
+  `).join('');
+}
+
+// ===== YANGI: PWA =====
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const btn = document.getElementById('installBtn');
+  if (btn) btn.classList.add('show');
+});
+
+document.addEventListener('click', (e) => {
+  if (e.target.id === 'installBtn' && deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+  }
+});
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(console.error);
+  });
+}
+
+// Sahifa yuklanganda — avvalgi funksiyalarga qo'shib
+document.addEventListener('DOMContentLoaded', () => {
+  renderTasks();
+  renderNews();
+});
