@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tatil Online — 54-maktab</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1e3a8a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -15,6 +19,9 @@
       <a href="pages/oqituvchilar.html">O'qituvchilar</a>
       <a href="pages/reyting.html">Reyting</a>
       <a href="pages/kitobxonlik.html">Kitobxonlik</a>
+      <a href="pages/vazifalar.html">Vazifalar</a>
+      <a href="pages/elonlar.html">E'lonlar</a>
+      <a href="admin.html">Admin</a>
     </nav>
   </header>
 
@@ -52,8 +59,20 @@
         <h3>Kitobxonlik</h3>
         <p>Kitob o'qish musobaqasi va natijalar</p>
       </a>
+      <a href="pages/vazifalar.html" class="card">
+        <div class="icon">📝</div>
+        <h3>Vazifalar</h3>
+        <p>Uy vazifalari — sinflar bo'yicha</p>
+      </a>
+      <a href="pages/elonlar.html" class="card">
+        <div class="icon">💬</div>
+        <h3>E'lonlar</h3>
+        <p>Maktab yangiliklari va xabarlari</p>
+      </a>
     </div>
   </section>
+
+  <button class="install-btn" id="installBtn">📱 Ilovani o'rnatish</button>
 
   <footer>
     <p>© 2024 54-sonli umumiy o'rta ta'lim maktabi — Tatil Online loyihasi</p>
