@@ -1,0 +1,25 @@
+{
+  "name": "Tatil Online — 54-maktab",
+  "short_name": "Tatil Online",
+  "description": "54-sonli umumiy o'rta ta'lim maktabi tatil onlayn ta'lim platformasi",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#1e3a8a",
+  "orientation": "portrait",
+  "lang": "uz",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
