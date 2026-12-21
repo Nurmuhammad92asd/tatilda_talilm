@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Sinf — Tatil Online</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">🏫 54-maktab <span>Tatil Online</span></div>
+    <nav>
+      <a href="../index.html">Bosh sahifa</a>
+      <a href="sinflar.html" class="active">Sinflar</a>
+      <a href="oqituvchilar.html">O'qituvchilar</a>
+      <a href="reyting.html">Reyting</a>
+      <a href="kitobxonlik.html">Kitobxonlik</a>
+    </nav>
+  </header>
+
+  <div class="page-header">
+    <h1 id="classTitle">Sinf</h1>
+    <p><a href="sinflar.html" style="color:#fff;text-decoration:underline">← Barcha sinflar</a></p>
+  </div>
+
+  <div class="container">
+    <div class="stats" id="classStats" style="padding:0 0 20px"></div>
+    <h2 style="margin-bottom:14px;color:#1e3a8a">O'quvchilar ro'yxati</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>F.I.Sh.</th><th>Jinsi</th>
+          <th>Viloyat</th><th>Tuman</th>
+          <th>Ball</th><th>Kitob</th><th>Reestrda</th>
+        </tr>
+      </thead>
+      <tbody id="classStudents"></tbody>
+    </table>
+  </div>
+
+  <footer><p>© 2024 54-maktab — Tatil Online</p></footer>
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>
