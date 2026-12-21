@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin panel — Tatil Online</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1e3a8a">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">🏫 54-maktab <span>Admin panel</span></div>
+    <nav>
+      <a href="index.html">Bosh sahifa</a>
+      <a href="pages/sinflar.html">Sinflar</a>
+      <a href="admin.html" class="active">Admin</a>
+    </nav>
+  </header>
+
+  <!-- LOGIN -->
+  <div class="login-box" id="loginBox" style="display:none">
+    <h2>🔐 Admin kirish</h2>
+    <form id="loginForm">
+      <input type="password" id="adminPass" placeholder="Parolni kiriting" required>
+      <button type="submit">Kirish</button>
+      <div class="login-error" id="loginError"></div>
+    </form>
+    <p style="text-align:center;font-size:12px;color:#64748b;margin-top:14px">
+      Demo parol: <strong>admin123</strong>
+    </p>
+  </div>
+
+  <!-- PANEL -->
+  <div class="container" id="adminPanel" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+      <h1 style="color:#1e3a8a">⚙️ Boshqaruv paneli</h1>
+      <button onclick="logout()" style="padding:8px 16px;background:#dc2626;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:600">Chiqish</button>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="active" data-tab="tab-students">👥 O'quvchilar</button>
+      <button data-tab="tab-tasks">📝 Vazifalar</button>
+      <button data-tab="tab-news">💬 E'lonlar</button>
+    </div>
+
+    <!-- O'QUVCHILAR -->
+    <div class="admin-section active" id="tab-students">
+      <div class="admin-form">
+        <h3>O'quvchi ballarini tahrirlash</h3>
+        <div class="row">
+          <div>
+            <label>Sinf bo'yicha filter</label>
+            <select id="adminClassFilter"></select>
+          </div>
+        </div>
+        <div style="max-height:500px;overflow-y:auto">
+          <table>
+            <thead>
+              <tr><th>F.I.Sh.</th><th>Sinf</th><th>Ball</th><th>Kitob</th><th>Soat</th><th></th></tr>
+            </thead>
+            <tbody id="adminStudents"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- VAZIFALAR -->
+    <div class="admin-section" id="tab-tasks">
+      <div class="admin-form">
+        <h3>➕ Yangi vazifa qo'shish</h3>
+        <form id="taskForm">
+          <div class="row">
+            <div><label>Fan</label><input id="taskSubject" placeholder="Masalan: Matematika" required></div>
+            <div><label>Sinf</label><select id="taskClassSelect"></select></div>
+            <div><label>Muddat</label><input type="date" id="taskDeadline" required></div>
+          </div>
+          <div class="row">
+            <div style="grid-column:1/-1"><label>Sarlavha</label><input id="taskTitle" placeholder="Vazifa nomi" required></div>
+          </div>
+          <div class="row">
+            <div style="grid-column:1/-1"><label>Tavsif</label><textarea id="taskDesc" placeholder="Batafsil ma'lumot"></textarea></div>
+          </div>
+          <button type="submit">Qo'shish</button>
+        </form>
+      </div>
+
+      <div class="admin-form">
+        <h3>📋 Mavjud vazifalar</h3>
+        <table>
+          <thead><tr><th>Fan</th><th>Sinf</th><th>Sarlavha</th><th>Muddat</th><th></th></tr></thead>
+          <tbody id="adminTasks"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- E'LONLAR -->
+    <div class="admin-section" id="tab-news">
+      <div class="admin-form">
+        <h3>➕ Yangi e'lon qo'shish</h3>
+        <form id="newsForm">
+          <div class="row">
+            <div><label>Sana</label><input type="date" id="newsDate" required></div>
+            <div style="grid-column:span 2"><label>Sarlavha</label><input id="newsTitle" placeholder="E'lon sarlavhasi" required></div>
+          </div>
+          <div class="row">
+            <div style="grid-column:1/-1"><label>Matn</label><textarea id="newsText" placeholder="E'lon matni" required></textarea></div>
+          </div>
+          <button type="submit">Qo'shish</button>
+        </form>
+      </div>
+
+      <div class="admin-form">
+        <h3>📰 Mavjud e'lonlar</h3>
+        <table>
+          <thead><tr><th>Sana</th><th>Sarlavha</th><th>Matn</th><th></th></tr></thead>
+          <tbody id="adminNews"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
