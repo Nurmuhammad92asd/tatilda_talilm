@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Reyting — Tatil Online</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">🏫 54-maktab <span>Tatil Online</span></div>
+    <nav>
+      <a href="../index.html">Bosh sahifa</a>
+      <a href="sinflar.html">Sinflar</a>
+      <a href="oqituvchilar.html">O'qituvchilar</a>
+      <a href="reyting.html" class="active">Reyting</a>
+      <a href="kitobxonlik.html">Kitobxonlik</a>
+    </nav>
+  </header>
+
+  <div class="page-header">
+    <h1>🏆 Reyting</h1>
+    <p>Maktab · sinf · o'quvchi reytinglari</p>
+  </div>
+
+  <div class="container">
+    <h2 style="color:#1e3a8a;margin-bottom:14px">🥇 O'quvchilar reytingi (TOP-10)</h2>
+    <div class="filter-bar">
+      <select id="reytingClass"></select>
+    </div>
+    <div class="podium" id="podium"></div>
+    <table>
+      <thead>
+        <tr>
+          <th>O'rin</th><th>F.I.Sh.</th><th>Sinf</th>
+          <th>Jinsi</th><th>Ball</th><th>Kitob</th><th>Onlayn soat</th>
+        </tr>
+      </thead>
+      <tbody id="reytingBody"></tbody>
+    </table>
+
+    <br><br>
+
+    <h2 style="color:#1e3a8a;margin-bottom:14px">🏫 Sinflar reytingi</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>O'rin</th><th>Sinf</th><th>Jami</th>
+          <th>O'g'il</th><th>Qiz</th><th>O'rtacha ball</th>
+        </tr>
+      </thead>
+      <tbody id="classRankBody"></tbody>
+    </table>
+  </div>
+
+  <footer><p>© 2024 54-maktab — Tatil Online</p></footer>
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>
