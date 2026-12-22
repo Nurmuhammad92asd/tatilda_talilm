@@ -1,145 +1,34 @@
 <!DOCTYPE html>
-<html lang="uz">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin panel — Tatil Online</title>
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#1e3a8a">
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <header class="navbar">
-    <div class="logo">🏫 54-maktab <span>Admin panel</span></div>
-    <nav>
-      <a href="index.html">Bosh sahifa</a>
-      <a href="pages/sinflar.html">Sinflar</a>
-      <a href="admin.html" class="active">Admin</a>
-    </nav>
-  </header>
-
-  <!-- LOGIN -->
-  <div class="login-box" id="loginBox" style="display:none">
-    <h2>🔐 Admin kirish</h2>
-    <form id="loginForm">
-      <input type="password" id="adminPass" placeholder="Parolni kiriting" required>
-      <button type="submit">Kirish</button>
-      <div class="login-error" id="loginError"></div>
-    </form>
-    <p style="text-align:center;font-size:12px;color:#64748b;margin-top:14px">
-      Demo parol: <strong>admin123</strong>
-    </p>
-  </div>
-
-  <!-- PANEL -->
-  <div class="container" id="adminPanel" style="display:none">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
-      <h1 style="color:#1e3a8a">⚙️ Boshqaruv paneli</h1>
-      <button onclick="logout()" style="padding:8px 16px;background:#dc2626;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:600">Chiqish</button>
-    </div>
-
-    <div class="admin-tabs">
-      <button class="active" data-tab="tab-students">👥 O'quvchilar</button>
-      <button data-tab="tab-tasks">📝 Vazifalar</button>
-      <button data-tab="tab-news">💬 E'lonlar</button>
-    </div>
-
-    <!-- O'QUVCHILAR -->
-    <div class="admin-section active" id="tab-students">
-      <div class="admin-form student-add-card">
-        <h3>➕ Yangi o‘quvchini qo‘lda qo‘shish</h3>
-        <p style="color:#64748b;font-size:13px;margin:0 0 16px">F.I.Sh. va sinfni kiriting. Yangi o‘quvchi ro‘yxat, sinf sahifasi va reytinglarda ko‘rinadi.</p>
-        <form id="studentForm">
-          <div class="row">
-            <div><label>O‘quvchining F.I.Sh. *</label><input id="studentName" placeholder="Familiya Ism Otasining ismi" required maxlength="120"></div>
-            <div><label>Sinf *</label><input id="studentClass" placeholder="Masalan: 5-A" required maxlength="5" pattern="[0-9]{1,2}-[A-Za-z]" title="Sinfni 5-A shaklida kiriting"></div>
-            <div><label>Jinsi *</label><select id="studentGender" required><option value="">Tanlang</option><option value="Erkak">O‘g‘il bola</option><option value="Ayol">Qiz bola</option></select></div>
-          </div>
-          <div class="row">
-            <div><label>Viloyat (ixtiyoriy)</label><input id="studentRegion" placeholder="Namangan viloyati"></div>
-            <div><label>Tuman/shahar (ixtiyoriy)</label><input id="studentDistrict" placeholder="To‘raqo‘rg‘on tumani"></div>
-          </div>
-          <button type="submit" class="primary-action">＋ O‘quvchini saqlash</button>
-          <span id="studentFormMessage" role="status" style="margin-left:12px;color:#15803d;font-size:13px"></span>
-        </form>
-      </div>
-
-      <div class="admin-form">
-        <h3>O'quvchi ballarini tahrirlash</h3>
-        <div class="row">
-          <div>
-            <label>Sinf bo'yicha filter</label>
-            <select id="adminClassFilter"></select>
-          </div>
-        </div>
-        <div style="max-height:500px;overflow-y:auto">
-          <table>
-            <thead>
-              <tr><th>F.I.Sh.</th><th>Sinf</th><th>Ball</th><th>Kitob</th><th>Soat</th><th></th></tr>
-            </thead>
-            <tbody id="adminStudents"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- VAZIFALAR -->
-    <div class="admin-section" id="tab-tasks">
-      <div class="admin-form">
-        <h3>➕ Yangi vazifa qo'shish</h3>
-        <form id="taskForm">
-          <div class="row">
-            <div><label>Fan</label><input id="taskSubject" placeholder="Masalan: Matematika" required></div>
-            <div><label>Sinf</label><select id="taskClassSelect"></select></div>
-            <div><label>Muddat</label><input type="date" id="taskDeadline" required></div>
-          </div>
-          <div class="row">
-            <div style="grid-column:1/-1"><label>Sarlavha</label><input id="taskTitle" placeholder="Vazifa nomi" required></div>
-          </div>
-          <div class="row">
-            <div style="grid-column:1/-1"><label>Tavsif</label><textarea id="taskDesc" placeholder="Batafsil ma'lumot"></textarea></div>
-          </div>
-          <button type="submit">Qo'shish</button>
-        </form>
-      </div>
-
-      <div class="admin-form">
-        <h3>📋 Mavjud vazifalar</h3>
-        <table>
-          <thead><tr><th>Fan</th><th>Sinf</th><th>Sarlavha</th><th>Muddat</th><th></th></tr></thead>
-          <tbody id="adminTasks"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- E'LONLAR -->
-    <div class="admin-section" id="tab-news">
-      <div class="admin-form">
-        <h3>➕ Yangi e'lon qo'shish</h3>
-        <form id="newsForm">
-          <div class="row">
-            <div><label>Sana</label><input type="date" id="newsDate" required></div>
-            <div style="grid-column:span 2"><label>Sarlavha</label><input id="newsTitle" placeholder="E'lon sarlavhasi" required></div>
-          </div>
-          <div class="row">
-            <div style="grid-column:1/-1"><label>Matn</label><textarea id="newsText" placeholder="E'lon matni" required></textarea></div>
-          </div>
-          <button type="submit">Qo'shish</button>
-        </form>
-      </div>
-
-      <div class="admin-form">
-        <h3>📰 Mavjud e'lonlar</h3>
-        <table>
-          <thead><tr><th>Sana</th><th>Sarlavha</th><th>Matn</th><th></th></tr></thead>
-          <tbody id="adminNews"></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <script src="js/data.js"></script>
-  <script src="js/app.js"></script>
-  <script src="js/admin.js"></script>
-</body>
-</html>
+<html lang="uz"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#10244b"><title>Admin panel — 54-maktab</title><link rel="stylesheet" href="css/style.css">
+<style>
+body{background:#f3f6fb}.wrap{max-width:1200px;margin:30px auto;padding:0 18px}.hero{background:linear-gradient(120deg,#10244b,#2457a6);color:white;border-radius:20px;padding:26px;display:flex;justify-content:space-between;align-items:center}.hero h1{margin:0}.card{background:white;border:1px solid #e5eaf2;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 8px 24px #10244b0b}.login{max-width:440px;margin:60px auto}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-size:13px;font-weight:700;color:#344766}.field input{padding:11px;border:1px solid #d6deea;border-radius:9px;font:inherit}.btn{border:0;border-radius:9px;padding:10px 15px;font-weight:700;cursor:pointer;background:#e9efff;color:#183b78}.primary{background:#2457a6;color:#fff}.danger{background:#fee2e2;color:#991b1b}.tabs{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}.tabs button{border:1px solid #dbe3ef;background:white;border-radius:99px;padding:10px 16px;font-weight:700}.tabs button.active{background:#173e7a;color:white}.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.grid .field{margin:0}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:11px;border-bottom:1px solid #edf0f5;text-align:left;font-size:14px}th{background:#f8fafd;color:#60718a;font-size:12px}.muted,.status{font-size:13px;color:#64748b}.ok{color:#087443}.err{color:#b42318}.hidden{display:none!important}@media(max-width:700px){.wrap{padding:0 10px}.hero{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}.card{padding:14px}}
+</style></head><body>
+<header class="navbar"><div class="logo">🏫 54-MAKTAB <span>Admin panel</span></div><nav><a href="index.html">Bosh sahifa</a><a href="pages/sinflar.html">Sinflar</a><a href="pages/oqituvchilar.html">Ustozlar</a></nav></header>
+<main class="wrap">
+<section id="loginView" class="card login"><h2>🔐 Administrator kirishi</h2><p class="muted">Admin paroli serverda tekshiriladi.</p>
+<div class="field"><label for="apiBase">Cloudflare server manzili</label><input id="apiBase" type="url" value="https://54-maktab-live-chess.nurmuhammadtalatbekov.workers.dev"></div>
+<div class="field"><label for="adminPassword">Admin paroli</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Parolni kiriting"></div>
+<button class="btn primary" id="loginBtn">Kirish</button><p id="loginMessage" class="status err"></p></section>
+<section id="adminView" class="hidden">
+<div class="hero"><div><h1>⚙️ Maktab boshqaruv markazi</h1><p>O‘quvchilar va pedagoglar ma’lumotlarini boshqaring.</p></div><button class="btn" id="logoutBtn">Chiqish</button></div>
+<div class="card actions"><div class="field" style="flex:1;min-width:240px"><label for="apiBaseActive">Ma’lumotlar serveri</label><input id="apiBaseActive" type="url"></div><button class="btn" id="saveApiBtn">Manzilni saqlash</button><span id="syncStatus" class="status">Ulanish kutilmoqda</span></div>
+<div class="tabs"><button class="active" data-panel="studentsPanel">👥 O‘quvchilar</button><button data-panel="teachersPanel">👩‍🏫 O‘qituvchilar</button></div>
+<section id="studentsPanel" class="panel active">
+<div class="card"><h2 id="studentFormTitle">➕ O‘quvchi qo‘shish</h2><form id="studentForm"><input id="studentId" type="hidden"><div class="grid">
+<div class="field"><label>F.I.Sh. *</label><input id="studentName" required maxlength="120" placeholder="Familiya Ism Otasining ismi"></div>
+<div class="field"><label>Sinf *</label><input id="studentClass" required maxlength="4" pattern="[0-9]{1,2}-[A-Za-z]" placeholder="5-A"></div>
+<div class="field"><label>Ball</label><input id="studentScore" type="number" min="0" max="100" value="0"></div>
+<div class="field"><label>O‘qilgan kitob</label><input id="studentBooks" type="number" min="0" value="0"></div>
+<div class="field"><label>Onlayn soat</label><input id="studentHours" type="number" min="0" value="0"></div></div>
+<div class="actions"><button class="btn primary" id="studentSubmit">O‘quvchini saqlash</button><button class="btn hidden" type="button" id="cancelStudentEdit">Bekor qilish</button><span id="studentStatus" class="status"></span></div></form></div>
+<div class="card"><h2>O‘quvchilar ro‘yxati <span id="studentCount" class="muted"></span></h2><div class="field"><label>Qidirish</label><input id="studentSearch" placeholder="F.I.Sh. yoki sinf"></div><div class="scroll"><table><thead><tr><th>F.I.Sh.</th><th>Sinf</th><th>Ball</th><th>Kitob</th><th>Soat</th><th>Amallar</th></tr></thead><tbody id="studentsTable"></tbody></table></div></div>
+</section>
+<section id="teachersPanel" class="panel">
+<div class="card"><h2 id="teacherFormTitle">➕ O‘qituvchi qo‘shish</h2><form id="teacherForm"><input id="teacherId" type="hidden"><div class="grid">
+<div class="field"><label>F.I.Sh. *</label><input id="teacherName" required maxlength="120" placeholder="Familiya Ism Otasining ismi"></div>
+<div class="field"><label>Fani *</label><input id="teacherSubject" required maxlength="120" placeholder="Masalan: Ingliz tili"></div>
+<div class="field"><label>Lavozimi</label><input id="teacherPosition" maxlength="120" placeholder="Fan o‘qituvchisi"></div></div>
+<div class="actions"><button class="btn primary" id="teacherSubmit">O‘qituvchini saqlash</button><button class="btn hidden" type="button" id="cancelTeacherEdit">Bekor qilish</button><span id="teacherStatus" class="status"></span></div></form></div>
+<div class="card"><h2>O‘qituvchilar ro‘yxati <span id="teacherCount" class="muted"></span></h2><div class="field"><label>Qidirish</label><input id="teacherSearch" placeholder="F.I.Sh. yoki fan"></div><div class="scroll"><table><thead><tr><th>F.I.Sh.</th><th>Fan</th><th>Lavozim</th><th>Amallar</th></tr></thead><tbody id="teachersTable"></tbody></table></div></div>
+</section></section></main>
+<script src="js/data.js"></script><script src="js/admin.js"></script></body></html>
