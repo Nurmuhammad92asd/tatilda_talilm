@@ -228,14 +228,19 @@
    const data=await response.json();hostRole=data.hostRole||'white';connectRoom(data.roomId,hostRole,selectedTournament);
   }catch(e){setConnection('Xona ochilmadi: '+e.message)}
  };
- function join(role){
+ async function join(role){
   const id=safeRoomId(roomInput.value);
   if(!id){setConnection('Partiya kodi yoki havolasini kiriting.');return}
-  let linkParams;try{linkParams=new URL(roomInput.value).searchParams}catch(e){linkParams=new URLSearchParams(location.search)}
-  const tournament=linkParams.get('tournament')||tournamentInput.value;
-  const side=linkParams.get('side');
-  if(role==='black'&&side)role=side;
-  connectRoom(id,role,tournament);
+  try{
+   let linkParams;try{linkParams=new URL(roomInput.value).searchParams}catch(e){linkParams=new URLSearchParams(location.search)}
+   const infoResponse=await fetch(baseEndpoint()+'/api/rooms/'+encodeURIComponent(id));
+   if(!infoResponse.ok)throw new Error('Partiya xonasi topilmadi.');
+   const info=await infoResponse.json();
+   const tournament=info.tournament||linkParams.get('tournament')||tournamentInput.value;
+   const side=linkParams.get('side');
+   if(role==='black')role=side||(info.hostRole==='white'?'black':'white');
+   connectRoom(id,role,tournament);
+  }catch(e){setConnection('Xonaga qo‘shilib bo‘lmadi: '+e.message)}
  }
  document.getElementById('joinBlack').onclick=()=>join('black');
  document.getElementById('watchRoom').onclick=()=>join('watch');
