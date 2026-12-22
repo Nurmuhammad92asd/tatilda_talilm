@@ -16,6 +16,12 @@ export default {
       }});
     }
     if (url.pathname === "/health") return json({ ok: true, service: "54-school-live-chess" });
+    const roomInfoMatch = url.pathname.match(new RegExp("^/api/rooms/([A-Za-z0-9_-]{4,40})$"));
+    if (roomInfoMatch && request.method === "GET") {
+      const roomId = roomInfoMatch[1].toUpperCase();
+      const stub = env.CHESS_ROOMS.get(env.CHESS_ROOMS.idFromName(roomId));
+      return stub.fetch("https://chess-room.internal/info");
+    }
     if (url.pathname === "/api/rooms" && request.method === "POST") {
       let body = {};
       try { body = await request.json(); } catch (_) {}
@@ -117,6 +123,10 @@ export class ChessRoom {
 
   async fetch(request) {
     const url = new URL(request.url);
+    if (url.pathname === "/info" && request.method === "GET") {
+      const room = await this.getRoom();
+      return json({ tournament: room.tournament || "students", hostRole: room.hostRole || "white" });
+    }
     if (url.pathname === "/init" && request.method === "POST") {
       const data = await request.json();
       const room = await this.getRoom();
