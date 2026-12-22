@@ -253,3 +253,22 @@ document.addEventListener('DOMContentLoaded', () => {
   renderTasks();
   renderNews();
 });
+
+
+// Serverdagi umumiy ro‘yxatlarni yuklash: admin o‘zgartirishlari barcha qurilmalarda aks etadi.
+async function syncSchoolData() {
+  const apiBase = (localStorage.getItem('tt_api_base') || 'https://54-maktab-live-chess.nurmuhammadtalatbekov.workers.dev').replace(/\/+$/, '');
+  try {
+    const response = await fetch(apiBase + '/api/public/data');
+    if (!response.ok) return;
+    const remote = await response.json();
+    if (!remote.initialized) return;
+    if (Array.isArray(remote.students)) STUDENTS.splice(0, STUDENTS.length, ...remote.students);
+    if (Array.isArray(remote.teachers)) TEACHERS.splice(0, TEACHERS.length, ...remote.teachers);
+    renderStats(); renderReyting(); renderClassRanking(); renderClasses();
+    renderOneClass(); renderTeachers(); renderKitobxonlik();
+  } catch (error) {
+    console.warn('Umumiy maktab ma’lumotlarini yuklash imkoni bo‘lmadi:', error);
+  }
+}
+document.addEventListener('DOMContentLoaded', syncSchoolData);
