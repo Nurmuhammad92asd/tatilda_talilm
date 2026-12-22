@@ -230,7 +230,7 @@ const STUDENTS = [
   { id:4043503, name:"МУСОХОНОВА МАДИНАБОНУ ДОВУД ҚИЗИ", birth:40746, gender:"Ayol", class:"9-A", region:"", district:"", doc:"I-NA 0397179" },
   { id:3864566, name:"ДУРУСБЕКОВА ФАРАНГИЗ АЛИМАРДОН ҚИЗИ", birth:40800, gender:"Ayol", class:"9-A", region:"", district:"", doc:"I-NA 0413436" },
   { id:3838666, name:"ИБРАГИМОВА ОДИНА ОЛИМЖОН ҚИЗИ", birth:40697, gender:"Ayol", class:"9-A", region:"Namangan viloyati", district:"To'raqo'rg'on tumani", doc:"I-NA 0395090" },
-  { id:3836055, name:"УРАИМЖОНОВА ДИЛРАБО УМАРЖОН ҚИЗИ", birth:41056, gender:"Ayol", class:"9-A", region:"", district:"", doc:"I-NA 0451570" ,}
+  { id:3836055, name:"УРАИМЖОНОВА ДИЛРАБО УМАРЖОН ҚИЗИ", birth:41056, gender:"Ayol", class:"9-A", region:"", district:"", doc:"I-NA 0451570" },
   { id:3802968, name:"АБДУҚАХХОРОВА МУНИСА АКРАМ ҚИЗИ", class:"9-A", score:0, booksRead:0, onlineHours:0 },
   { id:3799745, name:"НОСИРБАЕВ МУҲАММАД БАХТИЁР ЎҒЛИ", class:"9-A", score:0, booksRead:0, onlineHours:0 },
   { id:3798160, name:"ПАЗИЛЖАНОВ РУСЛАН МИРСУЛТАН ЎҒЛИ", class:"9-A", score:0, booksRead:0, onlineHours:0 },
