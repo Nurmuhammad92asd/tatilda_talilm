@@ -1,6 +1,6 @@
 (() => {
 "use strict";
-const DEFAULT_API="https://54-maktab-live-chess.nurmuhammadtalatbekov.workers.dev";
+const DEFAULT_API="https://tatilda-talilm.nurmuhammadtalatbekov.workers.dev";
 let apiBase=(localStorage.getItem("tt_api_base")||DEFAULT_API).replace(/\/+$/,"");
 let token=sessionStorage.getItem("tt_admin_token")||"";
 let school={students:[],teachers:[],tasks:[],books:[],tests:[],news:[],attempts:[],readingRecords:[]};
@@ -137,7 +137,7 @@ function resetStudent(){
 }
 function resetTeacher(){
   $("teacherForm").reset();$("teacherId").value="";$("teacherFormTitle").textContent="➕ O‘qituvchi qo‘shish";
-  $("teacherForm").querySelector("button[type=submit]").textContent="O‘qituvchini saqlash";$("cancelTeacherEdit").classList.add("hidden");
+  $("teacherForm").querySelector("button[type=submit],button:not([type])").textContent="O‘qituvchini saqlash";$("cancelTeacherEdit").classList.add("hidden");
 }
 async function login(){
   apiBase=$("apiBase").value.trim().replace(/\/+$/,"");
@@ -221,7 +221,7 @@ $("teachersTable").addEventListener("click",async event=>{
   if(edit){
     const t=school.teachers.find(x=>String(x.id)===edit.dataset.editT);if(!t)return;
     $("teacherId").value=t.id;$("teacherName").value=t.name;$("teacherSubject").value=t.subject;$("teacherPosition").value=t.position;
-    $("teacherFormTitle").textContent="✏️ O‘qituvchini tahrirlash";$("teacherForm").querySelector("button[type=submit]").textContent="O‘zgarishni saqlash";$("cancelTeacherEdit").classList.remove("hidden");
+    $("teacherFormTitle").textContent="✏️ O‘qituvchini tahrirlash";$("teacherForm").querySelector("button[type=submit],button:not([type])").textContent="O‘zgarishni saqlash";$("cancelTeacherEdit").classList.remove("hidden");
     window.scrollTo({top:0,behavior:"smooth"});
   }
   if(del){
