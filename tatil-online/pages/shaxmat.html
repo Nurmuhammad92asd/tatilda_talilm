@@ -73,8 +73,9 @@
  function makeLinks(){
   if(!roomId)return;
   const base=location.origin+location.pathname;
-  blackLink.value=base+'?room='+encodeURIComponent(roomId)+'&side=black';
-  watchLink.value=base+'?room='+encodeURIComponent(roomId)+'&watch=1';
+  const serverParam='&server='+encodeURIComponent(baseEndpoint());
+  blackLink.value=base+'?room='+encodeURIComponent(roomId)+'&side=black'+serverParam;
+  watchLink.value=base+'?room='+encodeURIComponent(roomId)+'&watch=1'+serverParam;
  }
  async function copyValue(value,label){
   if(!value)return;
@@ -228,6 +229,7 @@
  document.getElementById('copyBlackLink').onclick=()=>copyValue(blackLink.value,'Qora tomon havolasi');
  document.getElementById('copyWatchLink').onclick=()=>copyValue(watchLink.value,'Tomosha havolasi');
  const params=new URLSearchParams(location.search);
+ if(params.get('server')){endpointInput.value=params.get('server');try{localStorage.setItem('tt_chess_worker_url',endpointInput.value)}catch(e){}}
  if(params.get('room')){
   roomInput.value=params.get('room');
   const role=params.get('watch')==='1'?'watch':params.get('side')==='white'?'white':'black';
