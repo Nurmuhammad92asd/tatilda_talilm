@@ -120,7 +120,7 @@
   render();
  }
  function applyRemoteState(data){
-  remoteState=data;
+  remoteState=data;hostRole=data.hostRole||hostRole;makeLinks();
   game.reset();
   try{(data.moves||[]).forEach(m=>game.move({from:m.from,to:m.to,promotion:m.promotion||'q'}))}
   catch(e){try{game.load(data.fen)}catch(ignore){}}
@@ -133,8 +133,8 @@
   const sideName=myRole==='white'?'Oq':myRole==='black'?'Qora':'Tomoshabin';
   setConnection((spectators?'Tomosha rejimi':sideName+' tomoni')+' · xona '+roomId+' · '+(data.online?.white?'Oq onlayn':'Oq kutilmoqda')+' / '+(data.online?.black?'Qora onlayn':'Qora kutilmoqda'),true);
   document.getElementById('undoMove').disabled=true;
-  document.getElementById('newGame').textContent=myRole==='white'?'↻ Yangi partiya':'↻ Yangi partiya (oq tomon)';
-  document.getElementById('newGame').disabled=myRole!=='white';
+  document.getElementById('newGame').textContent=myRole===hostRole?'↻ Yangi partiya':'↻ Yangi partiya (xona egasi)';
+  document.getElementById('newGame').disabled=myRole!==hostRole;
   document.getElementById('boardHint').textContent=spectators?'Siz tomoshabinsiz. Yurishlarni jonli kuzatishingiz mumkin.':(data.turn===(myRole==='white'?'white':'black')?'Sizning navbatingiz.':'Raqibning yurishini kuting.');
   render();
  }
@@ -205,7 +205,7 @@
  }
  document.querySelectorAll('#promotion button').forEach(b=>b.addEventListener('click',()=>{if(!pendingPromotion)return;makeMove(pendingPromotion.from,pendingPromotion.to,b.dataset.piece)}));
  document.getElementById('newGame').onclick=()=>{
-  if(onlineMode){if(myRole==='white')send({type:'new-game'});else setConnection('Yangi partiyani oq tomon boshlaydi.');}
+  if(onlineMode){if(myRole===hostRole)send({type:'new-game'});else setConnection('Yangi partiyani xona egasi boshlaydi.');}
   else{game.reset();selected=null;targets=[];pendingPromotion=null;remoteState=null;render()}
  };
  document.getElementById('undoMove').onclick=()=>{if(onlineMode)return;game.undo();selected=null;targets=[];pendingPromotion=null;render()};
