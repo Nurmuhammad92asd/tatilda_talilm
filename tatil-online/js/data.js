@@ -252,6 +252,18 @@ try {
   addedStudents.forEach(student => {
     if (!STUDENTS.some(existing => String(existing.id) === String(student.id))) STUDENTS.push(student);
   });
+} catch (error) {
+  console.warn('Saqlangan o‘quvchi ma’lumotlarini yuklashda xatolik:', error);
+}
+
+STUDENTS.forEach((s, i) => {
+  s.score = 40 + ((s.id * 7 + i * 13) % 60);
+  s.booksRead = (s.id % 12) + 1;
+  s.onlineHours = (s.id % 30) + 5;
+});
+
+// Saqlangan ballar va ko‘rsatkichlar demo qiymatlaridan ustun turadi.
+try {
   const savedStudents = JSON.parse(localStorage.getItem('tt_students') || '[]');
   savedStudents.forEach(saved => {
     const current = STUDENTS.find(student => String(student.id) === String(saved.id));
@@ -262,11 +274,5 @@ try {
     }
   });
 } catch (error) {
-  console.warn('Saqlangan o‘quvchi ma’lumotlarini yuklashda xatolik:', error);
+  console.warn('Saqlangan natijalarni yuklashda xatolik:', error);
 }
-
-STUDENTS.forEach((s, i) => {
-  s.score = 40 + ((s.id * 7 + i * 13) % 60);
-  s.booksRead = (s.id % 12) + 1;
-  s.onlineHours = (s.id % 30) + 5;
-});
