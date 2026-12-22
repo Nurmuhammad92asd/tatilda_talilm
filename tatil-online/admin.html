@@ -29,7 +29,7 @@
 <main class="wrap">
   <section id="loginView" class="card login">
     <h2>🔐 Administrator kirishi</h2><p class="muted">Admin paroli serverda tekshiriladi.</p>
-    <div class="field"><label for="apiBase">Ma’lumotlar serveri</label><input id="apiBase" type="url" value="https://54-maktab-live-chess.nurmuhammadtalatbekov.workers.dev"></div>
+    <div class="field"><label for="apiBase">Ma’lumotlar serveri</label><input id="apiBase" type="url" value="https://tatilda-talilm.nurmuhammadtalatbekov.workers.dev"></div>
     <div class="field"><label for="adminPassword">Admin paroli</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Parolni kiriting"></div>
     <button class="btn primary" id="loginBtn">Kirish</button><p id="loginMessage" class="status err" role="status"></p>
   </section>
@@ -58,7 +58,7 @@
         <div class="field"><label for="teacherName">F.I.Sh. *</label><input id="teacherName" required maxlength="120"></div>
         <div class="field"><label for="teacherSubject">Fani *</label><input id="teacherSubject" required maxlength="120" placeholder="Masalan: Ingliz tili"></div>
         <div class="field"><label for="teacherPosition">Lavozimi</label><input id="teacherPosition" maxlength="120" placeholder="Fan o‘qituvchisi"></div>
-      </div><div class="actions"><button class="btn primary">O‘qituvchini saqlash</button><button class="btn hidden" type="button" id="cancelTeacherEdit">Bekor qilish</button><span id="teacherStatus" class="status"></span></div></form></div>
+      </div><div class="actions"><button class="btn primary" type="submit">O‘qituvchini saqlash</button><button class="btn hidden" type="button" id="cancelTeacherEdit">Bekor qilish</button><span id="teacherStatus" class="status"></span></div></form></div>
       <div class="card"><h2>O‘qituvchilar <span id="teacherCount" class="count"></span></h2><div class="field"><label for="teacherSearch">Qidirish</label><input id="teacherSearch" placeholder="F.I.Sh. yoki fan"></div>
         <div class="scroll"><table><thead><tr><th>F.I.Sh.</th><th>Fan</th><th>Lavozim</th><th>Amallar</th></tr></thead><tbody id="teachersTable"></tbody></table></div>
       </div>
