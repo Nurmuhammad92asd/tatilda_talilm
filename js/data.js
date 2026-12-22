@@ -407,7 +407,7 @@ const TEACHERS = [
 
 // Demo ballar (haqiqiy ballarni qo'lda kiritish mumkin)
 STUDENTS.forEach((s, i) => {
-  s.score = 40 + ((s.id * 7 + i * 13) % 60);
-  s.booksRead = (s.id % 12) + 1;
-  s.onlineHours = (s.id % 30) + 5;
+  s.score = 0;
+  s.booksRead = 0;
+  s.onlineHours = 0;
 });
