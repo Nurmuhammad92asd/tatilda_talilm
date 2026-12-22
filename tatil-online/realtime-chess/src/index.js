@@ -17,8 +17,21 @@ export default {
     }
     if (url.pathname === "/health") return json({ ok: true, service: "54-school-live-chess" });
     if (url.pathname === "/api/rooms" && request.method === "POST") {
+      let body = {};
+      try { body = await request.json(); } catch (_) {}
+      const tournament = body.tournament === "parents" ? "parents" : "students";
+      const random = new Uint8Array(1);
+      crypto.getRandomValues(random);
+      const hostRole = random[0] % 2 === 0 ? "white" : "black";
       const roomId = crypto.randomUUID().replace(/-/g, "").slice(0, 10).toUpperCase();
-      return json({ roomId });
+      const stub = env.CHESS_ROOMS.get(env.CHESS_ROOMS.idFromName(roomId));
+      const init = await stub.fetch("https://chess-room.internal/init", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ tournament, hostRole })
+      });
+      if (!init.ok) return json({ error: "Partiya xonasini yaratib bo‘lmadi." }, 500);
+      return json({ roomId, hostRole, tournament });
     }
     const match = url.pathname.match(/^\/room\/([A-Za-z0-9_-]{4,40})$/);
     if (!match) return json({ error: "Yo‘l topilmadi." }, 404);
@@ -29,7 +42,9 @@ export default {
     const id = env.CHESS_ROOMS.idFromName(roomId);
     const stub = env.CHESS_ROOMS.get(id);
     const internal = new URL("https://chess-room.internal/connect");
-    internal.searchParams.set("role", role);\n    internal.searchParams.set("tournament", url.searchParams.get("tournament") === "parents" ? "parents" : "students");
+    internal.searchParams.set("role", role);
+    internal.searchParams.set("tournament", url.searchParams.get("tournament") === "parents" ? "parents" : "students");
+    internal.searchParams.set("tournament", url.searchParams.get("tournament") === "parents" ? "parents" : "students");
     internal.searchParams.set("name", (url.searchParams.get("name") || "").slice(0, 50));
     internal.searchParams.set("kind", url.searchParams.get("kind") === "Ota-ona" ? "Ota-ona" : "O‘quvchi");
     internal.searchParams.set("participant", (url.searchParams.get("participant") || "").slice(0, 80));
@@ -47,6 +62,8 @@ export class ChessRoom {
     return (await this.ctx.storage.get("room")) || {
       moves: [],
       players: { white: null, black: null },
+      tournament: "students",
+      hostRole: "white",
       result: null,
       createdAt: Date.now()
     };
@@ -78,6 +95,8 @@ export class ChessRoom {
       fen: game.fen(),
       moves: room.moves,
       players: room.players,
+      tournament: room.tournament || "students",
+      hostRole: room.hostRole || "white",
       online,
       turn: game.turn() === "w" ? "white" : "black",
       check: game.isCheck(),
@@ -98,13 +117,26 @@ export class ChessRoom {
   }
 
   async fetch(request) {
-    if (request.headers.get("Upgrade") !== "websocket") return new Response("WebSocket required", { status: 426 });
     const url = new URL(request.url);
+    if (url.pathname === "/init" && request.method === "POST") {
+      const data = await request.json();
+      const room = await this.getRoom();
+      room.tournament = data.tournament === "parents" ? "parents" : "students";
+      room.hostRole = data.hostRole === "black" ? "black" : "white";
+      await this.saveRoom(room);
+      return json({ ok: true });
+    }
+    if (request.headers.get("Upgrade") !== "websocket") return new Response("WebSocket required", { status: 426 });
     const role = url.searchParams.get("role") || "watch";
     const participant = url.searchParams.get("participant") || crypto.randomUUID();
     const name = (url.searchParams.get("name") || "").trim().slice(0, 50);
     const kind = url.searchParams.get("kind") === "Ota-ona" ? "Ota-ona" : "O‘quvchi";
+    const tournament = url.searchParams.get("tournament") === "parents" ? "parents" : "students";
     const room = await this.getRoom();
+    if ((room.tournament || "students") !== tournament) return new Response("Bu xona boshqa turnirga tegishli.", { status: 403 });
+    if ((tournament === "students" && kind !== "O‘quvchi") || (tournament === "parents" && kind !== "Ota-ona")) {
+      return new Response("Tanlangan maqom ushbu turnirga mos emas.", { status: 403 });
+    }
 
     if (role === "white" || role === "black") {
       const occupied = this.ctx.getWebSockets().some(ws => {
