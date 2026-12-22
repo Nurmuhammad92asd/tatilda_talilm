@@ -51,7 +51,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (request.method === "OPTIONS") return new Response(null, {headers});
-    if (url.pathname === "/health") return json({ok:true, service:"tatilda-talilm-api"});
+    if (url.pathname === "/health") return json({ok:true, service:"tatilda-talilm-platform"});
 
     if (url.pathname === "/api/admin/login" && request.method === "POST") {
       if (!env.ADMIN_PASSWORD || !env.ADMIN_SESSION_SECRET) return json({error:"Admin serveri sozlanmagan. ADMIN_PASSWORD va ADMIN_SESSION_SECRET secretlarini kiriting."},503);
@@ -79,6 +79,9 @@ export default {
     if (url.pathname === "/api/student/complete-book" && request.method === "POST") {
       return school.fetch(new Request("https://school-data.internal/complete-book",request));
     }
+    if (url.pathname === "/api/student/complete-task" && request.method === "POST") {
+      return school.fetch(new Request("https://school-data.internal/complete-task",request));
+    }
 
     const roomInfoMatch=url.pathname.match(/^\/api\/rooms\/([A-Za-z0-9_-]{4,40})$/);
     if (roomInfoMatch && request.method==="GET") {
@@ -97,7 +100,7 @@ export default {
       return json({roomId,hostRole,tournament});
     }
     const roomMatch=url.pathname.match(/^\/room\/([A-Za-z0-9_-]{4,40})$/);
-    if (!roomMatch) return json({error:"Yo‘l topilmadi."},404);
+    if (!roomMatch) return env.ASSETS ? env.ASSETS.fetch(request) : json({error:"Yo‘l topilmadi."},404);
     if(request.headers.get("Upgrade")!=="websocket")return json({error:"WebSocket ulanishi kerak."},426);
     const roomId=roomMatch[1].toUpperCase(), role=url.searchParams.get("role")||"watch";
     if(!["white","black","watch"].includes(role))return json({error:"Noto‘g‘ri rol."},400);
@@ -163,6 +166,7 @@ export class SchoolData {
       const allowedIds=new Set(students.map(s=>String(s.id)));
       const attempts=(previous.attempts||[]).filter(a=>allowedIds.has(String(a.studentId))&&tests.some(t=>t.id===a.testId));
       const readingRecords=(previous.readingRecords||[]).filter(r=>allowedIds.has(String(r.studentId))&&books.some(b=>b.id===r.bookId));
+      const taskRecords=(previous.taskRecords||[]).filter(r=>allowedIds.has(String(r.studentId))&&tasks.some(t=>t.id===r.taskId));
       const latestByStudent=new Map();
       for(const a of attempts){
         const key=String(a.studentId)+"|"+String(a.testId);
@@ -173,7 +177,7 @@ export class SchoolData {
         student.score=[...latestByStudent.values()].filter(a=>String(a.studentId)===String(student.id)).reduce((sum,a)=>sum+Number(a.score||0),0);
         student.booksRead=new Set(readingRecords.filter(r=>String(r.studentId)===String(student.id)).map(r=>r.bookId)).size;
       }
-      const safe={students,teachers,tasks,books,tests,news,attempts,readingRecords,updatedAt:new Date().toISOString()};
+      const safe={students,teachers,tasks,books,tests,news,attempts,readingRecords,taskRecords,updatedAt:new Date().toISOString()};
       await this.ctx.storage.put("schoolData",safe);
       return json({ok:true,updatedAt:safe.updatedAt,counts:{students:students.length,teachers:teachers.length,tasks:tasks.length,books:books.length,tests:tests.length}});
     }
@@ -185,6 +189,7 @@ export class SchoolData {
         teachers:d.teachers,tasks:d.tasks,books:d.books,tests:d.tests.map(publicTest),news:d.news,
         attempts:d.attempts.map(a=>({id:a.id,studentId:a.studentId,testId:a.testId,score:a.score,correct:a.correct,total:a.total,createdAt:a.createdAt})),
         readingRecords:d.readingRecords.map(r=>({id:r.id,studentId:r.studentId,bookId:r.bookId,completedAt:r.completedAt})),
+        taskRecords:d.taskRecords.map(r=>({id:r.id,studentId:r.studentId,taskId:r.taskId,completedAt:r.completedAt})),
         updatedAt:d.updatedAt||null
       });
     }
@@ -194,6 +199,7 @@ export class SchoolData {
       const test=d.tests.find(t=>String(t.id)===String(body.testId));
       if(!student||!test)return json({error:"O‘quvchi yoki test topilmadi."},404);
       if(test.class&&test.class!==student.class)return json({error:"Bu test tanlangan sinf uchun emas."},403);
+      if(test.bookId&&!d.readingRecords.some(r=>String(r.studentId)===String(student.id)&&r.bookId===test.bookId))return json({error:"Avval test bog‘langan kitob mutolaasini belgilang."},403);
       if(!Array.isArray(body.answers)||body.answers.length!==test.questions.length)return json({error:"Barcha savollarga javob bering."},400);
       const correct=test.questions.reduce((sum,q,i)=>sum+(Number(body.answers[i])===q.correctIndex?1:0),0);
       const score=Math.round(correct/test.questions.length*100);
@@ -207,6 +213,17 @@ export class SchoolData {
       d.updatedAt=new Date().toISOString();
       await this.ctx.storage.put("schoolData",d);
       return json({ok:true,attempt:{correct,total:test.questions.length,score},totalScore:student.score});
+    }
+    if(url.pathname==="/complete-task"&&request.method==="POST"){
+      let body;try{body=await request.json();}catch(_){return json({error:"JSON formati noto‘g‘ri."},400);}
+      const d=await this.getData(),student=d.students.find(s=>String(s.id)===String(body.studentId));
+      const task=d.tasks.find(t=>String(t.id)===String(body.taskId));
+      if(!student||!task)return json({error:"O‘quvchi yoki vazifa topilmadi."},404);
+      if(task.class&&task.class!==student.class)return json({error:"Bu vazifa tanlangan sinf uchun emas."},403);
+      const exists=d.taskRecords.some(r=>String(r.studentId)===String(student.id)&&r.taskId===task.id);
+      if(!exists)d.taskRecords.push({id:crypto.randomUUID(),studentId:student.id,taskId:task.id,completedAt:new Date().toISOString()});
+      await this.ctx.storage.put("schoolData",d);
+      return json({ok:true,alreadyCompleted:exists});
     }
     if(url.pathname==="/complete-book"&&request.method==="POST"){
       let body;try{body=await request.json();}catch(_){return json({error:"JSON formati noto‘g‘ri."},400);}
