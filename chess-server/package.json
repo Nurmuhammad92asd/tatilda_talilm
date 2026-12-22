@@ -1,0 +1,14 @@
+{
+  "name": "54-school-chess-arena",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "chess.js": "1.4.0",
+    "express": "4.21.2",
+    "ws": "8.18.3"
+  }
+}
