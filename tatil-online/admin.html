@@ -46,6 +46,24 @@
 
     <!-- O'QUVCHILAR -->
     <div class="admin-section active" id="tab-students">
+      <div class="admin-form student-add-card">
+        <h3>➕ Yangi o‘quvchini qo‘lda qo‘shish</h3>
+        <p style="color:#64748b;font-size:13px;margin:0 0 16px">F.I.Sh. va sinfni kiriting. Yangi o‘quvchi ro‘yxat, sinf sahifasi va reytinglarda ko‘rinadi.</p>
+        <form id="studentForm">
+          <div class="row">
+            <div><label>O‘quvchining F.I.Sh. *</label><input id="studentName" placeholder="Familiya Ism Otasining ismi" required maxlength="120"></div>
+            <div><label>Sinf *</label><input id="studentClass" placeholder="Masalan: 5-A" required maxlength="5" pattern="[0-9]{1,2}-[A-Za-z]" title="Sinfni 5-A shaklida kiriting"></div>
+            <div><label>Jinsi *</label><select id="studentGender" required><option value="">Tanlang</option><option value="Erkak">O‘g‘il bola</option><option value="Ayol">Qiz bola</option></select></div>
+          </div>
+          <div class="row">
+            <div><label>Viloyat (ixtiyoriy)</label><input id="studentRegion" placeholder="Namangan viloyati"></div>
+            <div><label>Tuman/shahar (ixtiyoriy)</label><input id="studentDistrict" placeholder="To‘raqo‘rg‘on tumani"></div>
+          </div>
+          <button type="submit" class="primary-action">＋ O‘quvchini saqlash</button>
+          <span id="studentFormMessage" role="status" style="margin-left:12px;color:#15803d;font-size:13px"></span>
+        </form>
+      </div>
+
       <div class="admin-form">
         <h3>O'quvchi ballarini tahrirlash</h3>
         <div class="row">
