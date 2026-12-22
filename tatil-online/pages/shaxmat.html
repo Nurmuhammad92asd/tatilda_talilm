@@ -48,7 +48,7 @@
    cell.addEventListener('click',()=>tap(sq));board.appendChild(cell);
   }
   turnLabel.textContent=game.turn()==='w'?'Oq yuradi':'Qora yuradi';
-  status.textContent=game.isCheckmate()?'Mot! '+(game.turn()==='w'?'Qora':'Oq')+' g‘alaba qozondi.':game.isDraw()?'Durrang!':game.in_check()?'Shohga shoh!':game.turn()==='w'?'Oq donalar navbatida.':'Qora donalar navbatida.';
+  status.textContent=game.in_checkmate()?'Mot! '+(game.turn()==='w'?'Qora':'Oq')+' g‘alaba qozondi.':game.in_draw()?'Durrang!':game.in_check()?'Shohga shoh!':game.turn()==='w'?'Oq donalar navbatida.':'Qora donalar navbatida.';
   const hist=game.history();moves.innerHTML=hist.length?hist.reduce((out,m,i)=>{if(i%2===0)out+='<span>'+(Math.floor(i/2)+1)+'. '+m+'</span>';else out+='<span>'+m+'</span>';return out},''):'Hozircha yurishlar yo‘q.';
   document.getElementById('promotion').classList.toggle('show',!!pendingPromotion);
  }
@@ -71,7 +71,7 @@
  document.getElementById('sharePosition').onclick=async()=>{const url=new URL(location.href);url.searchParams.set('fen',game.fen());url.searchParams.set('watch','1');try{await navigator.clipboard.writeText(url.toString());status.textContent='Joriy pozitsiya havolasi nusxalandi. Bu jonli emas, ayni holat nusxasi.'}catch(e){status.textContent=url.toString()}};
  const params=new URLSearchParams(location.search);if(params.get('fen')){try{game.load(params.get('fen'));if(params.get('watch')==='1'){document.getElementById('newGame').disabled=true;document.getElementById('undoMove').disabled=true;status.textContent='Tomosha rejimi: bu havolada saqlangan pozitsiya ko‘rsatilmoqda.'}}catch(e){}}
  const gameParam=params.get('game');if(gameParam){document.getElementById('gameUrl').value='https://lichess.org/'+gameParam;loadLichess(gameParam)}
- function loadLichessFromInput(){const raw=document.getElementById('gameUrl').value.trim();const m=raw.match(/lichess\\.org\\/(?:embed\\/game\\/)?([A-Za-z0-9]{8})/);if(!m){document.getElementById('liveArea').innerHTML='<p class="hint">Lichess partiya havolasini to‘g‘ri kiriting.</p>';return}loadLichess(m[1]);const u=new URL(location.href);u.searchParams.set('game',m[1]);history.replaceState({},'',u)}
+ function loadLichessFromInput(){const raw=document.getElementById('gameUrl').value.trim();const m=raw.match(/lichess\.org\/(?:embed\/game\/)?([A-Za-z0-9]{8})/);if(!m){document.getElementById('liveArea').innerHTML='<p class="hint">Lichess partiya havolasini to‘g‘ri kiriting.</p>';return}loadLichess(m[1]);const u=new URL(location.href);u.searchParams.set('game',m[1]);history.replaceState({},'',u)}
  function loadLichess(id){document.getElementById('liveArea').innerHTML='<iframe class="live-frame" src="https://lichess.org/embed/game/'+id+'?theme=blue&bg=light" allowtransparency="true" frameborder="0" title="Jonli Lichess partiyasi"></iframe><p class="hint">Ushbu sahifa havolasini ulashing — boshqalar ham partiyani tomosha qiladi.</p>'}
  document.getElementById('loadGame').onclick=loadLichessFromInput;
  render();
