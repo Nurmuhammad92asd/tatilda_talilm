@@ -246,6 +246,25 @@ const TEACHERS = [
 ];
 
 // Demo ballar (haqiqiy ballarni qo'lda kiritish mumkin)
+// Brauzerda qo‘lda qo‘shilgan o‘quvchilar va saqlangan natijalarni yuklash.
+try {
+  const addedStudents = JSON.parse(localStorage.getItem('tt_added_students') || '[]');
+  addedStudents.forEach(student => {
+    if (!STUDENTS.some(existing => String(existing.id) === String(student.id))) STUDENTS.push(student);
+  });
+  const savedStudents = JSON.parse(localStorage.getItem('tt_students') || '[]');
+  savedStudents.forEach(saved => {
+    const current = STUDENTS.find(student => String(student.id) === String(saved.id));
+    if (current) {
+      if (Number.isFinite(Number(saved.score))) current.score = Number(saved.score);
+      if (Number.isFinite(Number(saved.booksRead))) current.booksRead = Number(saved.booksRead);
+      if (Number.isFinite(Number(saved.onlineHours))) current.onlineHours = Number(saved.onlineHours);
+    }
+  });
+} catch (error) {
+  console.warn('Saqlangan o‘quvchi ma’lumotlarini yuklashda xatolik:', error);
+}
+
 STUDENTS.forEach((s, i) => {
   s.score = 40 + ((s.id * 7 + i * 13) % 60);
   s.booksRead = (s.id % 12) + 1;
