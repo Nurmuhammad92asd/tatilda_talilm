@@ -44,3 +44,11 @@ dialog{border:0;border-radius:24px;padding:0;width:min(760px,calc(100vw - 24px))
 .subject-progress .bar-track{margin:12px 0 7px}
 .subject-progress .section-head{margin:0;gap:8px}
 @media(max-width:700px){.progress-preview{grid-template-columns:1fr;gap:6px}.week-chart{gap:7px}.week-track{height:65px}.subject-grid{grid-template-columns:1fr}}
+.week-track span:not(.filled){min-height:0;background:transparent}
+.week-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:24px 0}
+.week-summary>div{padding:13px 9px;background:#f1f6ee;border-radius:12px;text-align:center}
+.week-summary strong{display:block;font-size:1.45rem;letter-spacing:-.04em}
+.week-summary small{display:block;font-size:.72rem}
+.achievement .icon.circle svg{width:22px;height:22px}
+.progress-detail{align-items:start}
+.progress-detail .notice{margin:0 0 15px}

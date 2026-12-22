@@ -1,6 +1,7 @@
 // Progress is calculated from the authorized rows received from Supabase.
 // These display-only summaries never modify or determine the server's leaderboard.
 const dayKey=value=>new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Asia/Tashkent'}).format(new Date(value));
+const weekdayLabels={Mon:'Dush',Tue:'Sesh',Wed:'Chor',Thu:'Pay',Fri:'Jum',Sat:'Shan',Sun:'Yak'};
 const percent=(n,d)=>d?Math.round(n/d*100):null;
 const average=values=>values.length?Math.round(values.reduce((a,b)=>a+b,0)/values.length*10)/10:null;
 export const eligible=(activity,profile,now=Date.now())=>
@@ -24,7 +25,7 @@ export function studentProgress(profile,activities,submissions,now=Date.now()){
  for(const s of mine){const key=dayKey(s.submitted_at);dateCounts.set(key,(dateCounts.get(key)||0)+1)}
  const days=Array.from({length:7},(_,j)=>{
    const d=new Date(now-(6-j)*86400000), key=dayKey(d);
-   return {key,label:new Intl.DateTimeFormat('uz-UZ',{weekday:'short',timeZone:'Asia/Tashkent'}).format(d),count:dateCounts.get(key)||0};
+   return {key,label:weekdayLabels[new Intl.DateTimeFormat('en-US',{weekday:'short',timeZone:'Asia/Tashkent'}).format(d)],count:dateCounts.get(key)||0};
  });
  // Current learning streak: today if active, otherwise through yesterday.
  let streak=0, cursor=now;
