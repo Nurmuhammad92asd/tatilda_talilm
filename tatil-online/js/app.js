@@ -149,13 +149,10 @@ function renderTeachers() {
   if (!grid) return;
   grid.innerHTML = TEACHERS.map(t => `
     <div class="teacher-card">
-      <div class="avatar">${t.name.charAt(0)}</div>
+      <div class="avatar">${t.name.trim().charAt(0)}</div>
       <h3>${t.name}</h3>
       <div class="subject">${t.subject}</div>
-      <div class="info">
-        📚 Sinflar: ${t.classes.join(', ')}<br>
-        💼 Tajriba: ${t.experience}
-      </div>
+      <div class="info">${t.position || 'Fan o‘qituvchisi'}</div>
     </div>
   `).join('');
 }
