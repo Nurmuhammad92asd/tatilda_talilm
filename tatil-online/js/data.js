@@ -275,16 +275,147 @@ const STUDENTS = [
   { id:1000273, name:"O'quvchi 273", class:"7-A", score:0, booksRead:0, onlineHours:0 }
 ];
 
-// O'qituvchilar (namuna — ma'muriyat to'ldiradi)
 const TEACHERS = [
-  { name:"A. Karimova", subject:"Matematika", classes:["1-A","1-D","2-A"], experience:"10 yil" },
-  { name:"B. Rahimov", subject:"Ona tili", classes:["1-A","1-D","2-A","2-D"], experience:"8 yil" },
-  { name:"D. Toshpulatova", subject:"Ingliz tili", classes:["3-A","4-A","4-D"], experience:"12 yil" },
-  { name:"E. Sultonov", subject:"Tabiiy fanlar", classes:["5-A","5-D","6-A"], experience:"7 yil" },
-  { name:"F. Mirzayeva", subject:"Tarix", classes:["7-A","8-A","9-A"], experience:"15 yil" },
-  { name:"G. Abdullayev", subject:"Informatika", classes:["5-A","7-A","8-A","9-A","11-A"], experience:"6 yil" },
-  { name:"H. Yusupova", subject:"Adabiyot", classes:["7-A","8-A","9-A","11-A"], experience:"11 yil" },
-  { name:"I. Qodirov", subject:"Fizika", classes:["7-A","8-A","9-A","11-A"], experience:"9 yil" }
+  {
+    "name": "SOBIROVA DILOROM ULUG‘BEK QIZI",
+    "subject": "Kimyo",
+    "position": "Yuqori sinf o‘qituvchisi"
+  },
+  {
+    "name": "TO‘RABOYEV QAXRAMON TOXIRJONOVICH",
+    "subject": "Chaqiruvga qadar boshlangʼich tayyorgarlik",
+    "position": "Yuqori sinf o‘qituvchisi"
+  },
+  {
+    "name": "NURMATOVA DURDONA QODIR QIZI",
+    "subject": "Boshlang'ich ta'lim",
+    "position": "Boshlang‘ich sinf o‘qituvchisi"
+  },
+  {
+    "name": "SOBIRJONOVA ZEBOXON KOMILJON QIZI",
+    "subject": "Ingliz tili",
+    "position": "Yuqori sinf o‘qituvchisi"
+  },
+  {
+    "name": "ERKINJONOVA DILOBARXON IBROXIMJON QIZI",
+    "subject": "Davlat va huquq asoslari",
+    "position": "Yuqori sinf o‘qituvchisi"
+  },
+  {
+    "name": "ABDUG‘AFFOROVA NILUFARXON A’ZAMJON QIZI",
+    "subject": "Kimyo",
+    "position": "Yuqori sinf o‘qituvchisi"
+  },
+  {
+    "name": "XOLMIRZAYEVA XOLIDA XOLBOY QIZI",
+    "subject": "Musiqa madaniyati",
+    "position": "Boshlang‘ich sinf o‘qituvchisi"
+  },
+  {
+    "name": "TURG‘UNPO‘LATOVA DILDORA SOLIJON QIZI",
+    "subject": "Boshlang'ich ta'lim",
+    "position": "Yuqori sinf o‘qituvchisi"
+  },
+  {
+    "name": "ABDURAXMONOVA DILFUZA SHARIFJON QIZI",
+    "subject": "Matematika",
+    "position": "Yuqori sinf o‘qituvchisi"
+  },
+  {
+    "name": "ASLONOVA MAXLIYOXON SHAVKATJON QIZI",
+    "subject": "Ona tili va adabiyot (O‘zb)",
+    "position": "Yuqori sinf o‘qituvchisi"
+  },
+  {
+    "name": "VOXIDOVA MATLUBA MARIBBEKOVNA",
+    "subject": "Ingliz tili",
+    "position": "Yuqori sinf o‘qituvchisi"
+  },
+  {
+    "name": "ERKINJONOVA NILUFAR ANVARJON QIZI",
+    "subject": "Rus tili",
+    "position": "Yuqori sinf o‘qituvchisi"
+  },
+  {
+    "name": "IMOMALIYEV NURIDDIN UMMATALI O‘G‘LI",
+    "subject": "Ingliz tili",
+    "position": "Yuqori sinf o‘qituvchisi"
+  },
+  {
+    "name": "OLIMOV RASULJON KUCHKAROVICH",
+    "subject": "Jismoniy tarbiya",
+    "position": "Yuqori sinf o‘qituvchisi"
+  },
+  {
+    "name": "RAUFJONOVA NOZIMA MAMAZOXIT QIZI",
+    "subject": "Matematika",
+    "position": "Yuqori sinf o‘qituvchisi"
+  },
+  {
+    "name": "ERGASHEVA IQLIMAXON NIMATJON QIZI",
+    "subject": "Rus tili",
+    "position": "Yuqori sinf o‘qituvchisi"
+  },
+  {
+    "name": "IBRAGIMOV OYBEK ISROILOVICH",
+    "subject": "Kasbiy ta'lim",
+    "position": "Yuqori sinf o‘qituvchisi"
+  },
+  {
+    "name": "ISROILOVA SABOHAT OYBEK QIZI",
+    "subject": "Rus tili",
+    "position": "Yuqori sinf o‘qituvchisi"
+  },
+  {
+    "name": "ABDULXAPIZOVA MOXLAROYIM BEKMUROD QIZI",
+    "subject": "Ingliz tili",
+    "position": "Yuqori sinf o‘qituvchisi"
+  },
+  {
+    "name": "TALATBEKOV NURMUXAMMADBEK TOLIBBEK O‘G‘LI",
+    "subject": "Ingliz tili",
+    "position": "Yuqori sinf o‘qituvchisi"
+  },
+  {
+    "name": "NASRIDDINOV NODIRJON RUXIDDINOVICH",
+    "subject": "Ona tili va adabiyot (O‘zb)",
+    "position": "Boshlang‘ich sinf o‘qituvchisi"
+  },
+  {
+    "name": "SOBIROVA DILDORA ABDILXAYEVNA",
+    "subject": "Tarix",
+    "position": "Yuqori sinf o‘qituvchisi"
+  },
+  {
+    "name": "AXMADJONOVA ZEBINISO MA’RUFJON QIZI",
+    "subject": "Ona tili va adabiyot (O‘zb)",
+    "position": "Yuqori sinf o‘qituvchisi"
+  },
+  {
+    "name": "JO‘RAYEV SHERZOD RAXIMJONOVICH",
+    "subject": "Jismoniy tarbiya",
+    "position": "Yuqori sinf o‘qituvchisi"
+  },
+  {
+    "name": "BURXONOVA FERUZAXON SIROJIDDINOVNA",
+    "subject": "Biologiya",
+    "position": "Yuqori sinf o‘qituvchisi"
+  },
+  {
+    "name": "SHOKIROVA MUNOJAT XASANBAYEVNA",
+    "subject": "Adabiyot",
+    "position": "Boshlang‘ich sinf o‘qituvchisi"
+  },
+  {
+    "name": "AKRAMOVA MUSLIMAXON AXAD QIZI",
+    "subject": "Boshlang'ich ta'lim",
+    "position": "Boshlang‘ich sinf o‘qituvchisi"
+  },
+  {
+    "name": "SOLIYEVA UMIDA SODIQJON QIZI",
+    "subject": "Fizika",
+    "position": "Yuqori sinf o‘qituvchisi"
+  }
 ];
 
 // Demo ballar (haqiqiy ballarni qo'lda kiritish mumkin)
