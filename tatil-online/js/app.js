@@ -263,8 +263,15 @@ async function syncSchoolData() {
     if (!response.ok) return;
     const remote = await response.json();
     if (!remote.initialized) return;
-    if (Array.isArray(remote.students)) STUDENTS.splice(0, STUDENTS.length, ...remote.students);
-    if (Array.isArray(remote.teachers)) TEACHERS.splice(0, TEACHERS.length, ...remote.teachers);
+    // Serverdagi bo‘sh/yaroqsiz ro‘yxat mahalliy asosiy o‘quvchilar bazasini yashirib qo‘ymasligi kerak.
+    if (Array.isArray(remote.students) && remote.students.length > 0) {
+      STUDENTS.splice(0, STUDENTS.length, ...remote.students);
+    } else if (STUDENTS.length === 0 && Array.isArray(remote.students)) {
+      console.warn('Serverda o‘quvchilar ro‘yxati bo‘sh; mahalliy ro‘yxat saqlab qolindi.');
+    }
+    if (Array.isArray(remote.teachers) && remote.teachers.length > 0) {
+      TEACHERS.splice(0, TEACHERS.length, ...remote.teachers);
+    }
     renderStats(); renderReyting(); renderClassRanking(); renderClasses();
     renderOneClass(); renderTeachers(); renderKitobxonlik();
   } catch (error) {
