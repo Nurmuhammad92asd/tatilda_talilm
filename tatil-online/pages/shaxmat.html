@@ -86,7 +86,11 @@
  function connectRoom(id,role){
   if(!baseEndpoint()){setConnection('Avval Cloudflare Worker manzilini kiriting.');return}
   if(socket){try{socket.close()}catch(e){}}
-  roomId=id;myRole=role;onlineMode=true;remoteState=null;\n  const chosenKind=entryStatus.value;\n  if(role!=='watch'&&((tournament==='students'&&chosenKind!=='O‘quvchi')||(tournament==='parents'&&chosenKind!=='Ota-ona'))){setConnection(tournament==='students'?'O‘quvchilar turniriga faqat o‘quvchi maqomi bilan kirish mumkin.':'Ota-onalar turniriga faqat ota-ona maqomi bilan kirish mumkin.');onlineMode=false;return}\n  if(role==='white'){whiteName.value=entryName.value.trim()||whiteName.value;whiteRole.value=chosenKind}\n  if(role==='black'){blackName.value=entryName.value.trim()||blackName.value;blackRole.value=chosenKind}selected=null;targets=[];pendingPromotion=null;
+  roomId=id;myRole=role;onlineMode=true;remoteState=null;
+  const chosenKind=entryStatus.value;
+  if(role!=='watch'&&((tournament==='students'&&chosenKind!=='O‘quvchi')||(tournament==='parents'&&chosenKind!=='Ota-ona'))){setConnection(tournament==='students'?'O‘quvchilar turniriga faqat o‘quvchi maqomi bilan kirish mumkin.':'Ota-onalar turniriga faqat ota-ona maqomi bilan kirish mumkin.');onlineMode=false;return}
+  if(role==='white'){whiteName.value=entryName.value.trim()||whiteName.value;whiteRole.value=chosenKind}
+  if(role==='black'){blackName.value=entryName.value.trim()||blackName.value;blackRole.value=chosenKind}selected=null;targets=[];pendingPromotion=null;
   roomInput.value=id;makeLinks();flipped=role==='black';
   const participantKey='tt_chess_participant_'+id+'_'+role;
   let participant=localStorage.getItem(participantKey);
@@ -215,7 +219,9 @@
   if(!baseEndpoint()){setConnection('Avval Cloudflare Worker manzilini kiriting.');return}
   try{
    setConnection('Yangi xona ochilmoqda…');
-   const chosenKind=entryStatus.value;\n   if((selectedTournament==='students'&&chosenKind!=='O‘quvchi')||(selectedTournament==='parents'&&chosenKind!=='Ota-ona'))throw new Error(selectedTournament==='students'?'O‘quvchilar turniri uchun maqomni “O‘quvchi” qilib tanlang.':'Ota-onalar turniri uchun maqomni “Ota-ona” qilib tanlang.');\n   const response=await fetch(baseEndpoint()+'/api/rooms',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({tournament:selectedTournament})});
+   const chosenKind=entryStatus.value;
+   if((selectedTournament==='students'&&chosenKind!=='O‘quvchi')||(selectedTournament==='parents'&&chosenKind!=='Ota-ona'))throw new Error(selectedTournament==='students'?'O‘quvchilar turniri uchun maqomni “O‘quvchi” qilib tanlang.':'Ota-onalar turniri uchun maqomni “Ota-ona” qilib tanlang.');
+   const response=await fetch(baseEndpoint()+'/api/rooms',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({tournament:selectedTournament})});
    if(!response.ok)throw new Error('Server xonani ochmadi.');
    const data=await response.json();hostRole=data.hostRole||'white';connectRoom(data.roomId,hostRole,selectedTournament);
   }catch(e){setConnection('Xona ochilmadi: '+e.message)}
@@ -248,7 +254,8 @@
  function loadLichessFromInput(){const raw=document.getElementById('gameUrl').value.trim();const m=raw.match(/lichess\.org\/(?:embed\/game\/)?([A-Za-z0-9]{8})/);if(!m){document.getElementById('liveArea').innerHTML='<p class="hint">Lichess partiya havolasini to‘g‘ri kiriting.</p>';return}loadLichess(m[1])}
  document.getElementById('loadGame').onclick=loadLichessFromInput;
  if(gameParam){document.getElementById('gameUrl').value='https://lichess.org/'+gameParam;loadLichess(gameParam)}
- tournamentInput.addEventListener('change',()=>{entryStatus.value=tournamentInput.value==='parents'?'Ota-ona':'O‘quvchi'});\n updatePlayers();render();
+ tournamentInput.addEventListener('change',()=>{entryStatus.value=tournamentInput.value==='parents'?'Ota-ona':'O‘quvchi'});
+ updatePlayers();render();
  window.addEventListener('beforeunload',()=>{if(socket)socket.close()});
 })();
 </script>
