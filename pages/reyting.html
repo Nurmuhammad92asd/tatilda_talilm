@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Reyting — Tatil Online</title>
   <link rel="stylesheet" href="../css/style.css">
-</head>
+<style>.bp-hero{background:linear-gradient(125deg,#14234d,#315cb5);color:white;border-radius:24px;padding:28px;margin:20px 0}.bp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:18px 0}.bp-tile{background:#edf3ff;color:#14234d;border-radius:16px;padding:16px}.bp-tile strong{display:block;font-size:20px}.bp-note{padding:16px;background:#eff6ff;border-radius:12px;color:#1e3a8a}.bp-scroll{overflow-x:auto}.bp-rule{display:flex;justify-content:space-between;gap:12px;padding:12px;border-bottom:1px solid #dbe4f0}.bp-rule b{white-space:nowrap}</style></head>
 <body>
   <header class="navbar">
     <div class="logo">🏫 54-maktab <span>Tatil Online</span></div>
@@ -23,7 +23,7 @@
     <p>Maktab · sinf · o'quvchi reytinglari</p>
   </div>
 
-  <div class="container">
+  <div class="container"><section class="bp-hero"><small>54-MAKTAB • BILIM POINT</small><h1>Har bir bilim — yangi yutuq!</h1><p>273 o‘quvchi · 14 sinf · 0 boshlang‘ich ball</p><p>Reytingga faqat tasdiqlangan natijalar kiritiladi.</p></section><h2>Reyting yo‘nalishlari</h2><div class="bp-grid"><div class="bp-tile"><strong>🏆 TOP BILIMDON</strong><p>Hali tasdiqlangan natija yo‘q</p></div><div class="bp-tile"><strong>🏫 ENG FAOL SINF</strong><p>Hali tasdiqlangan natija yo‘q</p></div><div class="bp-tile"><strong>📚 KITOBXON</strong><p>Hali tasdiqlangan natija yo‘q</p></div><div class="bp-tile"><strong>🧠 TEST CHEMPIONI</strong><p>Hali tasdiqlangan natija yo‘q</p></div><div class="bp-tile"><strong>♟ YOSH GROSSMEYSTER</strong><p>Hali tasdiqlangan natija yo‘q</p></div><div class="bp-tile"><strong>🚀 HAFTA KASHFIYOTI</strong><p>Hali tasdiqlangan natija yo‘q</p></div></div><h2>Ball to‘plash qoidalari</h2><div class="bp-rule"><span>📝 Test — har bir to‘g‘ri javob</span><b>+2 ball</b></div><div class="bp-rule"><span>📚 Kitob va mazmun sinovi</span><b>+20 ball</b></div><div class="bp-rule"><span>🎧 Audio va savollar</span><b>+10 ball</b></div><div class="bp-rule"><span>📖 Hikoya va savollar</span><b>+5 ball</b></div><div class="bp-rule"><span>🎓 Ustoz topshirig‘i</span><b>+20 gacha ball</b></div><div class="bp-rule"><span>♟ Shaxmat g‘alabasi</span><b>+5 ball</b></div><div class="bp-rule"><span>🧩 Mantiqiy masala</span><b>+5 ball</b></div><div class="bp-rule"><span>💡 Ma’qullangan taklif</span><b>+15 ball</b></div><h2 style="margin-top:24px">Rivojlanish darajalari</h2><div class="bp-grid"><div class="bp-tile"><strong>🌱 Yosh izlanuvchi</strong><p>0–99 ball</p></div><div class="bp-tile"><strong>📗 Faol bilimdon</strong><p>100–249 ball</p></div><div class="bp-tile"><strong>🥉 Bronza bilimdon</strong><p>250–499 ball</p></div><div class="bp-tile"><strong>🥈 Kumush bilimdon</strong><p>500–749 ball</p></div><div class="bp-tile"><strong>🥇 Oltin bilimdon</strong><p>750–999 ball</p></div><div class="bp-tile"><strong>💎 Super intellekt</strong><p>1000+ ball</p></div></div><p class="bp-note">Sinf reytingi = tasdiqlangan jami ball / sinfdagi jami o‘quvchilar. Haftalik, oylik va umumiy natijalar bazaga ulanishi kutilmoqda. Hozircha ball berish avtomatlashtirilmagan.</p>
 
     <!-- O'QUVCHI REYTINGI -->
     <h2 style="color:#1e3a8a;margin-bottom:14px">🥇 O'quvchilar reytingi (TOP-10)</h2>
@@ -31,7 +31,7 @@
       <select id="reytingClass"></select>
     </div>
     <div class="podium" id="podium"></div>
-    <table>
+    <div class="bp-scroll"><table>
       <thead>
         <tr>
           <th>O'rin</th><th>F.I.Sh.</th><th>Sinf</th>
@@ -39,13 +39,13 @@
         </tr>
       </thead>
       <tbody id="reytingBody"></tbody>
-    </table>
+    </table></div>
 
     <br><br>
 
     <!-- SINF REYTINGI -->
     <h2 style="color:#1e3a8a;margin-bottom:14px">🏫 Sinflar reytingi</h2>
-    <table>
+    <div class="bp-scroll"><table>
       <thead>
         <tr>
           <th>O'rin</th><th>Sinf</th><th>Jami</th>
@@ -53,11 +53,11 @@
         </tr>
       </thead>
       <tbody id="classRankBody"></tbody>
-    </table>
+    </table></div>
 
   </div>
 
-  <footer><p>© 2024 54-maktab — Tatil Online</p></footer>
+  <footer><p>© 2026 54-maktab — Tatil Online</p></footer>
   <script src="../js/data.js"></script>
   <script src="../js/app.js"></script>
 </body>
