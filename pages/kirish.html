@@ -10,6 +10,7 @@
 * {
     box-sizing: border-box;
 }
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
@@ -18,27 +19,33 @@ body {
     display: grid;
     place-items: center;
 }
+
 .login {
     background: white;
-    width: min(440px, 92%);
+    width: min(440px,92%);
     padding: 32px;
     border-radius: 24px;
     box-shadow: 0 20px 60px #0004;
 }
+
 .logo {
     text-align: center;
     font-size: 55px;
 }
+
 h1,p {
     text-align: center;
 }
+
 h1 {
     color: #14234d;
 }
+
 .subtitle {
     color: #64748b;
     letter-spacing: 3px;
 }
+
 .info {
     background: #eff6ff;
     color: #1e40af;
@@ -47,10 +54,12 @@ h1 {
     text-align: center;
     margin-bottom: 24px;
 }
+
 label {
     font-weight: bold;
     color: #14234d;
 }
+
 input,select,button {
     width: 100%;
     padding: 14px;
@@ -59,6 +68,7 @@ input,select,button {
     border: 1px solid #ccd5df;
     font-size: 16px;
 }
+
 button {
     background: linear-gradient(135deg,#059669,#10b981);
     color: white;
@@ -66,15 +76,18 @@ button {
     cursor: pointer;
     font-weight: bold;
 }
+
 button:disabled {
     opacity: .5;
     cursor: not-allowed;
 }
+
 #status {
     color: #087f5b;
     font-size: 14px;
     line-height: 1.5;
 }
+
 .back {
     display: block;
     text-align: center;
@@ -131,22 +144,20 @@ button:disabled {
 
 </select>
 
-<label for="fullName">To‘liq ism-familiyangiz</label>
+<label for="studentName">Ism-familiyangiz</label>
 
-<input id="fullName"
-       placeholder="Familiya, ism, sharif"
-       maxlength="150"
-       autocomplete="off"
-       required>
+<select id="studentName" required disabled>
+    <option value="">Avval sinfni tanlang</option>
+</select>
 
-<button id="enter" type="submit">
+<button id="enter" type="submit" disabled>
     🎓 PLATFORMAGA KIRISH
 </button>
 
 </form>
 
 <p id="status" role="status">
-    Sinfingiz va to‘liq F.I.Sh.ingizni kiriting.
+    Sinfingizni tanlang.
 </p>
 
 <a class="back" href="../index.html">
@@ -157,89 +168,160 @@ button:disabled {
 
 <script type="module">
 
-const form = document.getElementById('loginForm');
+const classId = document.getElementById('classId');
+const studentName = document.getElementById('studentName');
 const enter = document.getElementById('enter');
 const status = document.getElementById('status');
+const form = document.getElementById('loginForm');
 
-form.addEventListener('submit', async (event) => {
+let requestNumber = 0;
+let loadedClass = null;
+let students = [];
+let clientModule = null;
 
-    event.preventDefault();
+async function connectSupabase() {
 
-    const classId =
-        document.getElementById('classId').value;
+    if (!clientModule) {
 
-    const fullName =
-        document.getElementById('fullName').value.trim();
+        clientModule = await import(
+            '../js/supabase-client.js'
+        );
 
-    if (!classId || !fullName) {
+    }
 
-        status.textContent =
-            'Barcha maydonlarni to‘ldiring.';
+    await clientModule.guestLogin();
 
+    return clientModule.supabase;
+
+}
+
+classId.addEventListener('change', async () => {
+
+    const currentRequest = ++requestNumber;
+    const selectedClass = classId.value;
+
+    loadedClass = null;
+    students = [];
+
+    studentName.replaceChildren(
+        new Option('Ism-familiyani tanlang', '')
+    );
+
+    studentName.disabled = true;
+    enter.disabled = true;
+
+    if (!selectedClass) {
+
+        status.textContent = 'Sinfingizni tanlang.';
         return;
 
     }
 
-    enter.disabled = true;
-
-    enter.textContent = 'TEKSHIRILMOQDA...';
-
     status.textContent =
-        'O‘quvchi ma’lumotlari tekshirilmoqda...';
+        'O‘quvchilar ro‘yxati yuklanmoqda...';
 
     try {
 
-        const { supabase, guestLogin } =
-            await import('../js/supabase-client.js');
-
-        await guestLogin();
+        const supabase = await connectSupabase();
 
         const { data, error } = await supabase.rpc(
-            'check_student',
+            'get_student_options',
             {
-                p_class_id: classId,
-                p_full_name: fullName
+                p_class_id: selectedClass
             }
         );
 
+        if (currentRequest !== requestNumber) return;
+
         if (error) throw error;
 
-        if (data !== true) {
+        if (!data || data.length === 0) {
 
             status.textContent =
-                'O‘quvchi topilmadi. Sinf va to‘liq ' +
-                'ism-familiyangizni tekshiring.';
+                'Bu sinfda o‘quvchilar topilmadi.';
 
             return;
 
         }
 
-        sessionStorage.setItem(
-            'tatil_guest',
-            JSON.stringify({
-                school: '54',
-                class_id: classId,
-                full_name: fullName,
-                verified: false
-            })
-        );
+        students = data;
+        loadedClass = selectedClass;
 
-        status.textContent = 'Xush kelibsiz!';
+        const totals = new Map();
+        const seen = new Map();
 
-        window.location.href = '../index.html';
+        for (const student of students) {
+            const name = student.display_name;
+            totals.set(name, (totals.get(name) || 0) + 1);
+        }
+
+        students.forEach((student, index) => {
+
+            const name = student.display_name;
+            const count = (seen.get(name) || 0) + 1;
+
+            seen.set(name, count);
+
+            const label = totals.get(name) > 1
+                ? name + ' (' + count + ')'
+                : name;
+
+            studentName.add(
+                new Option(label, String(index))
+            );
+
+        });
+
+        studentName.disabled = false;
+
+        status.textContent =
+            students.length +
+            ' nafar o‘quvchi topildi. O‘zingizni tanlang.';
 
     } catch (error) {
+
+        if (currentRequest !== requestNumber) return;
 
         status.textContent =
             'Ulanish xatosi: ' + error.message;
 
-    } finally {
-
-        enter.disabled = false;
-
-        enter.textContent = '🎓 PLATFORMAGA KIRISH';
-
     }
+
+});
+
+studentName.addEventListener('change', () => {
+
+    enter.disabled =
+        studentName.value === '' ||
+        loadedClass !== classId.value;
+
+});
+
+form.addEventListener('submit', (event) => {
+
+    event.preventDefault();
+
+    if (
+        studentName.value === '' ||
+        loadedClass !== classId.value
+    ) return;
+
+    const selectedStudent =
+        students[Number(studentName.value)];
+
+    if (!selectedStudent) return;
+
+    sessionStorage.setItem(
+        'tatil_guest',
+        JSON.stringify({
+            school: '54',
+            class_id: loadedClass,
+            full_name: selectedStudent.display_name,
+            verified: false
+        })
+    );
+
+    window.location.href = '../index.html';
 
 });
 
