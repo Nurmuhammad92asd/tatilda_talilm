@@ -1,227 +1,28 @@
-// Yangi o‘quvchini qo‘lda qo‘shish (ushbu brauzerda saqlanadi).
-function addStudent(e) {
-  e.preventDefault();
-  const name = document.getElementById('studentName').value.trim().replace(/\s+/g, ' ');
-  const cls = document.getElementById('studentClass').value.trim().toUpperCase();
-  const gender = document.getElementById('studentGender').value;
-  const region = document.getElementById('studentRegion').value.trim();
-  const district = document.getElementById('studentDistrict').value.trim();
-  const message = document.getElementById('studentFormMessage');
-  if (!name || !/^\d{1,2}-[A-Z]$/.test(cls) || !gender) {
-    message.textContent = 'F.I.Sh., sinf (masalan 5-A) va jinsni to‘g‘ri kiriting.';
-    message.style.color = '#b91c1c';
-    return;
-  }
-  const duplicate = STUDENTS.some(s => s.name.trim().toLocaleLowerCase() === name.toLocaleLowerCase() && s.class === cls);
-  if (duplicate) {
-    message.textContent = 'Bu o‘quvchi ushbu sinf ro‘yxatida bor.';
-    message.style.color = '#b91c1c';
-    return;
-  }
-  const student = { id: Date.now(), name, gender, class: cls, region, district, doc: '', score: 0, booksRead: 0, onlineHours: 0 };
-  STUDENTS.push(student);
-  try {
-    const added = JSON.parse(localStorage.getItem('tt_added_students') || '[]');
-    added.push(student);
-    localStorage.setItem('tt_added_students', JSON.stringify(added));
-    localStorage.setItem('tt_students', JSON.stringify(STUDENTS));
-  } catch (error) {
-    STUDENTS.pop();
-    message.textContent = 'Brauzer xotirasiga saqlab bo‘lmadi. Xotira sozlamalarini tekshiring.';
-    message.style.color = '#b91c1c';
-    return;
-  }
-  e.target.reset();
-  renderAdminStudents();
-  message.textContent = name + ' ro‘yxatga qo‘shildi.';
-  message.style.color = '#15803d';
-}
-
-// Login holati
-let isLogged = localStorage.getItem('tt_admin') === '1';
-
-function initAdmin() {
-  const loginBox = document.getElementById('loginBox');
-  const panel = document.getElementById('adminPanel');
-  if (!loginBox) return;
-
-  if (isLogged) {
-    loginBox.style.display = 'none';
-    panel.style.display = 'block';
-    renderAdminClasses();
-    renderAdminTasks();
-    renderAdminNews();
-    renderAdminStudents();
-  } else {
-    loginBox.style.display = 'block';
-    panel.style.display = 'none';
-  }
-
-  document.getElementById('loginForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const pass = document.getElementById('adminPass').value;
-    if (pass === ADMIN_PASSWORD) {
-      localStorage.setItem('tt_admin', '1');
-      isLogged = true;
-      location.reload();
-    } else {
-      document.getElementById('loginError').textContent = "Parol noto'g'ri!";
-    }
-  });
-}
-
-function logout() {
-  localStorage.removeItem('tt_admin');
-  isLogged = false;
-  location.reload();
-}
-
-// Tablar
-function initTabs() {
-  document.querySelectorAll('.admin-tabs button').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.admin-tabs button').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById(btn.dataset.tab).classList.add('active');
-    });
-  });
-}
-
-// O'quvchi ballini tahrirlash
-function renderAdminStudents() {
-  const tbody = document.getElementById('adminStudents');
-  const clsSelect = document.getElementById('adminClassFilter');
-  if (!tbody) return;
-  const classes = getClasses();
-  clsSelect.innerHTML = `<option value="">Barcha sinflar</option>` +
-    classes.map(c => `<option value="${c}">${c}</option>`).join('');
-
-  function draw() {
-    const cls = clsSelect.value;
-    let arr = [...STUDENTS];
-    if (cls) arr = arr.filter(s => s.class === cls);
-    arr.sort((a,b) => a.name.localeCompare(b.name));
-    tbody.innerHTML = arr.map(s => `
-      <tr>
-        <td>${s.name}</td>
-        <td>${s.class}</td>
-        <td><input type="number" min="0" max="100" value="${s.score}" data-id="${s.id}" class="score-input" style="width:70px;padding:6px;border:1px solid #cbd5e1;border-radius:6px"></td>
-        <td><input type="number" min="0" max="100" value="${s.booksRead}" data-id="${s.id}" class="book-input" style="width:70px;padding:6px;border:1px solid #cbd5e1;border-radius:6px"></td>
-        <td><input type="number" min="0" max="500" value="${s.onlineHours}" data-id="${s.id}" class="hour-input" style="width:70px;padding:6px;border:1px solid #cbd5e1;border-radius:6px"></td>
-        <td><button onclick="saveStudent(${s.id})" style="padding:6px 12px;background:#16a34a;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:13px">Saqlash</button></td>
-      </tr>
-    `).join('');
-  }
-  clsSelect.addEventListener('change', draw);
-  draw();
-}
-
-function saveStudent(id) {
-  const s = STUDENTS.find(x => x.id === id);
-  if (!s) return;
-  s.score = +document.querySelector(`.score-input[data-id="${id}"]`).value;
-  s.booksRead = +document.querySelector(`.book-input[data-id="${id}"]`).value;
-  s.onlineHours = +document.querySelector(`.hour-input[data-id="${id}"]`).value;
-  localStorage.setItem('tt_students', JSON.stringify(STUDENTS));
-  alert(`${s.name} — saqlandi!`);
-}
-
-// Vazifa qo'shish
-function renderAdminTasks() {
-  const tbody = document.getElementById('adminTasks');
-  const clsSelect = document.getElementById('taskClassSelect');
-  if (!tbody) return;
-  const classes = getClasses();
-  clsSelect.innerHTML = classes.map(c => `<option value="${c}">${c}</option>`).join('');
-
-  tbody.innerHTML = TASKS.map(t => `
-    <tr>
-      <td>${t.subject}</td>
-      <td>${t.class}</td>
-      <td>${t.title}</td>
-      <td>${t.deadline}</td>
-      <td><button onclick="deleteTask(${t.id})" class="danger" style="padding:6px 12px;background:#dc2626;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:13px">O'chirish</button></td>
-    </tr>
-  `).join('');
-}
-
-function addTask(e) {
-  e.preventDefault();
-  const subject = document.getElementById('taskSubject').value.trim();
-  const cls = document.getElementById('taskClassSelect').value;
-  const title = document.getElementById('taskTitle').value.trim();
-  const desc = document.getElementById('taskDesc').value.trim();
-  const deadline = document.getElementById('taskDeadline').value;
-  if (!subject || !title) { alert("Fan va sarlavhani kiriting!"); return; }
-  const id = Math.max(0, ...TASKS.map(t => t.id)) + 1;
-  TASKS.push({ id, subject, class: cls, title, desc, deadline });
-  saveTasks();
-  renderAdminTasks();
-  e.target.reset();
-  alert("Vazifa qo'shildi!");
-}
-
-function deleteTask(id) {
-  if (!confirm("O'chirishni tasdiqlaysizmi?")) return;
-  TASKS = TASKS.filter(t => t.id !== id);
-  saveTasks();
-  renderAdminTasks();
-}
-
-// E'lon qo'shish
-function renderAdminNews() {
-  const tbody = document.getElementById('adminNews');
-  if (!tbody) return;
-  tbody.innerHTML = NEWS.map(n => `
-    <tr>
-      <td>${n.date}</td>
-      <td>${n.title}</td>
-      <td>${n.text.slice(0, 50)}...</td>
-      <td><button onclick="deleteNews(${n.id})" class="danger" style="padding:6px 12px;background:#dc2626;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:13px">O'chirish</button></td>
-    </tr>
-  `).join('');
-}
-
-function addNews(e) {
-  e.preventDefault();
-  const date = document.getElementById('newsDate').value;
-  const title = document.getElementById('newsTitle').value.trim();
-  const text = document.getElementById('newsText').value.trim();
-  if (!title || !text) { alert("Sarlavha va matnni kiriting!"); return; }
-  const id = Math.max(0, ...NEWS.map(n => n.id)) + 1;
-  NEWS.push({ id, date, title, text });
-  saveNews();
-  renderAdminNews();
-  e.target.reset();
-  alert("E'lon qo'shildi!");
-}
-
-function deleteNews(id) {
-  if (!confirm("O'chirishni tasdiqlaysizmi?")) return;
-  NEWS = NEWS.filter(n => n.id !== id);
-  saveNews();
-  renderAdminNews();
-}
-
-// ===== SAQLANGAN O'QUVCHILARNI QAYTA YUKLASH =====
-(function loadSavedStudents() {
-  const saved = JSON.parse(localStorage.getItem('tt_students') || 'null');
-  if (saved) {
-    saved.forEach(s => {
-      const found = STUDENTS.find(x => x.id === s.id);
-      if (found) { found.score = s.score; found.booksRead = s.booksRead; found.onlineHours = s.onlineHours; }
-    });
-  }
+(() => {
+const DEFAULT_API="https://54-maktab-live-chess.nurmuhammadtalatbekov.workers.dev";
+let apiBase=(localStorage.getItem("tt_api_base")||DEFAULT_API).replace(/\/+$/,""),token=sessionStorage.getItem("tt_admin_token")||"",school={students:[],teachers:[],tasks:[],news:[]};
+const $=id=>document.getElementById(id),esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const status=(id,msg,kind="")=>{const e=$(id);if(e){e.textContent=msg;e.className="status "+kind;}};
+const api=async(path,opts={})=>{const headers={"content-type":"application/json",...(opts.headers||{})};if(token)headers.authorization="Bearer "+token;const r=await fetch(apiBase+path,{...opts,headers});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||"Server bilan bog‘lanishda xatolik.");return d;};
+const normS=s=>({id:Number(s.id)||Date.now(),name:String(s.name||"").trim().replace(/\s+/g," "),class:String(s.class||"").trim().toUpperCase(),score:Math.max(0,Math.min(100,Number(s.score)||0)),booksRead:Math.max(0,Number(s.booksRead)||0),onlineHours:Math.max(0,Number(s.onlineHours)||0)});
+const normT=t=>({id:String(t.id||(crypto.randomUUID?crypto.randomUUID():Date.now())),name:String(t.name||"").trim().replace(/\s+/g," "),subject:String(t.subject||"").trim(),position:String(t.position||"Fan o‘qituvchisi").trim()});
+async function save(){status("syncStatus","Saqlanmoqda…");await api("/api/admin/data",{method:"PUT",body:JSON.stringify(school)});status("syncStatus","✓ Serverga saqlandi","ok");}
+function drawS(){const q=$("studentSearch").value.trim().toLocaleLowerCase(),a=school.students.filter(s=>(s.name+" "+s.class).toLocaleLowerCase().includes(q)).sort((x,y)=>x.class.localeCompare(y.class,"uz")||x.name.localeCompare(y.name,"uz"));$("studentCount").textContent=school.students.length+" nafar";$("studentsTable").innerHTML=a.map(s=>'<tr><td>'+esc(s.name)+'</td><td>'+esc(s.class)+'</td><td>'+s.score+'</td><td>'+s.booksRead+'</td><td>'+s.onlineHours+'</td><td><button class="btn" data-edit-s="'+s.id+'">Tahrir</button> <button class="btn danger" data-del-s="'+s.id+'">O‘chirish</button></td></tr>').join("")||'<tr><td colspan="6">O‘quvchilar topilmadi.</td></tr>';}
+function drawT(){const q=$("teacherSearch").value.trim().toLocaleLowerCase(),a=school.teachers.filter(t=>(t.name+" "+t.subject).toLocaleLowerCase().includes(q)).sort((x,y)=>x.name.localeCompare(y.name,"uz"));$("teacherCount").textContent=school.teachers.length+" nafar";$("teachersTable").innerHTML=a.map(t=>'<tr><td>'+esc(t.name)+'</td><td>'+esc(t.subject)+'</td><td>'+esc(t.position)+'</td><td><button class="btn" data-edit-t="'+esc(t.id)+'">Tahrir</button> <button class="btn danger" data-del-t="'+esc(t.id)+'">O‘chirish</button></td></tr>').join("")||'<tr><td colspan="4">O‘qituvchilar topilmadi.</td></tr>';}
+function resetS(){$("studentForm").reset();$("studentId").value="";$("studentScore").value=0;$("studentBooks").value=0;$("studentHours").value=0;$("studentFormTitle").textContent="➕ O‘quvchi qo‘shish";$("studentSubmit").textContent="O‘quvchini saqlash";$("cancelStudentEdit").classList.add("hidden");}
+function resetT(){$("teacherForm").reset();$("teacherId").value="";$("teacherFormTitle").textContent="➕ O‘qituvchi qo‘shish";$("teacherSubmit").textContent="O‘qituvchini saqlash";$("cancelTeacherEdit").classList.add("hidden");}
+async function login(){apiBase=$("apiBase").value.trim().replace(/\/+$/,"");if(!/^https:\/\/[a-z0-9.-]+$/i.test(apiBase))throw Error("Server manzilini https://...workers.dev ko‘rinishida kiriting.");const x=await api("/api/admin/login",{method:"POST",body:JSON.stringify({password:$("adminPassword").value})});token=x.token;sessionStorage.setItem("tt_admin_token",token);localStorage.setItem("tt_api_base",apiBase);$("apiBaseActive").value=apiBase;const d=await api("/api/admin/data");if(!d.initialized){school={students:(window.STUDENTS||[]).map(normS),teachers:(window.TEACHERS||[]).map(normT),tasks:[],news:[]};await save();}else school=d.data;$("loginView").classList.add("hidden");$("adminView").classList.remove("hidden");$("adminPassword").value="";drawS();drawT();status("syncStatus","✓ Server bilan ulandi","ok");}
+async function restore(){if(!token)return;try{const d=await api("/api/admin/data");school=d.data||{students:[],teachers:[],tasks:[],news:[]};$("apiBaseActive").value=apiBase;$("loginView").classList.add("hidden");$("adminView").classList.remove("hidden");drawS();drawT();status("syncStatus","✓ Server bilan ulandi","ok");}catch(_){token="";sessionStorage.removeItem("tt_admin_token");}}
+$("loginBtn").addEventListener("click",async()=>{$("loginMessage").textContent="";$("loginBtn").disabled=true;$("loginBtn").textContent="Tekshirilmoqda…";try{await login();}catch(e){$("loginMessage").textContent=e.message;}finally{$("loginBtn").disabled=false;$("loginBtn").textContent="Kirish";}});
+$("adminPassword").addEventListener("keydown",e=>{if(e.key==="Enter")$("loginBtn").click();});
+$("logoutBtn").addEventListener("click",()=>{token="";sessionStorage.removeItem("tt_admin_token");location.reload();});
+$("saveApiBtn").addEventListener("click",()=>{const v=$("apiBaseActive").value.trim().replace(/\/+$/,"");if(!/^https:\/\/[a-z0-9.-]+$/i.test(v))return status("syncStatus","Server manzili noto‘g‘ri.","err");apiBase=v;localStorage.setItem("tt_api_base",v);status("syncStatus","Manzil saqlandi. Qayta kiring.","ok");});
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===b.dataset.panel));}));
+$("studentForm").addEventListener("submit",async e=>{e.preventDefault();const id=$("studentId").value,s=normS({id:id||Date.now(),name:$("studentName").value,class:$("studentClass").value,score:$("studentScore").value,booksRead:$("studentBooks").value,onlineHours:$("studentHours").value});if(!s.name||!/^\d{1,2}-[A-Z]$/.test(s.class))return status("studentStatus","F.I.Sh. va sinfni (5-A) to‘g‘ri kiriting.","err");if(school.students.some(x=>x.id!==s.id&&x.name.toLowerCase()===s.name.toLowerCase()&&x.class===s.class))return status("studentStatus","Bu o‘quvchi shu sinfda mavjud.","err");if(id)school.students=school.students.map(x=>x.id===s.id?s:x);else school.students.push(s);try{await save();resetS();drawS();status("studentStatus","O‘quvchi saqlandi.","ok");}catch(err){status("studentStatus",err.message,"err");}});
+$("cancelStudentEdit").addEventListener("click",resetS);
+$("teacherForm").addEventListener("submit",async e=>{e.preventDefault();const id=$("teacherId").value,t=normT({id:id||undefined,name:$("teacherName").value,subject:$("teacherSubject").value,position:$("teacherPosition").value});if(!t.name||!t.subject)return status("teacherStatus","F.I.Sh. va fanni kiriting.","err");if(school.teachers.some(x=>x.id!==t.id&&x.name.toLowerCase()===t.name.toLowerCase()&&x.subject.toLowerCase()===t.subject.toLowerCase()))return status("teacherStatus","Bu o‘qituvchi shu fan bilan mavjud.","err");if(id)school.teachers=school.teachers.map(x=>x.id===t.id?t:x);else school.teachers.push(t);try{await save();resetT();drawT();status("teacherStatus","O‘qituvchi saqlandi.","ok");}catch(err){status("teacherStatus",err.message,"err");}});
+$("cancelTeacherEdit").addEventListener("click",resetT);$("studentSearch").addEventListener("input",drawS);$("teacherSearch").addEventListener("input",drawT);
+$("studentsTable").addEventListener("click",async e=>{const edit=e.target.closest("[data-edit-s]"),del=e.target.closest("[data-del-s]");if(edit){const s=school.students.find(x=>String(x.id)===edit.dataset.editS);if(!s)return;$("studentId").value=s.id;$("studentName").value=s.name;$("studentClass").value=s.class;$("studentScore").value=s.score;$("studentBooks").value=s.booksRead;$("studentHours").value=s.onlineHours;$("studentFormTitle").textContent="✏️ O‘quvchini tahrirlash";$("studentSubmit").textContent="O‘zgarishni saqlash";$("cancelStudentEdit").classList.remove("hidden");scrollTo({top:0,behavior:"smooth"});}if(del){const id=Number(del.dataset.delS),s=school.students.find(x=>x.id===id);if(!s||!confirm(s.name+" ("+s.class+") o‘chirilsinmi?"))return;const old=school.students;school.students=old.filter(x=>x.id!==id);try{await save();drawS();status("studentStatus","O‘quvchi o‘chirildi.","ok");}catch(err){school.students=old;status("studentStatus",err.message,"err");}}});
+$("teachersTable").addEventListener("click",async e=>{const edit=e.target.closest("[data-edit-t]"),del=e.target.closest("[data-del-t]");if(edit){const t=school.teachers.find(x=>String(x.id)===edit.dataset.editT);if(!t)return;$("teacherId").value=t.id;$("teacherName").value=t.name;$("teacherSubject").value=t.subject;$("teacherPosition").value=t.position;$("teacherFormTitle").textContent="✏️ O‘qituvchini tahrirlash";$("teacherSubmit").textContent="O‘zgarishni saqlash";$("cancelTeacherEdit").classList.remove("hidden");scrollTo({top:0,behavior:"smooth"});}if(del){const id=del.dataset.delT,t=school.teachers.find(x=>String(x.id)===id);if(!t||!confirm(t.name+" o‘chirilsinmi?"))return;const old=school.teachers;school.teachers=old.filter(x=>String(x.id)!==id);try{await save();drawT();status("teacherStatus","O‘qituvchi o‘chirildi.","ok");}catch(err){school.teachers=old;status("teacherStatus",err.message,"err");}}});
+$("apiBase").value=apiBase;restore();
 })();
-
-document.addEventListener('DOMContentLoaded', () => {
-  initAdmin();
-  initTabs();
-  const studentForm = document.getElementById('studentForm');
-  if (studentForm) studentForm.addEventListener('submit', addStudent);
-  const taskForm = document.getElementById('taskForm');
-  if (taskForm) taskForm.addEventListener('submit', addTask);
-  const newsForm = document.getElementById('newsForm');
-  if (newsForm) newsForm.addEventListener('submit', addNews);
-});
