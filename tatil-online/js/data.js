@@ -231,6 +231,48 @@ const STUDENTS = [
   { id:3864566, name:"ДУРУСБЕКОВА ФАРАНГИЗ АЛИМАРДОН ҚИЗИ", birth:40800, gender:"Ayol", class:"9-A", region:"", district:"", doc:"I-NA 0413436" },
   { id:3838666, name:"ИБРАГИМОВА ОДИНА ОЛИМЖОН ҚИЗИ", birth:40697, gender:"Ayol", class:"9-A", region:"Namangan viloyati", district:"To'raqo'rg'on tumani", doc:"I-NA 0395090" },
   { id:3836055, name:"УРАИМЖОНОВА ДИЛРАБО УМАРЖОН ҚИЗИ", birth:41056, gender:"Ayol", class:"9-A", region:"", district:"", doc:"I-NA 0451570" }
+  { id:3802968, name:"АБДУҚАХХОРОВА МУНИСА АКРАМ ҚИЗИ", class:"9-A", score:0, booksRead:0, onlineHours:0 },
+  { id:3799745, name:"НОСИРБАЕВ МУҲАММАД БАХТИЁР ЎҒЛИ", class:"9-A", score:0, booksRead:0, onlineHours:0 },
+  { id:3798160, name:"ПАЗИЛЖАНОВ РУСЛАН МИРСУЛТАН ЎҒЛИ", class:"9-A", score:0, booksRead:0, onlineHours:0 },
+  { id:3794292, name:"ДАДАХОНОВ ОТАБЕК ШАВКАТ ЎҒЛИ", class:"9-A", score:0, booksRead:0, onlineHours:0 },
+  { id:3793023, name:"АБДУКАЮМОВ МУХАММАД ОДИЛЖОН ЎҒЛИ", class:"9-A", score:0, booksRead:0, onlineHours:0 },
+  { id:3351583, name:"АЛОЙИТДИНОВ ФАРРУХБЕК ФАХРИДДИН ЎҒЛИ", class:"8-A", score:0, booksRead:0, onlineHours:0 },
+  { id:2993074, name:"ХАБИБУЛЛАЕВА ДИЛФУЗАХОН ФАХРИТДИН ҚИЗИ", class:"11-A", score:0, booksRead:0, onlineHours:0 },
+  { id:2989733, name:"МАШРАББОЕВА РОБИЯХОН МАЪРУФЖОН ҚИЗИ", class:"11-A", score:0, booksRead:0, onlineHours:0 },
+  { id:2983090, name:"АБДУГАНИЕВА ОЙДИНА АХАТ ҚИЗИ", class:"8-A", score:0, booksRead:0, onlineHours:0 },
+  { id:2949870, name:"QODIRJONOV ULUG`BEK QOSIMJON O`G`LI", class:"7-A", score:0, booksRead:0, onlineHours:0 },
+  { id:2945919, name:"NAJMIDDINOVA ROBIYAXON VASLIDDIN QIZI", class:"7-A", score:0, booksRead:0, onlineHours:0 },
+  { id:2945531, name:"NEMATJONOVA MUBINA BAXTIYOR QIZI", class:"7-A", score:0, booksRead:0, onlineHours:0 },
+  { id:2944995, name:"MUXITDINOVA ZAYNABBEGIM OZODBEK QIZI", class:"7-A", score:0, booksRead:0, onlineHours:0 },
+  { id:2943533, name:"MAMADJONOV SHODIYORBEK SHUXRATJON O`G`LI", class:"7-A", score:0, booksRead:0, onlineHours:0 },
+  { id:2928643, name:"МАХМУДОВА РОБИЯХОН МАНСУРБЕК ҚИЗИ", class:"8-A", score:0, booksRead:0, onlineHours:0 },
+  { id:2859208, name:"ЯКУБОВА АЗИЗАХОН АЗИМ ҚИЗИ", class:"8-A", score:0, booksRead:0, onlineHours:0 },
+  { id:2857078, name:"АХМЕДОВА БАРНОХОН БАХТИЁР ҚИЗИ", class:"8-A", score:0, booksRead:0, onlineHours:0 },
+  { id:2856492, name:"ISMOILJONOV RAHMONJON RUSTAMJON O`G`LI", class:"8-A", score:0, booksRead:0, onlineHours:0 },
+  { id:2855401, name:"НАСРУЛЛАЕВ ЁСИНХОН АБДУЛЛА ЎҒЛИ", class:"8-A", score:0, booksRead:0, onlineHours:0 },
+  { id:2838414, name:"АКБАРЖОНОВА ЗУЛАЙҲО АЛИШЕР ҚИЗИ", class:"8-A", score:0, booksRead:0, onlineHours:0 },
+  { id:2821371, name:"АБДУХАКИМОВ БИЛОЛИДДИН АБДУБОҚИ ЎҒЛИ", class:"8-A", score:0, booksRead:0, onlineHours:0 },
+  { id:2796292, name:"САЙФУЛЛАЕВ АБДУЛБОСИТ МУЗАФФАР ЎҒЛИ", class:"8-A", score:0, booksRead:0, onlineHours:0 },
+  { id:2659961, name:"АЗИМЖАНОВА МАРХАБО ШОКИР ҚИЗИ", class:"8-A", score:0, booksRead:0, onlineHours:0 },
+  { id:2537102, name:"YAHYOYEVA JASMINA ISLOMBEK QIZI", class:"7-A", score:0, booksRead:0, onlineHours:0 },
+  { id:2525192, name:"АХМЕДОВ БАХРОМЖОН БАХТИЁРОВИЧ", class:"11-A", score:0, booksRead:0, onlineHours:0 },
+  { id:2524004, name:"САЙФУЛЛАЕВ ИБРОҲИМ МУЗАФФАР ЎҒЛИ", class:"11-A", score:0, booksRead:0, onlineHours:0 },
+  { id:2523761, name:"ABDULXODIYEVA MARJONA BUNYOD QIZI", class:"11-A", score:0, booksRead:0, onlineHours:0 },
+  { id:2498598, name:"ИСМОИЛОВА ЗЕБО РУСТАМЖОН ҚИЗИ", class:"11-A", score:0, booksRead:0, onlineHours:0 },
+  { id:2497245, name:"МУХИДДИНОВ ШУХРАТБЕК ШЕРХОН ЎҒЛИ", class:"11-A", score:0, booksRead:0, onlineHours:0 },
+  { id:2490100, name:"АБДУЛХОДИЕВ АБДУЛЛО ЖАХОНГИР ЎҒЛИ", class:"9-A", score:0, booksRead:0, onlineHours:0 },
+  { id:2488480, name:"ПАЗИЛЖАНОВ ЖАХОНГИР ХАСАН ЎҒЛИ", class:"9-A", score:0, booksRead:0, onlineHours:0 },
+  { id:2485123, name:"СИРОЖИДДИНОВ ОТАБЕК КАМОЛИДДИН ЎҒЛИ", class:"9-A", score:0, booksRead:0, onlineHours:0 },
+  { id:2483940, name:"МАШРАББОЕВА ЗИЁДА МАЪРУФЖОН ҚИЗИ", class:"9-A", score:0, booksRead:0, onlineHours:0 },
+  { id:2483211, name:"НЕМАТЖОНОВ АКМАЛЖОН БАХТИЁР ЎҒЛИ", class:"9-A", score:0, booksRead:0, onlineHours:0 },
+  { id:2482435, name:"МАХАММАДИНОВ АНВАРЖОН МАҚСУДЖОН ЎҒЛИ", class:"9-A", score:0, booksRead:0, onlineHours:0 },
+  { id:2480561, name:"АБДУЛБОРИЕВА ЗЕБОХОН АБДУЛХАПИЗ ҚИЗИ", class:"9-A", score:0, booksRead:0, onlineHours:0 },
+  { id:2360912, name:"MUYDIXONOVA E`ZOZAXON MUXIDDINXON QIZI", class:"7-A", score:0, booksRead:0, onlineHours:0 },
+  { id:2360854, name:"ERGASHEVA MADINABONU MIRZOHID QIZI", class:"7-A", score:0, booksRead:0, onlineHours:0 },
+  { id:2008034, name:"AXMADJONOV JAHONGIR KAMOLIDDIN O`G`LI", class:"7-A", score:0, booksRead:0, onlineHours:0 },
+  { id:1666707, name:"MUSOXONOVA MAHLIYOXON YAXYOXON QIZI", class:"7-A", score:0, booksRead:0, onlineHours:0 },
+  { id:1016422, name:"ХАБИБИЛЛАЕВ ИСОХОН ШУХРАТЖОН ЎҒЛИ", class:"11-A", score:0, booksRead:0, onlineHours:0 },
+  { id:1016284, name:"MAXAMADALIYEV SHAXRUZBEK KOMIL O`G`LI", class:"7-A", score:0, booksRead:0, onlineHours:0 },
 ];
 
 // O'qituvchilar (namuna — ma'muriyat to'ldiradi)
@@ -256,13 +298,21 @@ try {
   console.warn('Saqlangan o‘quvchi ma’lumotlarini yuklashda xatolik:', error);
 }
 
-STUDENTS.forEach((s, i) => {
-  s.score = 40 + ((s.id * 7 + i * 13) % 60);
-  s.booksRead = (s.id % 12) + 1;
-  s.onlineHours = (s.id % 30) + 5;
+STUDENTS.forEach(s => {
+  s.score = 0;
+  s.booksRead = 0;
+  s.onlineHours = 0;
 });
 
-// Saqlangan ballar va ko‘rsatkichlar demo qiymatlaridan ustun turadi.
+// Birinchi yangilanishda avvalgi demo natijalarini tozalab, hammani 0 dan boshlatamiz.
+try {
+  if (localStorage.getItem('tt_results_reset_v1') !== '1') {
+    localStorage.removeItem('tt_students');
+    localStorage.setItem('tt_results_reset_v1', '1');
+  }
+} catch (error) { console.warn('Natijalarni yangilashda xatolik:', error); }
+
+// Faqat yangi nol-startdan keyin kiritilgan natijalarni yuklash.
 try {
   const savedStudents = JSON.parse(localStorage.getItem('tt_students') || '[]');
   savedStudents.forEach(saved => {
