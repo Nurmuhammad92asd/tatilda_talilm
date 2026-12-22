@@ -13,9 +13,9 @@ const wss = new WebSocketServer({
 
 const rooms = new Map();
 
-app.get('/', (req, res) => {
-  res.send('54-MAKTAB CHESS ARENA ONLINE');
-});
+app.use(express.static(
+  new URL('./public', import.meta.url).pathname
+));
 
 function send(socket, data) {
   if (socket.readyState === 1) {
@@ -30,20 +30,25 @@ function state(r) {
     black: r.black,
     fen: r.game.fen(),
     moves: r.game.history(),
-    turn: r.game.turn(),
+    over: r.game.isGameOver(),
     check: r.game.isCheck(),
     mate: r.game.isCheckmate(),
-    over: r.game.isGameOver(),
+    turn: r.game.turn(),
     viewers: [...wss.clients].filter(
-      s => s.room === r.id && s.role === 'watch'
+      s => s.room === r.id &&
+      s.role === 'watch'
     ).length
   };
 }
 
 function publish() {
   const list = [...rooms.values()].map(state);
+
   for (const s of wss.clients) {
-    send(s, { type: 'rooms', rooms: list });
+    send(s, {
+      type: 'rooms',
+      rooms: list
+    });
   }
 }
 
@@ -71,11 +76,16 @@ wss.on('connection', socket => {
   socket.on('message', raw => {
     try {
       const m = JSON.parse(raw);
-      const name = String(m.name || '')
-        .trim().slice(0, 80);
+
+      const name = typeof m.name === 'string'
+        ? m.name.trim().slice(0, 80)
+        : '';
 
       if (m.type === 'create') {
-        if (!name) throw Error('Ism-familiya kiriting');
+        if (!name) {
+          throw Error('Ism-familiyangizni kiriting');
+        }
+
         if (rooms.size >= 200) {
           throw Error('Partiyalar limiti');
         }
@@ -90,6 +100,7 @@ wss.on('connection', socket => {
         };
 
         rooms.set(r.id, r);
+
         socket.room = r.id;
         socket.role = 'w';
 
@@ -104,18 +115,25 @@ wss.on('connection', socket => {
       }
 
       const r = rooms.get(m.id);
-      if (!r) throw Error('Partiya topilmadi');
 
-      if (m.type === 'join' || m.type === 'watch') {
+      if (!r) {
+        throw Error('Partiya topilmadi');
+      }
+
+      if (m.type === 'watch' || m.type === 'join') {
         socket.room = r.id;
         socket.role = 'watch';
 
         if (m.token && m.token === r.w) {
           socket.role = 'w';
+
         } else if (m.token && m.token === r.b) {
           socket.role = 'b';
+
         } else if (
-          m.type === 'join' && name && !r.black
+          m.type === 'join' &&
+          name &&
+          !r.black
         ) {
           r.black = name;
           r.b = randomUUID();
@@ -129,9 +147,9 @@ wss.on('connection', socket => {
         }
 
         update(r);
-      }
 
-      if (m.type === 'move') {
+      } else if (m.type === 'move') {
+
         if (
           socket.room !== r.id ||
           socket.role !== r.game.turn() ||
@@ -149,10 +167,11 @@ wss.on('connection', socket => {
 
         update(r);
       }
+
     } catch (error) {
       send(socket, {
         type: 'error',
-        message: error.message
+        message: 'Amal bajarilmadi: ' + error.message
       });
     }
   });
@@ -160,5 +179,6 @@ wss.on('connection', socket => {
 
 server.listen(
   process.env.PORT || 3000,
-  '0.0.0.0'
+  '0.0.0.0',
+  () => console.log('CHESS ARENA ONLINE')
 );
