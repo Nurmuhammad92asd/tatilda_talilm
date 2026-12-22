@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>54-MAKTAB | Kirish</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#101d42,#146b87);
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+.login {
+  background: white;
+  width: min(420px, 92%);
+  padding: 32px;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px #0004;
+}
+h1,p { text-align: center; }
+label { font-weight: bold; }
+input,select,button {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0 18px;
+  border-radius: 10px;
+  border: 1px solid #ccd5df;
+  font-size: 16px;
+}
+button {
+  background: #087f5b;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+#status { color: #087f5b; }
+</style>
+</head>
+<body>
+<div class="login">
+<h1>🏫 54-MAKTAB</h1>
+<p>TATIL ONLINE</p>
+
+<form id="loginForm">
+<label>Maktab</label>
+<input value="54-sonli maktab" readonly>
+
+<label>Sinfingiz</label>
+<select id="classId" required>
+<option value="">Sinfni tanlang</option>
+</select>
+
+<label>Ism-familiyangiz</label>
+<input id="fullName" required maxlength="100"
+placeholder="Ism-familiyangiz">
+
+<button id="enter" disabled>KIRISH</button>
+</form>
+<p id="status">Sinflar yuklanmoqda...</p>
+</div>
+
+<script type="module">
+import { guestLogin, getClasses }
+from '../js/supabase-client.js';
+
+const status = document.getElementById('status');
+const select = document.getElementById('classId');
+const enter = document.getElementById('enter');
+
+try {
+  const classes = await getClasses();
+  for (const c of classes) {
+    select.add(new Option(c.id, c.id));
+  }
+  status.textContent = 'Email va parol talab qilinmaydi';
+  enter.disabled = false;
+} catch (error) {
+  status.textContent = 'Ulanish xatosi: ' + error.message;
+}
+
+document.getElementById('loginForm')
+.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  enter.disabled = true;
+  try {
+    await guestLogin();
+
+    sessionStorage.setItem('tatil_guest',
+      JSON.stringify({
+        school: '54',
+        class_id: select.value,
+        full_name: document
+          .getElementById('fullName').value.trim(),
+        verified: false
+      })
+    );
+
+    window.location.href = '../index.html';
+  } catch (error) {
+    status.textContent = error.message;
+    enter.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
