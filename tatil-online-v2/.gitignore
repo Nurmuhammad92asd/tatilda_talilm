@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env.local
+.env.*.local
+*.log
+# Keep the live answer key out of a public GitHub repository.
+supabase/starter_seed.sql
+supabase/build_seed.py
+supabase/extended_seed.py
+supabase/extended_seed.sql
+tests/screenshots/

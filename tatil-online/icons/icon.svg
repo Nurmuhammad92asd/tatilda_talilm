@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="112" fill="#14234d"/>
-<path d="M92 220 256 112l164 108v175H92z" fill="#fff"/>
-<path d="M70 218 256 92l186 126-20 30-166-112L90 248z" fill="#67a5ff"/>
-<path d="M210 295h92v100h-92z" fill="#2457a6"/>
-<path d="M135 255h60v55h-60zm182 0h60v55h-60z" fill="#cfe1ff"/>
-<text x="256" y="458" font-size="36" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" fill="#fff">54-MAKTAB</text>
-</svg>

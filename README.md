@@ -1,49 +1,19 @@
-# 🏫 Tatil Online — 54-sonli Umumiy O'rta Ta'lim Maktabi
+# Ta’til Online · 54-maktab — V2 tayyorlov branchi
 
-To'liq funksional onlayn ta'lim platformasi — tatil davrida.
+**DIQQAT: deploy qilishga ruxsat berilmagan.** Bu branch asosiy branch yoki eski saytni o‘zgartirmaydi. Git orqali avtomatik deploy o‘chirilgan.
 
-## 📌 Bo'limlar
+## Tarkib
+- `tatil-online-v2/`: Vite manba kodi, Supabase sxemasi, testlar va texnik yo‘riqnoma.
+- `tatil-online/`: joriy Vercel static root uchun sinovdan o‘tgan tayyor frontend.
 
-| Bo'lim | Tavsif |
-|---|---|
-| 🏠 **Bosh sahifa** | Statistika va tezkor havolalar |
-| 🏫 **Sinflar** | Har bir sinf alohida (1-A … 11-A) |
-| 👨‍🏫 **O'qituvchilar** | Fan o'qituvchilari |
-| 🏆 **Reyting** | O'quvchi · sinf · maktab reytingi |
-| 📚 **Kitobxonlik** | TOP-20 kitobxon |
-| 📝 **Vazifalar** | Uy vazifalari (sinf bo'yicha filter) |
-| 💬 **E'lonlar** | Maktab yangiliklari |
-| 🔐 **Admin panel** | Ball, vazifa, e'lon boshqaruvi |
-| 📱 **PWA** | Telefonga o'rnatiladi, offline ishlaydi |
+## O‘quv platformasi
+1–11-sinfga mos 66 faoliyat, 165 test savoli; haqiqiy Supabase hisoblari va bir martalik taklif kodlari; fanlar bo‘yicha shaxsiy rivojlanish; sinf/maktab reytingi; yozma vazifalarni baholash; sinflar monitoringi; maktab e’lonlari; tashqi dars/video havolalari; mahalliy shaxmat.
 
-## 🔐 Admin panel
+## Ishga tushirishdan oldin
+1. Supabase'da email tasdiqlash va SMTP sozlang, aniq ishlab chiqarish URLini ruxsat eting. Birinchi administratorni tasdiqlangan hisobi bilan yaratish: [yo‘riqnoma](tatil-online-v2/supabase/README.md).
+2. Sinflar va original boshlang‘ich savollarni maktab mutaxassislari bilan ko‘rib chiqing.
+3. Eski public Git tarixidagi shaxsga oid ma’lumotlarni himoyalash va tozalash masalasini hal qiling. Bu yangi daraxtda haqiqiy o‘quvchi ma’lumotlari hamda amaldagi test javoblari yo‘q; eski Git tarixi alohida tekshirilishi kerak.
+4. Haqiqiy test email manzili orqali login va parol tiklashni to‘liq tekshiring.
+5. **Faqat egasining alohida og‘zaki/yozma ruxsatidan keyin** qo‘lda deploy qiling. Avtomatik deployni qayta yoqmang.
 
-Manzil: `admin.html`
-Demo parol: **admin123**
-
-Admin panelda:
-- O'quvchilarning balli, kitob soni, onlayn soatini tahrirlash
-- Yangi vazifa qo'shish / o'chirish
-- Yangi e'lon qo'shish / o'chirish
-
-Barcha o'zgarishlar `localStorage`da saqlanadi.
-
-⚠️ **Diqqat!** `js/data.js` faylidagi `ADMIN_PASSWORD` ni haqiqiy parolga o'zgartiring.
-
-## 📱 PWA (Progressive Web App)
-
-Sayt telefonga o'rnatiladi:
-- Chrome/Edge: "Ilovani o'rnatish" tugmasi paydo bo'ladi
-- iOS Safari: **Share → Add to Home Screen**
-- Offline rejimda ham ishlaydi (Service Worker cache)
-
-## 🚀 GitHub Pages'ga joylash
-
-```bash
-cd tatil-online
-git init
-git add .
-git commit -m "Tatil Online — to'liq versiya"
-git branch -M main
-git remote add origin https://github.com/USERNAME/tatil-online.git
-git push -u origin main
+Backend [Supabase](https://supabase.com/dashboard/project/fdrlnyszjbzyqrskiqbr) ichida. Hozirgi branchda server kalitlari, real shaxsiy ma’lumotlar va amaldagi test javoblari yo‘q. Frontendda faqat ommaviy publishable key mavjud. Batafsil [manba README](tatil-online-v2/README.md).

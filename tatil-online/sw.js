@@ -1,22 +1,7 @@
-const CACHE_NAME = "tatil-online-v6";
-const ASSETS = [
-  "./","./index.html","./oquvchi.html","./admin.html","./manifest.json","./icons/icon.svg",
-  "./css/style.css","./js/data.js","./js/app.js","./js/admin.js",
-  "./pages/sinflar.html","./pages/sinf.html","./pages/oqituvchilar.html","./pages/reyting.html",
-  "./pages/kitobxonlik.html","./pages/vazifalar.html","./pages/elonlar.html","./pages/shaxmat.html"
-];
-self.addEventListener("install",event=>{
-  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(ASSETS)).catch(error=>console.warn("Cache install:",error)));
-  self.skipWaiting();
-});
-self.addEventListener("activate",event=>{
-  event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE_NAME).map(key=>caches.delete(key)))));
-  self.clients.claim();
-});
-self.addEventListener("fetch",event=>{
-  if(event.request.method!=="GET"||new URL(event.request.url).origin!==self.location.origin)return;
-  event.respondWith(caches.match(event.request).then(cached=>cached||fetch(event.request).then(response=>{
-    if(response.ok){const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put(event.request,copy));}
-    return response;
-  })));
-});
+// Retire the legacy cache-first service worker; never retain account pages or rosters.
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', event => event.waitUntil((async () => {
+  for(const key of await caches.keys()) if (/tatil|talilm|school/i.test(key)) await caches.delete(key);
+  await self.clients.claim();
+  await self.registration.unregister();
+})()));
