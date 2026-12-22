@@ -5,13 +5,9 @@ function renderStats() {
     const [an,al]=a.split('-'), [bn,bl]=b.split('-');
     return an-bn || al.localeCompare(bl);
   });
-  const boys = STUDENTS.filter(s => s.gender === 'Erkak').length;
-  const girls = STUDENTS.filter(s => s.gender === 'Ayol').length;
   el.innerHTML = `
     <div class="stat-box"><h2>${STUDENTS.length}</h2><p>Jami o'quvchi</p></div>
     <div class="stat-box"><h2>${classes.length}</h2><p>Sinflar soni</p></div>
-    <div class="stat-box"><h2>${boys}</h2><p>O'g'il bolalar</p></div>
-    <div class="stat-box"><h2>${girls}</h2><p>Qiz bolalar</p></div>
     <div class="stat-box"><h2>${TEACHERS.length}</h2><p>O'qituvchilar</p></div>
   `;
 }
@@ -28,8 +24,6 @@ function classStats(cls) {
   const avg = list.length ? Math.round(list.reduce((a,s)=>a+s.score,0)/list.length) : 0;
   return {
     total: list.length,
-    boys: list.filter(s=>s.gender==='Erkak').length,
-    girls: list.filter(s=>s.gender==='Ayol').length,
     avgScore: avg
   };
 }
@@ -83,7 +77,6 @@ function renderReyting() {
         <td><strong>#${i+1}</strong></td>
         <td>${s.name}</td>
         <td>${s.class}</td>
-        <td>${s.gender === 'Erkak' ? '<span class="badge boy">O\'g\'il</span>' : '<span class="badge girl">Qiz</span>'}</td>
         <td>${s.score} ball</td>
         <td>${s.booksRead} kitob</td>
         <td>${s.onlineHours} soat</td>
@@ -102,8 +95,6 @@ function renderClassRanking() {
       <td><strong>#${i+1}</strong></td>
       <td>${c.cls}</td>
       <td>${c.total}</td>
-      <td>${c.boys}</td>
-      <td>${c.girls}</td>
       <td>${c.avgScore} ball</td>
     </tr>
   `).join('');
@@ -119,7 +110,6 @@ function renderClasses() {
         <h3>${c} sinf</h3>
         <div class="meta">
           👥 Jami: <strong>${st.total}</strong> o'quvchi<br>
-          👦 O'g'il: ${st.boys} · 👧 Qiz: ${st.girls}<br>
           📊 O'rtacha ball: <strong>${st.avgScore}</strong>
         </div>
         <div class="links">
@@ -142,20 +132,14 @@ function renderOneClass() {
   title.textContent = `${cls} sinf o'quvchilari`;
   statsBox.innerHTML = `
     <div class="stat-box"><h2>${st.total}</h2><p>Jami o'quvchi</p></div>
-    <div class="stat-box"><h2>${st.boys}</h2><p>O'g'il</p></div>
-    <div class="stat-box"><h2>${st.girls}</h2><p>Qiz</p></div>
     <div class="stat-box"><h2>${st.avgScore}</h2><p>O'rtacha ball</p></div>
   `;
   list.innerHTML = students.map((s,i) => `
     <tr>
       <td>${i+1}</td>
       <td>${s.name}</td>
-      <td>${s.gender === 'Erkak' ? '<span class="badge boy">O\'g\'il</span>' : '<span class="badge girl">Qiz</span>'}</td>
-      <td>${s.region || '—'}</td>
-      <td>${s.district || '—'}</td>
       <td>${s.score} ball</td>
       <td>${s.booksRead}</td>
-      <td>${s.registry ? '<span class="badge ok">Ha</span>' : '<span class="badge no">Yo\'q</span>'}</td>
     </tr>
   `).join('');
 }
