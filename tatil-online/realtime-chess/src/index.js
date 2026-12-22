@@ -1,0 +1,193 @@
+import { Chess } from "chess.js";
+
+const json = (data, status = 200) => new Response(JSON.stringify(data), {
+  status,
+  headers: { "content-type": "application/json; charset=utf-8", "access-control-allow-origin": "*" }
+});
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (request.method === "OPTIONS") {
+      return new Response(null, { headers: {
+        "access-control-allow-origin": "*",
+        "access-control-allow-methods": "GET,POST,OPTIONS",
+        "access-control-allow-headers": "content-type"
+      }});
+    }
+    if (url.pathname === "/health") return json({ ok: true, service: "54-school-live-chess" });
+    if (url.pathname === "/api/rooms" && request.method === "POST") {
+      const roomId = crypto.randomUUID().replace(/-/g, "").slice(0, 10).toUpperCase();
+      return json({ roomId });
+    }
+    const match = url.pathname.match(/^\/room\/([A-Za-z0-9_-]{4,40})$/);
+    if (!match) return json({ error: "Yo‘l topilmadi." }, 404);
+    const roomId = match[1].toUpperCase();
+    const role = url.searchParams.get("role") || "watch";
+    if (!["white", "black", "watch"].includes(role)) return json({ error: "Noto‘g‘ri rol." }, 400);
+    if (request.headers.get("Upgrade") !== "websocket") return json({ error: "WebSocket ulanishi kerak." }, 426);
+    const id = env.CHESS_ROOMS.idFromName(roomId);
+    const stub = env.CHESS_ROOMS.get(id);
+    const internal = new URL("https://chess-room.internal/connect");
+    internal.searchParams.set("role", role);
+    internal.searchParams.set("name", (url.searchParams.get("name") || "").slice(0, 50));
+    internal.searchParams.set("kind", url.searchParams.get("kind") === "Ota-ona" ? "Ota-ona" : "O‘quvchi");
+    internal.searchParams.set("participant", (url.searchParams.get("participant") || "").slice(0, 80));
+    return stub.fetch(new Request(internal, request));
+  }
+};
+
+export class ChessRoom {
+  constructor(ctx, env) {
+    this.ctx = ctx;
+    this.env = env;
+  }
+
+  async getRoom() {
+    return (await this.ctx.storage.get("room")) || {
+      moves: [],
+      players: { white: null, black: null },
+      result: null,
+      createdAt: Date.now()
+    };
+  }
+
+  async saveRoom(room) {
+    await this.ctx.storage.put("room", room);
+  }
+
+  gameFrom(room) {
+    const game = new Chess();
+    for (const move of room.moves || []) {
+      const applied = game.move({ from: move.from, to: move.to, promotion: move.promotion || "q" });
+      if (!applied) throw new Error("Partiya yurishlari buzilgan.");
+    }
+    return game;
+  }
+
+  snapshot(room) {
+    const sockets = this.ctx.getWebSockets();
+    const online = {
+      white: sockets.some(ws => ws.deserializeAttachment()?.role === "white"),
+      black: sockets.some(ws => ws.deserializeAttachment()?.role === "black")
+    };
+    const game = this.gameFrom(room);
+    return {
+      type: "state",
+      roomId: this.ctx.id.toString(),
+      fen: game.fen(),
+      moves: room.moves,
+      players: room.players,
+      online,
+      turn: game.turn() === "w" ? "white" : "black",
+      check: game.isCheck(),
+      result: room.result,
+      gameOver: game.isGameOver()
+    };
+  }
+
+  send(ws, payload) {
+    try { ws.send(JSON.stringify(payload)); } catch (_) {}
+  }
+
+  async broadcast(room) {
+    const payload = JSON.stringify(this.snapshot(room));
+    for (const ws of this.ctx.getWebSockets()) {
+      try { ws.send(payload); } catch (_) {}
+    }
+  }
+
+  async fetch(request) {
+    if (request.headers.get("Upgrade") !== "websocket") return new Response("WebSocket required", { status: 426 });
+    const url = new URL(request.url);
+    const role = url.searchParams.get("role") || "watch";
+    const participant = url.searchParams.get("participant") || crypto.randomUUID();
+    const name = (url.searchParams.get("name") || "").trim().slice(0, 50);
+    const kind = url.searchParams.get("kind") === "Ota-ona" ? "Ota-ona" : "O‘quvchi";
+    const room = await this.getRoom();
+
+    if (role === "white" || role === "black") {
+      const occupied = this.ctx.getWebSockets().some(ws => {
+        const attachment = ws.deserializeAttachment() || {};
+        return attachment.role === role && attachment.participant !== participant;
+      });
+      if (occupied) return new Response("Bu tomon band. Tomosha rejimida kiring.", { status: 409 });
+      room.players[role] = { name: name || (role === "white" ? "Oq o‘yinchi" : "Qora o‘yinchi"), kind };
+      await this.saveRoom(room);
+    }
+
+    const pair = new WebSocketPair();
+    const client = pair[0];
+    const server = pair[1];
+    this.ctx.acceptWebSocket(server);
+    server.serializeAttachment({ role, participant });
+    this.send(server, this.snapshot(room));
+    await this.broadcast(room);
+    return new Response(null, { status: 101, webSocket: client });
+  }
+
+  async webSocketMessage(ws, message) {
+    let data;
+    try { data = JSON.parse(message); } catch (_) { return this.send(ws, { type: "error", message: "Xabar formati noto‘g‘ri." }); }
+    const attachment = ws.deserializeAttachment() || { role: "watch" };
+    const role = attachment.role;
+    if (data.type === "profile") {
+      if (role !== "white" && role !== "black") return;
+      const room = await this.getRoom();
+      room.players[role] = {
+        name: String(data.name || "").trim().slice(0, 50) || (role === "white" ? "Oq o‘yinchi" : "Qora o‘yinchi"),
+        kind: data.kind === "Ota-ona" ? "Ota-ona" : "O‘quvchi"
+      };
+      await this.saveRoom(room);
+      return this.broadcast(room);
+    }
+    if (data.type === "new-game" || data.type === "resign" || data.type === "move") {
+      if (role !== "white" && role !== "black") return this.send(ws, { type: "error", message: "Tomoshabin yurish qila olmaydi." });
+      const room = await this.getRoom();
+      if (data.type === "new-game") {
+        if (role !== "white") return this.send(ws, { type: "error", message: "Yangi partiyani faqat oq tomon boshlashi mumkin." });
+        room.moves = [];
+        room.result = null;
+        await this.saveRoom(room);
+        return this.broadcast(room);
+      }
+      if (room.result) return this.send(ws, { type: "error", message: "Partiya yakunlangan." });
+      const game = this.gameFrom(room);
+      if (data.type === "resign") {
+        room.result = { type: "win", winner: role === "white" ? "black" : "white", reason: "Raqib taslim bo‘ldi." };
+        await this.saveRoom(room);
+        return this.broadcast(room);
+      }
+      if (game.turn() !== (role === "white" ? "w" : "b")) {
+        return this.send(ws, { type: "error", message: "Hozir sizning navbatingiz emas." });
+      }
+      let move;
+      try {
+        move = game.move({
+          from: String(data.from || ""),
+          to: String(data.to || ""),
+          promotion: ["q", "r", "b", "n"].includes(data.promotion) ? data.promotion : "q"
+        });
+      } catch (_) { move = null; }
+      if (!move) return this.send(ws, { type: "error", message: "Bu yurish shaxmat qoidalariga mos emas." });
+      room.moves.push({ from: move.from, to: move.to, promotion: move.promotion || "q", san: move.san });
+      if (game.isCheckmate()) {
+        room.result = { type: "win", winner: role, reason: "Mot!" };
+      } else if (game.isDraw()) {
+        room.result = { type: "draw", reason: "Durang." };
+      }
+      await this.saveRoom(room);
+      return this.broadcast(room);
+    }
+  }
+
+  async webSocketClose() {
+    const room = await this.getRoom();
+    await this.broadcast(room);
+  }
+
+  async webSocketError() {
+    const room = await this.getRoom();
+    await this.broadcast(room);
+  }
+}
