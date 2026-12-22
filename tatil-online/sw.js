@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tatil-online-v3';
+const CACHE_NAME = 'tatil-online-v4';
 const ASSETS = [
   './','./index.html','./admin.html','./css/style.css','./js/data.js','./js/app.js','./js/admin.js',
   './pages/sinflar.html','./pages/sinf.html','./pages/oqituvchilar.html','./pages/reyting.html',
