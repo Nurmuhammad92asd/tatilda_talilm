@@ -3,108 +3,262 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>54-MAKTAB | Kirish</title>
+<meta name="referrer" content="no-referrer">
+<title>54-MAKTAB | TATIL ONLINE</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg,#101d42,#146b87);
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#101d42,#146b87);
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
 }
 .login {
-  background: white;
-  width: min(420px, 92%);
-  padding: 32px;
-  border-radius: 24px;
-  box-shadow: 0 20px 60px #0004;
+    background: white;
+    width: min(440px, 92%);
+    padding: 32px;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px #0004;
 }
-h1,p { text-align: center; }
-label { font-weight: bold; }
-input,select,button {
-  width: 100%;
-  padding: 14px;
-  margin: 8px 0 18px;
-  border-radius: 10px;
-  border: 1px solid #ccd5df;
-  font-size: 16px;
+.logo {
+    text-align: center;
+    font-size: 55px;
+}
+h1, p {
+    text-align: center;
+}
+h1 {
+    color: #14234d;
+    margin-bottom: 5px;
+}
+.subtitle {
+    color: #64748b;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+}
+label {
+    font-weight: bold;
+    color: #14234d;
+}
+input, select, button {
+    width: 100%;
+    padding: 14px;
+    margin: 8px 0 18px;
+    border-radius: 12px;
+    border: 1px solid #ccd5df;
+    font-size: 16px;
 }
 button {
-  background: #087f5b;
-  color: white;
-  border: none;
-  cursor: pointer;
+    background: linear-gradient(135deg,#059669,#10b981);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
 }
-#status { color: #087f5b; }
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+#status {
+    font-size: 14px;
+    color: #087f5b;
+}
+.back {
+    display: block;
+    text-align: center;
+    color: #64748b;
+    text-decoration: none;
+}
 </style>
 </head>
+
 <body>
+
 <div class="login">
-<h1>🏫 54-MAKTAB</h1>
-<p>TATIL ONLINE</p>
 
-<form id="loginForm">
-<label>Maktab</label>
-<input value="54-sonli maktab" readonly>
+    <div class="logo">🏫</div>
+    <h1>54-MAKTAB</h1>
+    <p class="subtitle">TATIL ONLINE</p>
 
-<label>Sinfingiz</label>
-<select id="classId" required>
-<option value="">Sinfni tanlang</option>
-</select>
+    <form id="loginForm">
 
-<label>Ism-familiyangiz</label>
-<input id="fullName" required maxlength="100"
-placeholder="Ism-familiyangiz">
+        <label>Maktab</label>
+        <input value="54-sonli maktab" readonly>
 
-<button id="enter" disabled>KIRISH</button>
-</form>
-<p id="status">Sinflar yuklanmoqda...</p>
+        <label>Sinfingiz</label>
+        <select id="classId" required disabled>
+            <option value="">Sinfni tanlang</option>
+        </select>
+
+        <label>Ism-familiyangiz</label>
+        <select id="studentName" required disabled>
+            <option value="">Avval sinfni tanlang</option>
+        </select>
+
+        <button id="enter" disabled>
+            🎓 KIRISH
+        </button>
+
+    </form>
+
+    <p id="status">Yuklanmoqda...</p>
+
+    <a class="back" href="../index.html">
+        Bosh sahifaga qaytish
+    </a>
+
 </div>
 
 <script type="module">
-import { guestLogin, getClasses }
-from '../js/supabase-client.js';
 
-const status = document.getElementById('status');
-const select = document.getElementById('classId');
+import {
+    supabase,
+    guestLogin,
+    getClasses
+} from '../js/supabase-client.js';
+
+const classId = document.getElementById('classId');
+const studentName = document.getElementById('studentName');
 const enter = document.getElementById('enter');
+const status = document.getElementById('status');
 
-try {
-  const classes = await getClasses();
-  for (const c of classes) {
-    select.add(new Option(c.id, c.id));
-  }
-  status.textContent = 'Email va parol talab qilinmaydi';
-  enter.disabled = false;
-} catch (error) {
-  status.textContent = 'Ulanish xatosi: ' + error.message;
+const token = new URLSearchParams(
+    window.location.hash.slice(1)
+).get('token');
+
+let selectedStudent = null;
+let requestNumber = 0;
+
+if (token) {
+    history.replaceState(null, '', location.pathname);
 }
+
+async function init() {
+
+    if (!token) {
+        status.textContent =
+            'O‘qituvchingiz bergan shaxsiy havola orqali kiring.';
+        return;
+    }
+
+    try {
+
+        await guestLogin();
+
+        const classes = await getClasses();
+
+        for (const c of classes) {
+            classId.add(new Option(c.id, c.id));
+        }
+
+        classId.disabled = false;
+
+        status.textContent =
+            'Sinfingizni tanlang. Parol talab qilinmaydi.';
+
+    } catch (error) {
+
+        status.textContent =
+            'Ulanish xatosi: ' + error.message;
+
+    }
+}
+
+classId.addEventListener('change', async () => {
+
+    const currentRequest = ++requestNumber;
+    const selectedClass = classId.value;
+
+    studentName.innerHTML =
+        '<option value="">Ism-familiyani tanlang</option>';
+
+    studentName.disabled = true;
+    enter.disabled = true;
+    selectedStudent = null;
+
+    if (!selectedClass || !token) return;
+
+    status.textContent = 'O‘quvchi aniqlanmoqda...';
+
+    try {
+
+        const { data, error } = await supabase.rpc(
+            'get_student_by_link',
+            {
+                p_token: token,
+                p_class_id: selectedClass
+            }
+        );
+
+        if (currentRequest !== requestNumber) return;
+
+        if (error) throw error;
+
+        if (!data || data.length === 0) {
+            status.textContent =
+                'Sinf mos emas yoki havola muddati tugagan.';
+            return;
+        }
+
+        selectedStudent = data[0];
+
+        studentName.add(
+            new Option(selectedStudent.full_name, 'student')
+        );
+
+        studentName.disabled = false;
+
+        status.textContent =
+            'Ism-familiyangizni tanlang.';
+
+    } catch (error) {
+
+        if (currentRequest !== requestNumber) return;
+
+        status.textContent = error.message;
+
+    }
+});
+
+studentName.addEventListener('change', () => {
+
+    enter.disabled = !(
+        selectedStudent &&
+        studentName.value === 'student'
+    );
+
+});
 
 document.getElementById('loginForm')
 .addEventListener('submit', async (event) => {
-  event.preventDefault();
-  enter.disabled = true;
-  try {
-    await guestLogin();
 
-    sessionStorage.setItem('tatil_guest',
-      JSON.stringify({
-        school: '54',
-        class_id: select.value,
-        full_name: document
-          .getElementById('fullName').value.trim(),
-        verified: false
-      })
+    event.preventDefault();
+
+    if (!selectedStudent ||
+        studentName.value !== 'student') return;
+
+    sessionStorage.setItem(
+        'tatil_guest',
+        JSON.stringify({
+            school: '54',
+            class_id: selectedStudent.class_id,
+            full_name: selectedStudent.full_name,
+            verified: false
+        })
     );
 
     window.location.href = '../index.html';
-  } catch (error) {
-    status.textContent = error.message;
-    enter.disabled = false;
-  }
+
 });
+
+init();
+
 </script>
+
 </body>
 </html>
