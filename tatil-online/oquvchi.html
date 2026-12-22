@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14234d"><title>O‘quvchi kabineti — Tatil Online</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.portal{max-width:1180px;margin:26px auto;padding:0 18px}.panel{background:#fff;border:1px solid #e3eaf5;border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 10px 30px #172b520b}
+.profile{background:linear-gradient(120deg,#10244b,#315cb0);color:white;border-radius:20px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.profile h1{margin:0 0 5px}.profile p{margin:0;color:#dce7ff}.profile-actions{display:flex;gap:8px;flex-wrap:wrap}
+.portal button,.portal select{border:1px solid #d7e0ef;border-radius:10px;padding:11px 13px;font:inherit}.portal button{background:#2457a6;color:#fff;font-weight:700;cursor:pointer}.portal button.secondary{background:#edf2ff;color:#1e3a8a}.portal button:disabled{opacity:.5;cursor:not-allowed}
+.selector{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}.selector label{display:block;font-size:13px;font-weight:700;color:#33496d;margin-bottom:6px}.selector select{width:100%;background:#fff}
+.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.metric{padding:16px;border-radius:14px;background:#f3f6fc}.metric strong{display:block;font-size:24px;color:#1b3672}.metric span{color:#60718a;font-size:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tabs button{background:#edf2ff;color:#1e3a8a;border:0}.tabs button.active{background:#183f82;color:white}
+.section{display:none}.section.active{display:block}.item-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.item{border:1px solid #e3eaf5;border-radius:14px;padding:16px;background:#fff}.item h3{margin:5px 0;color:#1c3268}.item p{color:#5e6f8b;font-size:14px;white-space:pre-wrap}.tag{display:inline-block;font-size:11px;font-weight:800;color:#34569c;background:#edf2ff;border-radius:30px;padding:5px 9px}
+.empty{padding:16px;border-radius:12px;background:#f7f9fd;color:#64748b}.question{padding:14px;border:1px solid #e4eaf5;border-radius:12px;margin:12px 0}.question label{display:flex;gap:9px;padding:7px 0;cursor:pointer}.question input{margin-top:4px}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:540px}td,th{text-align:left;padding:10px;border-bottom:1px solid #edf0f5;font-size:13px}th{color:#64748b;background:#f7f9fc}
+.notice{padding:12px;border-radius:12px;background:#edf5ff;color:#31517f;margin:12px 0}.result{padding:14px;border-radius:12px;background:#eaf8f0;color:#16633d;font-weight:800;margin:12px 0}
+@media(max-width:760px){.portal{padding:0 10px}.selector{grid-template-columns:1fr}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.item-grid{grid-template-columns:1fr}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<header class="navbar"><div class="logo">🏫 54-MAKTAB <span>TATIL ONLINE</span></div><nav>
+<a href="index.html">Bosh sahifa</a><a href="pages/sinflar.html">Sinflar</a><a href="pages/reyting.html">Reyting</a><a href="oquvchi.html" class="active">O‘quvchi kabineti</a>
+</nav></header>
+<main class="portal">
+<section id="choosePanel" class="panel">
+<h1>👋 O‘quvchi kabinetiga kirish</h1><p class="muted">Sinfingiz va ismingizni tanlang. Sizga berilgan vazifalar, kitoblar va testlar shu yerda ko‘rinadi.</p>
+<div class="selector">
+<div><label for="classSelect">Sinfingiz</label><select id="classSelect"><option value="">Sinfni tanlang</option></select></div>
+<div><label for="studentSelect">F.I.Sh.</label><select id="studentSelect" disabled><option value="">Avval sinfni tanlang</option></select></div>
+<button id="enterBtn" disabled>Kabinetga kirish</button>
+</div>
+<p class="notice">Eslatma: bu tanlov o‘quvchini ro‘yxatdan topish uchun mo‘ljallangan. U shaxsni parol bilan tasdiqlash tizimi emas.</p>
+<div id="loadMessage" class="muted">Ma’lumotlar yuklanmoqda…</div>
+</section>
+<section id="dashboard" class="hidden">
+<div class="profile"><div><h1 id="studentTitle">O‘quvchi kabineti</h1><p id="studentSubtitle"></p></div><div class="profile-actions"><button class="secondary" id="changeStudent">Boshqa o‘quvchini tanlash</button></div></div>
+<div class="metric-grid">
+<div class="metric"><strong id="scoreMetric">0</strong><span>Jami test ballari</span></div>
+<div class="metric"><strong id="booksMetric">0</strong><span>O‘qilgan kitob</span></div>
+<div class="metric"><strong id="testsMetric">0</strong><span>Test urinishlari</span></div>
+<div class="metric"><strong id="rankMetric">—</strong><span>Maktab reytingidagi o‘rin</span></div>
+</div>
+<div class="tabs">
+<button class="active" data-section="tasksSection">📝 Vazifalar</button>
+<button data-section="booksSection">📚 Kitoblar</button>
+<button data-section="testsSection">✅ Testlar</button>
+<button data-section="rankingSection">🏆 Reyting</button>
+</div>
+<section id="tasksSection" class="section active"><div class="panel"><h2>📌 Menga berilgan vazifalar</h2><div id="taskItems" class="item-grid"></div></div></section>
+<section id="booksSection" class="section"><div class="panel"><h2>📚 Mutolaa uchun kitoblar</h2><p class="muted">Kitobni o‘qib bo‘lgach, “O‘qib bo‘ldim” tugmasini bosing. Shu kitobga bog‘langan testlar ochiladi.</p><div id="bookItems" class="item-grid"></div></div></section>
+<section id="testsSection" class="section"><div class="panel"><h2>✅ Menga ochiq testlar</h2><p class="muted">Kitobga bog‘langan testlar mutolaa belgilangandan keyin ochiladi.</p><div id="testItems" class="item-grid"></div><div id="quizArea"></div></div></section>
+<section id="rankingSection" class="section"><div class="panel"><h2>🏆 Maktab reytingi</h2><div class="table-wrap"><table><thead><tr><th>O‘rin</th><th>F.I.Sh.</th><th>Sinf</th><th>Ball</th><th>Kitob</th></tr></thead><tbody id="schoolRanking"></tbody></table></div></div>
+<div class="panel"><h2>🏫 Sinfim reytingi</h2><div class="table-wrap"><table><thead><tr><th>O‘rin</th><th>F.I.Sh.</th><th>Sinf</th><th>Ball</th><th>Kitob</th></tr></thead><tbody id="classRanking"></tbody></table></div></div></section>
+</section>
+</main>
+<script src="js/data.js"></script>
+<script>
+(() => {
+"use strict";
+const API_DEFAULT="https://54-maktab-live-chess.nurmuhammadtalatbekov.workers.dev";
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let data={students:window.STUDENTS||[],tasks:[],books:[],tests:[],attempts:[],readingRecords:[]};
+let current=null,activeTest=null;
+const apiBase=()=> (localStorage.getItem("tt_api_base")||API_DEFAULT).replace(/\/+$/,"");
+async function api(path,options={}){
+ const response=await fetch(apiBase()+path,{...options,headers:{"content-type":"application/json",...(options.headers||{})}});
+ const result=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(result.error||"Server bilan bog‘lanishda xatolik.");
+ return result;
+}
+function classes(){return [...new Set(data.students.map(s=>s.class).filter(Boolean))].sort((a,b)=>{const [an,al]=a.split("-"),[bn,bl]=b.split("-");return Number(an)-Number(bn)||al.localeCompare(bl);});}
+function isDone(bookId){return data.readingRecords.some(r=>String(r.studentId)===String(current.id)&&r.bookId===bookId);}
+function myAttempts(){return data.attempts.filter(a=>String(a.studentId)===String(current.id));}
+function rankList(list){return list.slice().sort((a,b)=>Number(b.score||0)-Number(a.score||0)||Number(b.booksRead||0)-Number(a.booksRead||0)||a.name.localeCompare(b.name,"uz"));}
+function renderSelection(){
+ const classSelect=$("classSelect"),studentSelect=$("studentSelect");
+ classSelect.innerHTML='<option value="">Sinfni tanlang</option>'+classes().map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join("");
+ const saved=localStorage.getItem("tt_current_student");
+ if(saved){
+  const student=data.students.find(s=>String(s.id)===saved);
+  if(student){classSelect.value=student.class;renderStudentOptions();studentSelect.value=String(student.id);}
+ }
+}
+function renderStudentOptions(){
+ const cls=$("classSelect").value,list=data.students.filter(s=>s.class===cls).sort((a,b)=>a.name.localeCompare(b.name,"uz"));
+ $("studentSelect").disabled=!cls;
+ $("studentSelect").innerHTML=cls?'<option value="">Ismingizni tanlang</option>'+list.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.name)+'</option>').join(""):'<option value="">Avval sinfni tanlang</option>';
+ $("enterBtn").disabled=true;
+}
+function enter(){
+ const id=$("studentSelect").value;
+ current=data.students.find(s=>String(s.id)===String(id));
+ if(!current)return;
+ localStorage.setItem("tt_current_student",String(current.id));
+ $("choosePanel").classList.add("hidden");$("dashboard").classList.remove("hidden");
+ renderDashboard();
+}
+function renderDashboard(){
+ $("studentTitle").textContent=current.name;
+ $("studentSubtitle").textContent=current.class+" sinf · Tug‘ilgan yili: "+(current.birthYear||"—");
+ const attempts=myAttempts();
+ const ranking=rankList(data.students);
+ $("scoreMetric").textContent=Number(current.score||0);
+ $("booksMetric").textContent=Number(current.booksRead||0);
+ $("testsMetric").textContent=attempts.length;
+ $("rankMetric").textContent="#"+(ranking.findIndex(s=>String(s.id)===String(current.id))+1);
+ renderTasks();renderBooks();renderTests();renderRanking();
+}
+function renderTasks(){
+ const list=data.tasks.filter(t=>!t.class||t.class===current.class);
+ $("taskItems").innerHTML=list.length?list.map(t=>'<article class="item"><span class="tag">'+esc(t.class||"Barcha sinflar")+'</span><h3>'+esc(t.title)+'</h3><p><strong>'+esc(t.subject)+'</strong> · Muddat: '+esc(t.deadline||"—")+'</p><p>'+esc(t.desc)+'</p></article>').join(""):'<p class="empty">Hozircha sizning sinfingizga vazifa berilmagan.</p>';
+}
+function renderBooks(){
+ const list=data.books.filter(b=>!b.class||b.class===current.class);
+ $("bookItems").innerHTML=list.length?list.map(b=>{
+  const done=isDone(b.id);
+  const tests=data.tests.filter(t=>t.bookId===b.id&&(!t.class||t.class===current.class)).length;
+  return '<article class="item"><span class="tag">'+esc(b.class||"Barcha sinflar")+'</span><h3>'+esc(b.title)+'</h3><p>Muallif: '+esc(b.author||"Ko‘rsatilmagan")+'</p><p>'+esc(b.description||"")+'</p><p class="muted">'+(done?"✅ Mutolaa belgilangan":"Bog‘langan testlar: "+tests)+'</p><button '+(done?'disabled class="secondary"':'data-read-book="'+esc(b.id)+'"')+'>'+(done?"O‘qilgan":"O‘qib bo‘ldim")+'</button></article>';
+ }).join(""):'<p class="empty">Hozircha mutolaa uchun kitob joylanmagan.</p>';
+}
+function renderTests(){
+ const list=data.tests.filter(t=>(!t.class||t.class===current.class)&&(!t.bookId||isDone(t.bookId)));
+ $("testItems").innerHTML=list.length?list.map(t=>'<article class="item"><span class="tag">'+esc(t.class||"Barcha sinflar")+'</span><h3>'+esc(t.title)+'</h3><p>'+esc(t.description||"")+'</p><p class="muted">'+(t.questions||[]).length+' ta savol</p><button data-start-test="'+esc(t.id)+'">Testni boshlash</button></article>').join(""):'<p class="empty">Hozircha siz uchun ochiq test yo‘q. Kitobga bog‘langan testlar mutolaa belgilangandan keyin ochiladi.</p>';
+}
+function renderRanking(){
+ const all=rankList(data.students),mine=all.filter(s=>s.class===current.class);
+ const row=(s,i)=>'<tr><td>#'+(i+1)+'</td><td>'+esc(s.name)+'</td><td>'+esc(s.class)+'</td><td>'+Number(s.score||0)+'</td><td>'+Number(s.booksRead||0)+'</td></tr>';
+ $("schoolRanking").innerHTML=all.map(row).join("");
+ $("classRanking").innerHTML=mine.map(row).join("");
+}
+async function completeBook(id){
+ try{
+  const result=await api("/api/student/complete-book",{method:"POST",body:JSON.stringify({studentId:current.id,bookId:id})});
+  data.readingRecords.push({studentId:current.id,bookId:id});
+  current.booksRead=result.booksRead;
+  renderDashboard();showSection("booksSection");
+ }catch(error){alert(error.message);}
+}
+function startTest(id){
+ activeTest=data.tests.find(t=>t.id===id);if(!activeTest)return;
+ const area=$("quizArea");
+ area.innerHTML='<div class="panel"><h2>'+esc(activeTest.title)+'</h2><form id="quizForm">'+activeTest.questions.map((q,i)=>
+  '<div class="question"><strong>'+(i+1)+'. '+esc(q.question)+'</strong>'+
+  q.options.map((o,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'" required><span>'+esc(o)+'</span></label>').join("")+
+  '</div>'
+ ).join("")+'<button type="submit">Javoblarni topshirish</button></form><div id="quizResult"></div></div>';
+ area.scrollIntoView({behavior:"smooth",block:"start"});
+ $("quizForm").addEventListener("submit",submitTest);
+}
+async function submitTest(event){
+ event.preventDefault();
+ const answers=activeTest.questions.map((q,i)=>{
+  const selected=document.querySelector('input[name="q'+i+'"]:checked');
+  return selected?Number(selected.value):-1;
+ });
+ if(answers.some(v=>v<0))return;
+ const button=$("quizForm").querySelector("button[type=submit]");button.disabled=true;button.textContent="Tekshirilmoqda…";
+ try{
+  const result=await api("/api/student/submit-test",{method:"POST",body:JSON.stringify({studentId:current.id,testId:activeTest.id,answers})});
+  $("quizResult").innerHTML='<div class="result">Natija: '+result.attempt.correct+'/'+result.attempt.total+' ta to‘g‘ri · '+result.attempt.score+'%<br>Umumiy reyting ballingiz: '+result.totalScore+'</div>';
+  const refreshed=await api("/api/public/data");
+  data={...data,...refreshed};
+  current=data.students.find(s=>String(s.id)===String(current.id))||current;
+  renderDashboard();
+ }catch(error){
+  $("quizResult").innerHTML='<div class="notice">'+esc(error.message)+'</div>';button.disabled=false;button.textContent="Qayta yuborish";
+ }
+}
+function showSection(id){
+ document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===id));
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.section===id));
+}
+$("classSelect").addEventListener("change",renderStudentOptions);
+$("studentSelect").addEventListener("change",()=>{$("enterBtn").disabled=!$("studentSelect").value;});
+$("enterBtn").addEventListener("click",enter);
+$("changeStudent").addEventListener("click",()=>{$("dashboard").classList.add("hidden");$("choosePanel").classList.remove("hidden");});
+document.querySelectorAll(".tabs button").forEach(button=>button.addEventListener("click",()=>showSection(button.dataset.section)));
+$("bookItems").addEventListener("click",event=>{const button=event.target.closest("[data-read-book]");if(button)completeBook(button.dataset.readBook);});
+$("testItems").addEventListener("click",event=>{const button=event.target.closest("[data-start-test]");if(button){showSection("testsSection");startTest(button.dataset.startTest);}});
+async function init(){
+ try{
+  const remote=await api("/api/public/data");
+  if(remote.initialized){
+   data={...data,...remote};
+   data.students=remote.students.filter(s=>s&&s.name&&!/^o['‘]?quvchi\s+\d+$/i.test(s.name));
+  }
+  $("loadMessage").textContent="Ro‘yxat yuklandi: "+data.students.length+" nafar o‘quvchi.";
+ }catch(error){
+  $("loadMessage").textContent="Server bilan aloqa yo‘q. Hozircha faqat mahalliy o‘quvchilar ro‘yxati mavjud.";
+ }
+ renderSelection();
+}
+init();
+})();
+</script>
+</body></html>
