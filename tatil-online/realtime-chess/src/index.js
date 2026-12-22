@@ -29,7 +29,7 @@ export default {
     const id = env.CHESS_ROOMS.idFromName(roomId);
     const stub = env.CHESS_ROOMS.get(id);
     const internal = new URL("https://chess-room.internal/connect");
-    internal.searchParams.set("role", role);
+    internal.searchParams.set("role", role);\n    internal.searchParams.set("tournament", url.searchParams.get("tournament") === "parents" ? "parents" : "students");
     internal.searchParams.set("name", (url.searchParams.get("name") || "").slice(0, 50));
     internal.searchParams.set("kind", url.searchParams.get("kind") === "Ota-ona" ? "Ota-ona" : "O‘quvchi");
     internal.searchParams.set("participant", (url.searchParams.get("participant") || "").slice(0, 80));
