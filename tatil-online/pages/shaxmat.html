@@ -7,7 +7,7 @@
 <style>
 .player-setup{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}.player-box{border:1px solid #dce4f2;border-radius:15px;padding:13px;background:linear-gradient(145deg,#fff,#f4f7fc)}.player-box.white{border-left:4px solid #d4b16d}.player-box.black{border-left:4px solid #27354f}.player-box label{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#73809a;margin-bottom:7px}.player-box input,.player-box select{width:100%;min-width:0;border:1px solid #d8e0ed;border-radius:9px;padding:10px 11px;background:#fff;color:#182747;font:600 14px Arial,sans-serif;outline:none}.player-box input:focus,.player-box select:focus{border-color:#5878ca;box-shadow:0 0 0 3px #5878ca1a}.player-row{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:7px}.player-names{display:flex;justify-content:space-between;gap:10px;margin:0 0 12px;font-size:13px;font-weight:800;color:#273b66}.player-names span{min-width:0;overflow-wrap:anywhere}.player-names .black-name{text-align:right;color:#53617a}.chess-wrap{max-width:1160px;margin:auto;padding:30px 20px 60px}.chess-intro{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:22px}.chess-intro h2{margin:0;font:800 25px Manrope,sans-serif;color:#172a59}.chess-intro p{margin:5px 0;color:#71809a;font-size:13px}.chess-layout{display:grid;grid-template-columns:minmax(300px,620px) minmax(260px,1fr);gap:20px;align-items:start}.board-card,.side-card{padding:18px;border:1px solid #e4eaf5;border-radius:20px;background:#fff;box-shadow:0 12px 38px #1a2d5b0d}.board-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:#263b70;font-weight:800}.turn-pill{padding:6px 11px;border-radius:30px;background:#e8efff;color:#3157e8;font-size:12px}.chessboard{display:grid;grid-template-columns:repeat(8,1fr);width:100%;aspect-ratio:1;border:12px solid #50351f;border-radius:8px;overflow:hidden;background:#50351f;box-shadow:0 16px 34px #17233b35,inset 0 0 0 2px #c69a5b}.square{aspect-ratio:1}.square.light{background:#f0d9b5}.square.dark{background:#b58863}.square{position:relative;display:grid;place-items:center;border:0;padding:0;cursor:pointer;font-family:Arial,sans-serif;font-size:clamp(25px,5vw,52px);line-height:1;user-select:none}.square.light{background:#f1e8d6}.square.dark{background:#7893a9}.square.selected{box-shadow:inset 0 0 0 5px #f8c84c}.square.legal:after{content:"";position:absolute;width:23%;height:23%;border-radius:50%;background:#1e4d6b65}.square.capture:after{content:"";position:absolute;inset:4px;border:4px solid #d95e4d;border-radius:50%}.piece{position:relative;z-index:1;width:91%;height:91%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 2px 2px #0005)}.piece-fallback{position:relative;z-index:1;font-size:clamp(25px,5vw,52px);line-height:1;filter:drop-shadow(0 2px 2px #0005)}.board-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.board-controls button,.side-card button{padding:10px 13px;border:0;border-radius:10px;background:#edf2ff;color:#2445aa;font-weight:800;cursor:pointer}.board-controls button.primary-action,.side-card button.primary-action{background:#3157e8;color:white}.board-controls button:hover,.side-card button:hover{filter:brightness(.96)}.side-card{margin-bottom:14px}.side-card h3{margin:0 0 9px;color:#1c3268;font:800 17px Manrope,sans-serif}.status-text{min-height:40px;color:#60708b;font-size:13px}.move-list{max-height:180px;overflow:auto;padding:10px;border-radius:12px;background:#f6f8fd;color:#34476f;font:13px/1.8 monospace}.move-list span{display:inline-block;margin-right:8px}.share-row{display:flex;gap:8px;flex-wrap:wrap}.share-row input{min-width:0;flex:1;padding:10px;border:1px solid #dce3f0;border-radius:10px}.live-frame{width:100%;height:480px;border:0;border-radius:14px;background:#111b35}.hint{color:#7a879e;font-size:12px;line-height:1.55}.promotion{display:none;gap:8px;margin-top:10px}.promotion.show{display:flex}.promotion button{font-size:23px;padding:8px 13px}@media(max-width:850px){.chess-layout{grid-template-columns:1fr}.live-frame{height:420px}}@media(max-width:500px){.player-setup{grid-template-columns:1fr}.chess-wrap{padding:18px 10px 40px}.board-card,.side-card{padding:12px}.chessboard{border-width:4px}.square{font-size:clamp(23px,8vw,40px)}}
 
-.online-panel{margin:0 0 18px;padding:18px;border:1px solid #dce5f3;border-radius:20px;background:linear-gradient(135deg,#f7faff,#edf3ff);box-shadow:0 10px 30px #1b37620b}.online-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.online-head h3{margin:0;color:#1d3265;font:800 18px Manrope,sans-serif}.online-status{font-size:12px;font-weight:700;color:#64748b}.online-status.connected{color:#15803d}.online-config,.online-actions,.online-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.online-panel input{min-width:0;flex:1;padding:10px 12px;border:1px solid #d5deed;border-radius:10px;background:#fff;color:#1e2d4d}.online-panel button{padding:10px 13px;border:0;border-radius:10px;background:#e0e9ff;color:#2445aa;font-weight:800;cursor:pointer}.online-panel button.primary-action{background:#3157e8;color:#fff}.online-panel button:disabled{opacity:.45;cursor:not-allowed}.online-links input{background:#f8fafc;font-size:12px}.online-note{margin:9px 0 0;color:#64748b;font-size:12px;line-height:1.5}.result-card{display:none;margin-top:14px;padding:16px;border-radius:16px;background:linear-gradient(135deg,#fff8df,#fff0bf);border:1px solid #efd68a;text-align:center}.result-card.show{display:block}.result-card h3{margin:0 0 6px;color:#76520b;font:900 19px Manrope,sans-serif}.result-card p{margin:4px 0;color:#765b21;font-size:13px}.result-card .school-sign{margin-top:9px;font-weight:900;letter-spacing:.03em}.player-names span{max-width:48%}
+.online-panel{margin:0 0 18px;padding:18px;border:1px solid #dce5f3;border-radius:20px;background:linear-gradient(135deg,#f7faff,#edf3ff);box-shadow:0 10px 30px #1b37620b}.online-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.online-head h3{margin:0;color:#1d3265;font:800 18px Manrope,sans-serif}.online-status{font-size:12px;font-weight:700;color:#64748b}.online-status.connected{color:#15803d}.online-config,.online-actions,.online-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.online-panel input{min-width:0;flex:1;padding:10px 12px;border:1px solid #d5deed;border-radius:10px;background:#fff;color:#1e2d4d}.online-panel button{padding:10px 13px;border:0;border-radius:10px;background:#e0e9ff;color:#2445aa;font-weight:800;cursor:pointer}.online-panel button.primary-action{background:#3157e8;color:#fff}.online-panel button:disabled{opacity:.45;cursor:not-allowed}.online-links input{background:#f8fafc;font-size:12px}.online-note{margin:9px 0 0;color:#64748b;font-size:12px;line-height:1.5}.tournament-setup{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:10px}.tournament-setup label{display:block;margin-bottom:5px;color:#53627d;font-size:11px;font-weight:800}.tournament-setup input,.tournament-setup select{width:100%;min-width:0;padding:10px;border:1px solid #d5deed;border-radius:10px;background:white;color:#1e2d4d}@media(max-width:650px){.tournament-setup{grid-template-columns:1fr}}.result-card{display:none;margin-top:14px;padding:16px;border-radius:16px;background:linear-gradient(135deg,#fff8df,#fff0bf);border:1px solid #efd68a;text-align:center}.result-card.show{display:block}.result-card h3{margin:0 0 6px;color:#76520b;font:900 19px Manrope,sans-serif}.result-card p{margin:4px 0;color:#765b21;font-size:13px}.result-card .school-sign{margin-top:9px;font-weight:900;letter-spacing:.03em}.player-names span{max-width:48%}
 </style>
 </head>
 <body>
@@ -18,7 +18,7 @@
 <section class="online-panel" aria-label="Onlayn partiya boshqaruvi">
  <div class="online-head"><h3>🌐 Jonli partiya xonasi</h3><span class="online-status" id="connectionStatus">Server manzilini sozlang</span></div>
  <div class="online-config"><input id="workerEndpoint" type="url" placeholder="Cloudflare Worker manzili: https://...workers.dev"><button id="saveWorkerEndpoint">Serverni saqlash</button></div>
- <div class="online-actions"><button class="primary-action" id="createOnlineGame">＋ Yangi onlayn partiya</button><input id="roomCode" placeholder="Partiya kodi yoki taklif havolasi"><button id="joinBlack">Qora tomonda kirish</button><button id="watchRoom">Tomosha qilish</button></div>
+ <div class="tournament-setup"><div><label for="tournamentType">TURNIRNI TANLANG</label><select id="tournamentType"><option value="students">O‘quvchilar turniri</option><option value="parents">Ota-onalar turniri</option></select></div><div><label for="entryStatus">SIZNING MAQOMINGIZ</label><select id="entryStatus"><option value="O‘quvchi">O‘quvchi</option><option value="Ota-ona">Ota-ona</option></select></div><div><label for="entryName">ISHTIROKCHI ISMI</label><input id="entryName" maxlength="50" placeholder="Ism va familiya"></div></div><div class="online-actions"><button class="primary-action" id="createOnlineGame">＋ Tanlangan turnirda partiya ochish</button><input id="roomCode" placeholder="Partiya kodi yoki taklif havolasi"><button id="joinBlack">Raqib sifatida qo‘shilish</button><button id="watchRoom">Tomosha qilish</button></div>
  <div class="online-links"><input id="blackInviteLink" readonly placeholder="Qora o‘yinchi uchun taklif havolasi"><button id="copyBlackLink">Havolani nusxalash</button><input id="watchInviteLink" readonly placeholder="Tomoshabinlar uchun havola"><button id="copyWatchLink">Tomosha havolasini nusxalash</button></div>
  <p class="online-note">Partiyani ochgan kishi oq tomonda o‘ynaydi. Ikkinchi o‘yinchi qora tomonga qo‘shiladi. Boshqa kiruvchilar tomoshabin bo‘ladi. Bir xonada faqat bittadan oq va qora o‘yinchi yurish qiladi.</p>
 </section>
@@ -46,10 +46,11 @@
  const board=document.getElementById('board'),turnLabel=document.getElementById('turnLabel'),status=document.getElementById('gameStatus'),moves=document.getElementById('moveList');
  const whiteName=document.getElementById('whiteName'),blackName=document.getElementById('blackName'),whiteRole=document.getElementById('whiteRole'),blackRole=document.getElementById('blackRole');
  const endpointInput=document.getElementById('workerEndpoint'),connectionStatus=document.getElementById('connectionStatus');
+ const tournamentInput=document.getElementById('tournamentType'),entryStatus=document.getElementById('entryStatus'),entryName=document.getElementById('entryName');
  const roomInput=document.getElementById('roomCode'),blackLink=document.getElementById('blackInviteLink'),watchLink=document.getElementById('watchInviteLink');
  const glyph={wp:'♙',wn:'♘',wb:'♗',wr:'♖',wq:'♕',wk:'♔',bp:'♟',bn:'♞',bb:'♝',br:'♜',bq:'♛',bk:'♚'};
  const files=['a','b','c','d','e','f','g','h'];
- let selected=null,targets=[],flipped=false,pendingPromotion=null,onlineMode=false,myRole='local',roomId='',socket=null,remoteState=null;
+ let selected=null,targets=[],flipped=false,pendingPromotion=null,onlineMode=false,myRole='local',roomId='',socket=null,remoteState=null,selectedTournament='students',hostRole='white';
  try {
   const saved=JSON.parse(localStorage.getItem('tt_chess_players')||'{}');
   whiteName.value=saved.whiteName||'';blackName.value=saved.blackName||'';
@@ -85,7 +86,7 @@
  function connectRoom(id,role){
   if(!baseEndpoint()){setConnection('Avval Cloudflare Worker manzilini kiriting.');return}
   if(socket){try{socket.close()}catch(e){}}
-  roomId=id;myRole=role;onlineMode=true;remoteState=null;selected=null;targets=[];pendingPromotion=null;
+  roomId=id;myRole=role;onlineMode=true;remoteState=null;\n  const chosenKind=entryStatus.value;\n  if(role!=='watch'&&((tournament==='students'&&chosenKind!=='O‘quvchi')||(tournament==='parents'&&chosenKind!=='Ota-ona'))){setConnection(tournament==='students'?'O‘quvchilar turniriga faqat o‘quvchi maqomi bilan kirish mumkin.':'Ota-onalar turniriga faqat ota-ona maqomi bilan kirish mumkin.');onlineMode=false;return}\n  if(role==='white'){whiteName.value=entryName.value.trim()||whiteName.value;whiteRole.value=chosenKind}\n  if(role==='black'){blackName.value=entryName.value.trim()||blackName.value;blackRole.value=chosenKind}selected=null;targets=[];pendingPromotion=null;
   roomInput.value=id;makeLinks();flipped=role==='black';
   const participantKey='tt_chess_participant_'+id+'_'+role;
   let participant=localStorage.getItem(participantKey);
@@ -94,7 +95,7 @@
   const wsBase=endpoint.replace(/^https:/,'wss:').replace(/^http:/,'ws:');
   const name=role==='white'?whiteName.value.trim():role==='black'?blackName.value.trim():'';
   const kind=role==='white'?whiteRole.value:role==='black'?blackRole.value:'O‘quvchi';
-  const url=wsBase+'/room/'+encodeURIComponent(id)+'?role='+role+'&participant='+encodeURIComponent(participant)+'&name='+encodeURIComponent(name)+'&kind='+encodeURIComponent(kind);
+  const url=wsBase+'/room/'+encodeURIComponent(id)+'?role='+role+'&tournament='+encodeURIComponent(tournament)+'&participant='+encodeURIComponent(participant)+'&name='+encodeURIComponent(name)+'&kind='+encodeURIComponent(kind);
   setConnection('Xonaga ulanmoqda…');
   socket=new WebSocket(url);
   socket.addEventListener('open',()=>{setConnection(role==='watch'?'Tomoshabin sifatida ulandingiz.':(role==='white'?'Oq tomon':'Qora tomon')+' sifatida ulandingiz.',true);updatePlayers()});
@@ -105,7 +106,7 @@
   });
   socket.addEventListener('close',()=>setConnection('Aloqa uzildi. Server manzili va internetni tekshiring.'));
   socket.addEventListener('error',()=>setConnection('Serverga ulanib bo‘lmadi. Worker manzilini tekshiring.'));
-  const u=new URL(location.href);u.searchParams.set('room',id);u.searchParams.delete('fen');u.searchParams.delete('game');
+  const u=new URL(location.href);u.searchParams.set('room',id);u.searchParams.set('tournament',tournament);u.searchParams.delete('fen');u.searchParams.delete('game');
   if(role==='black'){u.searchParams.set('side','black');u.searchParams.delete('watch')}
   else if(role==='watch'){u.searchParams.set('watch','1');u.searchParams.delete('side')}
   else{u.searchParams.set('side','white');u.searchParams.delete('watch')}
@@ -214,9 +215,9 @@
   if(!baseEndpoint()){setConnection('Avval Cloudflare Worker manzilini kiriting.');return}
   try{
    setConnection('Yangi xona ochilmoqda…');
-   const response=await fetch(baseEndpoint()+'/api/rooms',{method:'POST'});
+   const chosenKind=entryStatus.value;\n   if((selectedTournament==='students'&&chosenKind!=='O‘quvchi')||(selectedTournament==='parents'&&chosenKind!=='Ota-ona'))throw new Error(selectedTournament==='students'?'O‘quvchilar turniri uchun maqomni “O‘quvchi” qilib tanlang.':'Ota-onalar turniri uchun maqomni “Ota-ona” qilib tanlang.');\n   const response=await fetch(baseEndpoint()+'/api/rooms',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({tournament:selectedTournament})});
    if(!response.ok)throw new Error('Server xonani ochmadi.');
-   const data=await response.json();connectRoom(data.roomId,'white');
+   const data=await response.json();hostRole=data.hostRole||'white';connectRoom(data.roomId,hostRole,selectedTournament);
   }catch(e){setConnection('Xona ochilmadi: '+e.message)}
  };
  function join(role){
@@ -237,7 +238,7 @@
   if(params.get('black'))blackName.value=params.get('black');
   if(params.get('whiteRole'))whiteRole.value=params.get('whiteRole');
   if(params.get('blackRole'))blackRole.value=params.get('blackRole');
-  if(baseEndpoint())connectRoom(params.get('room'),role);
+  if(baseEndpoint())connectRoom(params.get('room'),role,tournament);
   else setConnection('Onlayn partiya havolasi aniqlandi. Avval server manzilini saqlang.');
  }else if(params.get('fen')){
   try{game.load(params.get('fen'));if(params.get('watch')==='1'){document.getElementById('newGame').disabled=true;document.getElementById('undoMove').disabled=true}}catch(e){}
@@ -247,7 +248,7 @@
  function loadLichessFromInput(){const raw=document.getElementById('gameUrl').value.trim();const m=raw.match(/lichess\.org\/(?:embed\/game\/)?([A-Za-z0-9]{8})/);if(!m){document.getElementById('liveArea').innerHTML='<p class="hint">Lichess partiya havolasini to‘g‘ri kiriting.</p>';return}loadLichess(m[1])}
  document.getElementById('loadGame').onclick=loadLichessFromInput;
  if(gameParam){document.getElementById('gameUrl').value='https://lichess.org/'+gameParam;loadLichess(gameParam)}
- updatePlayers();render();
+ tournamentInput.addEventListener('change',()=>{entryStatus.value=tournamentInput.value==='parents'?'Ota-ona':'O‘quvchi'});\n updatePlayers();render();
  window.addEventListener('beforeunload',()=>{if(socket)socket.close()});
 })();
 </script>
