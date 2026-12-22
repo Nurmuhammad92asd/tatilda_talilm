@@ -4,15 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer">
-
 <title>54-MAKTAB | TATIL ONLINE</title>
 
 <style>
 * {
     box-sizing: border-box;
 }
-
 body {
     margin: 0;
     font-family: Arial, sans-serif;
@@ -21,7 +18,6 @@ body {
     display: grid;
     place-items: center;
 }
-
 .login {
     background: white;
     width: min(440px, 92%);
@@ -29,43 +25,33 @@ body {
     border-radius: 24px;
     box-shadow: 0 20px 60px #0004;
 }
-
 .logo {
     text-align: center;
     font-size: 55px;
 }
-
-h1, p {
+h1,p {
     text-align: center;
 }
-
 h1 {
     color: #14234d;
-    margin-bottom: 5px;
 }
-
 .subtitle {
     color: #64748b;
     letter-spacing: 3px;
-    margin-bottom: 25px;
 }
-
 .info {
     background: #eff6ff;
     color: #1e40af;
-    padding: 12px;
+    padding: 14px;
     border-radius: 12px;
     text-align: center;
-    font-size: 14px;
     margin-bottom: 24px;
 }
-
 label {
     font-weight: bold;
     color: #14234d;
 }
-
-input, select, button {
+input,select,button {
     width: 100%;
     padding: 14px;
     margin: 8px 0 18px;
@@ -73,11 +59,6 @@ input, select, button {
     border: 1px solid #ccd5df;
     font-size: 16px;
 }
-
-input:focus, select:focus {
-    outline: 2px solid #10b981;
-}
-
 button {
     background: linear-gradient(135deg,#059669,#10b981);
     color: white;
@@ -85,30 +66,20 @@ button {
     cursor: pointer;
     font-weight: bold;
 }
-
 button:disabled {
     opacity: .5;
     cursor: not-allowed;
 }
-
 #status {
+    color: #087f5b;
     font-size: 14px;
     line-height: 1.5;
-    color: #087f5b;
 }
-
 .back {
     display: block;
     text-align: center;
     color: #64748b;
     text-decoration: none;
-}
-
-.footer {
-    text-align: center;
-    color: #94a3b8;
-    font-size: 12px;
-    margin-top: 25px;
 }
 </style>
 </head>
@@ -117,275 +88,160 @@ button:disabled {
 
 <div class="login">
 
-    <div class="logo">🏫</div>
+<div class="logo">🏫</div>
 
-    <h1>54-MAKTAB</h1>
+<h1>54-MAKTAB</h1>
 
-    <p class="subtitle">TATIL ONLINE</p>
+<p class="subtitle">TATIL ONLINE</p>
 
-    <div class="info">
-        273 nafar o‘quvchi • 14 ta sinf
-        <br>
-        Login va parol talab qilinmaydi
-    </div>
+<div class="info">
+    273 nafar o‘quvchi • 14 ta sinf
+    <br>
+    Login va parolsiz kirish
+</div>
 
-    <form id="loginForm">
+<form id="loginForm">
 
-        <label for="school">Maktab</label>
+<label for="school">Maktab</label>
 
-        <input
-            id="school"
-            value="54-sonli umumiy o‘rta ta’lim maktabi"
-            readonly
-        >
+<input id="school"
+       value="54-sonli umumiy o‘rta ta’lim maktabi"
+       readonly>
 
-        <label for="classId">Sinfingiz</label>
+<label for="classId">Sinfingiz</label>
 
-        <select id="classId" required>
+<select id="classId" required>
 
-            <option value="">Sinfni tanlang</option>
+<option value="">Sinfni tanlang</option>
 
-            <option value="1-A">1-A sinf</option>
-            <option value="1-D">1-D sinf</option>
+<option value="1-A">1-A sinf</option>
+<option value="1-D">1-D sinf</option>
+<option value="2-A">2-A sinf</option>
+<option value="2-D">2-D sinf</option>
+<option value="3-A">3-A sinf</option>
+<option value="4-A">4-A sinf</option>
+<option value="4-D">4-D sinf</option>
+<option value="5-A">5-A sinf</option>
+<option value="5-D">5-D sinf</option>
+<option value="6-A">6-A sinf</option>
+<option value="7-A">7-A sinf</option>
+<option value="8-A">8-A sinf</option>
+<option value="9-A">9-A sinf</option>
+<option value="11-A">11-A sinf</option>
 
-            <option value="2-A">2-A sinf</option>
-            <option value="2-D">2-D sinf</option>
+</select>
 
-            <option value="3-A">3-A sinf</option>
+<label for="fullName">To‘liq ism-familiyangiz</label>
 
-            <option value="4-A">4-A sinf</option>
-            <option value="4-D">4-D sinf</option>
+<input id="fullName"
+       placeholder="Familiya, ism, sharif"
+       maxlength="150"
+       autocomplete="off"
+       required>
 
-            <option value="5-A">5-A sinf</option>
-            <option value="5-D">5-D sinf</option>
+<button id="enter" type="submit">
+    🎓 PLATFORMAGA KIRISH
+</button>
 
-            <option value="6-A">6-A sinf</option>
-            <option value="7-A">7-A sinf</option>
-            <option value="8-A">8-A sinf</option>
-            <option value="9-A">9-A sinf</option>
-            <option value="11-A">11-A sinf</option>
+</form>
 
-        </select>
+<p id="status" role="status">
+    Sinfingiz va to‘liq F.I.Sh.ingizni kiriting.
+</p>
 
-        <label for="studentName">Ism-familiyangiz</label>
-
-        <select id="studentName" required disabled>
-
-            <option value="">
-                Avval sinfni tanlang
-            </option>
-
-        </select>
-
-        <button id="enter" type="submit" disabled>
-            🎓 PLATFORMAGA KIRISH
-        </button>
-
-    </form>
-
-    <p id="status" role="status">
-        Sinfingizni tanlang.
-    </p>
-
-    <a class="back" href="../index.html">
-        ← Bosh sahifaga qaytish
-    </a>
-
-    <div class="footer">
-        54-MAKTAB • TATIL ONLINE
-    </div>
+<a class="back" href="../index.html">
+    ← Bosh sahifaga qaytish
+</a>
 
 </div>
 
 <script type="module">
 
-const classId = document.getElementById('classId');
-
-const studentName =
-    document.getElementById('studentName');
-
+const form = document.getElementById('loginForm');
 const enter = document.getElementById('enter');
-
 const status = document.getElementById('status');
 
-const loginForm =
-    document.getElementById('loginForm');
+form.addEventListener('submit', async (event) => {
 
-const token = new URLSearchParams(
-    window.location.hash.slice(1)
-).get('token');
+    event.preventDefault();
 
-let selectedStudent = null;
-let requestNumber = 0;
-let clientModule = null;
+    const classId =
+        document.getElementById('classId').value;
 
-async function connectSupabase() {
+    const fullName =
+        document.getElementById('fullName').value.trim();
 
-    if (!clientModule) {
-
-        clientModule = await import(
-            '../js/supabase-client.js'
-        );
-
-    }
-
-    await clientModule.guestLogin();
-
-    return clientModule.supabase;
-
-}
-
-classId.addEventListener('change', async () => {
-
-    const currentRequest = ++requestNumber;
-
-    const selectedClass = classId.value;
-
-    selectedStudent = null;
-
-    studentName.replaceChildren(
-        new Option('Ism-familiyani tanlang', '')
-    );
-
-    studentName.disabled = true;
-    enter.disabled = true;
-
-    if (!selectedClass) {
-
-        status.textContent = 'Sinfingizni tanlang.';
-        return;
-
-    }
-
-    if (!token) {
+    if (!classId || !fullName) {
 
         status.textContent =
-            'Ism-familiyangizni yuklash uchun ' +
-            'o‘qituvchingiz bergan shaxsiy havolani oching.';
+            'Barcha maydonlarni to‘ldiring.';
 
         return;
 
     }
 
+    enter.disabled = true;
+
+    enter.textContent = 'TEKSHIRILMOQDA...';
+
     status.textContent =
-        'O‘quvchi ma’lumotlari yuklanmoqda...';
+        'O‘quvchi ma’lumotlari tekshirilmoqda...';
 
     try {
 
-        const supabase = await connectSupabase();
+        const { supabase, guestLogin } =
+            await import('../js/supabase-client.js');
+
+        await guestLogin();
 
         const { data, error } = await supabase.rpc(
-            'get_student_by_link',
+            'check_student',
             {
-                p_token: token,
-                p_class_id: selectedClass
+                p_class_id: classId,
+                p_full_name: fullName
             }
         );
 
-        if (currentRequest !== requestNumber) {
-            return;
-        }
+        if (error) throw error;
 
-        if (error) {
-            throw error;
-        }
-
-        if (!data || data.length === 0) {
+        if (data !== true) {
 
             status.textContent =
-                'Sinf mos emas yoki havola muddati tugagan.';
+                'O‘quvchi topilmadi. Sinf va to‘liq ' +
+                'ism-familiyangizni tekshiring.';
 
             return;
 
         }
 
-        selectedStudent = data[0];
-
-        studentName.add(
-            new Option(
-                selectedStudent.full_name,
-                'student'
-            )
+        sessionStorage.setItem(
+            'tatil_guest',
+            JSON.stringify({
+                school: '54',
+                class_id: classId,
+                full_name: fullName,
+                verified: false
+            })
         );
 
-        studentName.disabled = false;
+        status.textContent = 'Xush kelibsiz!';
 
-        status.textContent =
-            'Ism-familiyangizni tanlang.';
+        window.location.href = '../index.html';
 
     } catch (error) {
-
-        if (currentRequest !== requestNumber) {
-            return;
-        }
 
         status.textContent =
             'Ulanish xatosi: ' + error.message;
 
-    }
+    } finally {
 
-});
+        enter.disabled = false;
 
-studentName.addEventListener('change', () => {
-
-    enter.disabled = !(
-        selectedStudent &&
-        studentName.value === 'student'
-    );
-
-    if (!enter.disabled) {
-
-        status.textContent =
-            'Platformaga kirishingiz mumkin!';
+        enter.textContent = '🎓 PLATFORMAGA KIRISH';
 
     }
 
 });
-
-loginForm.addEventListener('submit', (event) => {
-
-    event.preventDefault();
-
-    if (
-        !selectedStudent ||
-        studentName.value !== 'student' ||
-        selectedStudent.class_id !== classId.value
-    ) {
-        return;
-    }
-
-    sessionStorage.setItem(
-        'tatil_guest',
-        JSON.stringify({
-            school: '54',
-            class_id: selectedStudent.class_id,
-            full_name: selectedStudent.full_name,
-            verified: false
-        })
-    );
-
-    history.replaceState(
-        null,
-        '',
-        location.pathname
-    );
-
-    window.location.href = '../index.html';
-
-});
-
-if (token) {
-
-    status.textContent =
-        'Xush kelibsiz! Sinfingizni tanlang.';
-
-} else {
-
-    status.textContent =
-        'Sinfingizni tanlang. Ism-familiya uchun ' +
-        'shaxsiy kirish havolasi kerak.';
-
-}
 
 </script>
 
