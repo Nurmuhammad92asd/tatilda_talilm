@@ -58,7 +58,7 @@
  } catch(e) {}
  function baseEndpoint(){return endpointInput.value.trim().replace(/\/$/,'')}
  function setConnection(message,connected=false){connectionStatus.textContent=message;connectionStatus.classList.toggle('connected',connected)}
- function playerName(side){const p=remoteState&&remoteState.players&&remoteState.players[side];return (p&&p.name)||(side==='white'?'Oq o‘yinchi':'Qora o‘yinchi')}
+ function playerName(side){const p=remoteState&&remoteState.players&&remoteState.players[side];return (p&&p.name)||(side==='white'?(whiteName.value.trim()||'Oq o‘yinchi'):(blackName.value.trim()||'Qora o‘yinchi'))}
  function updatePlayers(){
   document.getElementById('whiteLabel').textContent='Oq: '+(whiteName.value.trim()||'O‘yinchi 1')+' · '+whiteRole.value;
   document.getElementById('blackLabel').textContent='Qora: '+(blackName.value.trim()||'O‘yinchi 2')+' · '+blackRole.value;
