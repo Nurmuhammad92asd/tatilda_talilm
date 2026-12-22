@@ -1,3 +1,42 @@
+// Yangi o‘quvchini qo‘lda qo‘shish (ushbu brauzerda saqlanadi).
+function addStudent(e) {
+  e.preventDefault();
+  const name = document.getElementById('studentName').value.trim().replace(/\s+/g, ' ');
+  const cls = document.getElementById('studentClass').value.trim().toUpperCase();
+  const gender = document.getElementById('studentGender').value;
+  const region = document.getElementById('studentRegion').value.trim();
+  const district = document.getElementById('studentDistrict').value.trim();
+  const message = document.getElementById('studentFormMessage');
+  if (!name || !/^\d{1,2}-[A-Z]$/.test(cls) || !gender) {
+    message.textContent = 'F.I.Sh., sinf (masalan 5-A) va jinsni to‘g‘ri kiriting.';
+    message.style.color = '#b91c1c';
+    return;
+  }
+  const duplicate = STUDENTS.some(s => s.name.trim().toLocaleLowerCase() === name.toLocaleLowerCase() && s.class === cls);
+  if (duplicate) {
+    message.textContent = 'Bu o‘quvchi ushbu sinf ro‘yxatida bor.';
+    message.style.color = '#b91c1c';
+    return;
+  }
+  const student = { id: Date.now(), name, gender, class: cls, region, district, doc: '', score: 0, booksRead: 0, onlineHours: 0 };
+  STUDENTS.push(student);
+  try {
+    const added = JSON.parse(localStorage.getItem('tt_added_students') || '[]');
+    added.push(student);
+    localStorage.setItem('tt_added_students', JSON.stringify(added));
+    localStorage.setItem('tt_students', JSON.stringify(STUDENTS));
+  } catch (error) {
+    STUDENTS.pop();
+    message.textContent = 'Brauzer xotirasiga saqlab bo‘lmadi. Xotira sozlamalarini tekshiring.';
+    message.style.color = '#b91c1c';
+    return;
+  }
+  e.target.reset();
+  renderAdminStudents();
+  message.textContent = name + ' ro‘yxatga qo‘shildi.';
+  message.style.color = '#15803d';
+}
+
 // Login holati
 let isLogged = localStorage.getItem('tt_admin') === '1';
 
@@ -179,6 +218,8 @@ function deleteNews(id) {
 document.addEventListener('DOMContentLoaded', () => {
   initAdmin();
   initTabs();
+  const studentForm = document.getElementById('studentForm');
+  if (studentForm) studentForm.addEventListener('submit', addStudent);
   const taskForm = document.getElementById('taskForm');
   if (taskForm) taskForm.addEventListener('submit', addTask);
   const newsForm = document.getElementById('newsForm');
