@@ -191,7 +191,7 @@ function studentKey(student) {
 }
 
 async function syncSchoolData() {
-  const defaultApi = "https://54-maktab-live-chess.nurmuhammadtalatbekov.workers.dev";
+  const defaultApi = "https://tatilda-talilm-api.nurmuhammadtalatbekov.workers.dev";
   const apiBase = (localStorage.getItem("tt_api_base") || defaultApi).replace(/\/+$/, "");
   try {
     const response = await fetch(apiBase + "/api/public/data", { headers: { "accept": "application/json" } });
