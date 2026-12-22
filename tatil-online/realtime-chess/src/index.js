@@ -176,7 +176,7 @@ export class ChessRoom {
       if (role !== "white" && role !== "black") return this.send(ws, { type: "error", message: "Tomoshabin yurish qila olmaydi." });
       const room = await this.getRoom();
       if (data.type === "new-game") {
-        if (role !== "white") return this.send(ws, { type: "error", message: "Yangi partiyani faqat oq tomon boshlashi mumkin." });
+        if (role !== (room.hostRole || "white")) return this.send(ws, { type: "error", message: "Yangi partiyani xonani ochgan o‘yinchi boshlashi mumkin." });
         room.moves = [];
         room.result = null;
         await this.saveRoom(room);
