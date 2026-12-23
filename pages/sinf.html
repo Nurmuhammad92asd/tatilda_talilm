@@ -28,21 +28,52 @@
   <div class="container">
     <div class="stats" id="classStats" style="padding:0 0 20px"></div>
 
-    <h2 style="margin-bottom:14px;color:#1e3a8a">O'quvchilar ro'yxati</h2>
+    <h2 style="margin-bottom:14px;color:#195b38">O‘quvchilar ro‘yxati</h2>
+    <p id="rosterStatus" role="status" style="margin:0 0 12px">Ro‘yxat yuklanmoqda…</p>
+    <div id="classActions" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px">
+      <a class="btn primary" id="taskLink" href="ustoz.html">Topshiriq berish / Ustoz kirishi</a>
+      <a class="btn" id="awardLink" href="ustoz.html" hidden>Ball qo‘yish</a>
+    </div>
     <table>
       <thead>
         <tr>
-          <th>#</th><th>F.I.Sh.</th><th>Jinsi</th>
-          <th>Viloyat</th><th>Tuman</th>
-          <th>Ball</th><th>Kitob</th><th>Reestrda</th>
+          <th>#</th><th>Ism-familiya</th><th>Bilim Point</th>
         </tr>
       </thead>
-      <tbody id="classStudents"></tbody>
+      <tbody id="classStudents"><tr><td colspan="3">Yuklanmoqda…</td></tr></tbody>
     </table>
   </div>
 
   <footer><p>© 2026 54-maktab — Tatil Online</p></footer>
   <script src="../js/data.js"></script>
   <script src="../js/app.js"></script>
-</body>
+<script type="module">
+import {supabase} from '../js/supabase-client.js';
+const cls=new URLSearchParams(location.search).get('cls')||'';
+const list=document.getElementById('classStudents'),status=document.getElementById('rosterStatus'),taskLink=document.getElementById('taskLink'),awardLink=document.getElementById('awardLink');
+const classParam=encodeURIComponent(cls);
+taskLink.href='ustoz.html?cls='+classParam+'#task';awardLink.href='ustoz.html?cls='+classParam+'#award';awardLink.style.display='none';
+let request=0;
+function message(text){status.textContent=text;const row=document.createElement('tr'),cell=document.createElement('td');cell.colSpan=3;cell.textContent=text;row.append(cell);list.replaceChildren(row);awardLink.hidden=true;awardLink.style.display='none'}
+async function loadRoster(){
+ const current=++request;
+ try{
+ if(!cls){message('Sinfni tanlang.');return}
+ const {data:{user},error}=await supabase.auth.getUser();
+ if(current!==request)return;
+ if(error||!user||user.is_anonymous){message('Ism-familiyalarni ko‘rish va topshiriq berish uchun ustoz hisobingizga kiring.');return}
+ const profile=await supabase.from('school_profiles').select('role,active').eq('id',user.id).maybeSingle();
+ if(current!==request)return;
+ if(profile.error||!profile.data?.active||!['teacher','admin'].includes(profile.data.role)){message('Ro‘yxat faqat faol ustoz va administratorlarga ko‘rinadi.');return}
+ const r=await supabase.rpc('staff_class_points',{p_class_id:cls});
+ if(current!==request)return;
+ if(r.error){message('Ro‘yxat yuklanmadi. Sahifani yangilang yoki ustoz kabinetiga kiring.');return}
+ if(!r.data?.length){message('Bu sinfda o‘quvchi mavjud emas yoki sinfga kirish ruxsati yo‘q.');return}
+ list.replaceChildren();r.data.sort((a,b)=>a.full_name.localeCompare(b.full_name,'uz')).forEach((s,i)=>{const row=document.createElement('tr');for(const value of [i+1,s.full_name,s.points+' ball']){const cell=document.createElement('td');cell.textContent=value;row.append(cell)}list.append(row)});
+ status.textContent=r.data.length+' nafar o‘quvchi';taskLink.textContent='📝 '+cls+' sinfiga topshiriq berish';awardLink.hidden=false;awardLink.style.display='';
+ }catch{if(current===request)message('Ulanishda xato. Sahifani yangilang.')}
+}
+supabase.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'){request++;message('Ro‘yxatni ko‘rish uchun ustoz hisobiga kiring.')}});
+loadRoster();
+</script></body>
 </html>

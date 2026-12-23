@@ -96,7 +96,7 @@ function renderOneClass(){
  const cls=new URLSearchParams(location.search).get('cls'),title=document.getElementById('classTitle'),list=document.getElementById('classStudents'),stats=document.getElementById('classStats');if(!title||!cls||!stats||!list)return;
  const s=classStats(cls);title.textContent=cls+' sinf · '+(liveLeaders.get(cls)||'Sinf rahbari');stats.replaceChildren();
  for(const [value,label] of [[s.total,'Jami o‘quvchi'],[s.avgScore,'O‘rtacha ball']]){const card=document.createElement('div');card.className='stat-box';const h=document.createElement('h2'),p=document.createElement('p');h.textContent=value;p.textContent=label;card.append(h,p);stats.append(card)}
- const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=8;td.textContent='Shaxsiy ro‘yxat himoyalangan. Ustoz yoki o‘quvchi kirish bo‘limidan foydalaning.';tr.append(td);list.replaceChildren(tr);
+
 }
 
 function renderTeachers(){
