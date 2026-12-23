@@ -47,16 +47,30 @@
             cursor: pointer;
             margin: 10px;
         }
-    </style>
+    
+/* Editorial, light dashboard theme. All existing destinations and IDs are retained. */
+.home-page{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f7fbf6;color:#17392a;line-height:1.6}
+.home-page .navbar{position:relative;background:#fff;border-bottom:1px solid #dceade;box-shadow:none;padding:14px max(4vw,20px);gap:20px;max-width:none}
+.brand-home{display:flex;gap:10px;align-items:center;color:#174c31;text-decoration:none;flex-shrink:0}.brand-mark{height:45px;width:45px;display:grid;place-items:center;border-radius:13px;background:#166b43;color:#fff;font-weight:850;font-size:23px;letter-spacing:-1px}.brand-home strong,.brand-home small{display:block;line-height:1.25}.brand-home strong{font-size:15px;font-weight:850;letter-spacing:.5px}.brand-home small{font-size:11px;font-weight:500;color:#5b7163}
+.home-page .navbar nav{gap:3px}.home-page .navbar nav a{font-weight:650;font-size:13px;color:#395845;padding:10px 11px;border-radius:9px}.home-page .navbar nav a.active{background:#e8f5e9;color:#175b36}.home-page .navbar nav a.nav-login{color:#fff;background:#166b43;padding-inline:18px}.home-page .navbar nav a.nav-login:hover{background:#115633;color:white}
+.dashboard{max-width:1220px;margin:auto;padding:30px 24px 58px}.welcome-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:30px;align-items:stretch;background:linear-gradient(118deg,#effcef,#e1f4dc 60%,#f5fbed);border:1px solid #d3e8d3;border-radius:26px;padding:40px;overflow:hidden}
+.hero-content{min-width:0;padding-top:6px}.school-location{font-size:12px;font-weight:700;color:#52705a;margin-bottom:14px}.welcome-hero h1{font-size:clamp(34px,4.7vw,58px);line-height:1.08;letter-spacing:-2.6px;margin:0;color:#17392a;font-weight:820;max-width:740px}.welcome-hero h1 span{display:block;color:#166b43}.hero-content>p{margin:19px 0 26px;font-size:16px;max-width:555px;color:#4b6854}.hero-actions{display:flex;align-items:center;gap:11px;flex-wrap:wrap}.primary-action,.secondary-action{display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:13px 18px;min-height:48px;border-radius:11px;text-decoration:none;font-weight:750;line-height:1.4}.primary-action{background:#166b43;color:white;box-shadow:0 7px 20px #196f4230}.primary-action:hover{background:#115633;color:white}.secondary-action{background:#fff;border:1px solid #bcd9c4;color:#174c31}.secondary-action:hover{background:#f2f9f1}
+.daily-feature{display:flex;flex-direction:column;min-width:0;justify-content:center;align-self:stretch;background:#fff;border:1px solid #cfe3d3;border-radius:21px;padding:28px;box-shadow:0 10px 35px #27593510}.feature-icon{display:grid;place-items:center;background:#e1f5df;color:#2b804c;width:60px;height:60px;border-radius:17px;font-size:34px;margin-bottom:18px}.feature-content h2{font-size:24px;letter-spacing:-.8px;line-height:1.2;color:#1b482f;margin:0 0 8px}.feature-content p{font-size:14px;color:#5a7063;margin:0 0 20px}.feature-link{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:750;color:#166b43;text-decoration:none;border-top:1px solid #e2eee4;padding-top:15px;margin-top:4px}
+.home-page .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:none;margin:18px 0 0;padding:0}.home-page .stat-box{padding:17px 18px;border:1px solid #dceaDF;background:#fff;border-radius:14px;box-shadow:none;min-width:0}.home-page .stat-box h2{font-size:29px;font-family:inherit;letter-spacing:-1px;color:#166b43}.home-page .stat-box p{font-size:12px;font-weight:650;letter-spacing:0;line-height:1.35;text-transform:none;color:#526b5a;margin:5px 0 0}
+.dashboard-section{margin-top:34px}.section-heading{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:17px}.section-heading h2{font-size:26px;letter-spacing:-.8px;line-height:1.2;color:#17392a;margin:0 0 4px}.section-heading p{font-size:14px;color:#64776a;margin:0}.learning-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.learning-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-decoration:none;color:#17392a;min-width:0;min-height:168px;padding:20px 20px 19px;border:1px solid #dce9dd;border-radius:17px;background:#fff;transition:box-shadow .18s ease,transform .18s ease,border-color .18s ease}.learning-card:hover,.school-card:hover{border-color:#95c5a1;box-shadow:0 8px 24px #28623d15;transform:translateY(-2px)}.module-icon{display:grid;place-items:center;width:49px;height:49px;border-radius:14px;font-size:27px;background:#e3f5e3;margin-bottom:15px}.sand .module-icon{background:#fff1d5}.sky .module-icon{background:#e3f3fb}.rose .module-icon{background:#fce8e5}.lavender .module-icon{background:#ece9fa}.module-copy{display:block;min-width:0}.module-copy strong,.school-card strong{display:block;font-weight:780;font-size:17px;line-height:1.3;margin-bottom:4px;color:#17392a}.module-copy small,.school-card small{display:block;font-size:13px;line-height:1.5;color:#5d7363}.module-arrow{font-size:21px;font-weight:700;color:#337749;flex-shrink:0}.learning-card .module-arrow{position:absolute;top:23px;right:20px}
+.school-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.school-card{display:flex;align-items:center;gap:13px;text-decoration:none;padding:16px;border:1px solid #dce9dd;border-radius:15px;background:#fff;color:#17392a;min-width:0;transition:box-shadow .18s ease,transform .18s ease}.school-icon{width:42px;height:42px;display:grid;place-items:center;background:#eaf6ea;border-radius:12px;font-size:23px;flex-shrink:0}.school-card>span:nth-child(2){flex:1;min-width:0}.school-card strong{font-size:15px;margin:0 0 3px}
+.home-page .dashboard-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:22px;background:#edf7ed;color:#4a6552;text-align:left;border-top:1px solid #dceade;padding:24px max(4vw,24px)}.dashboard-footer strong{display:block;color:#184d30;font-size:14px}.dashboard-footer span{display:block;font-size:12px}.dashboard-footer a{font-size:13px;color:#166b43;font-weight:700}
+@media(max-width:900px){.welcome-hero{padding:28px;gap:20px}.learning-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.home-page .navbar{padding:12px 14px;align-items:stretch;gap:10px}.home-page .navbar nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.home-page .navbar nav a{font-size:12px;line-height:1.2;text-align:center;padding:8px 4px;min-height:35px;display:flex;align-items:center;justify-content:center}.home-page .navbar nav a.nav-login{grid-column:auto;padding:8px 4px}.dashboard{padding:16px 13px 36px}.welcome-hero{grid-template-columns:1fr;padding:21px 17px;gap:16px;border-radius:20px}.welcome-hero h1{font-size:clamp(29px,8.5vw,43px);letter-spacing:-1.5px}.hero-content>p{font-size:14px;margin:13px 0 18px}.school-location{font-size:11px;line-height:1.35;margin-bottom:12px}.hero-actions{gap:8px}.primary-action,.secondary-action{width:100%;min-height:45px;font-size:14px}.daily-feature{padding:15px;border-radius:14px;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:13px;align-items:center}.feature-icon{width:44px;height:44px;font-size:26px;margin:0;border-radius:13px}.feature-content h2{font-size:16px;margin:0 0 3px;letter-spacing:0}.feature-content p{font-size:12px;margin:0}.feature-link{grid-column:1/-1;margin-top:11px;padding-top:10px;font-size:13px}.home-page .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.home-page .stat-box{padding:12px 14px}.home-page .stat-box:last-child{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}.home-page .stat-box h2{font-size:25px}.home-page .stat-box p{font-size:11px}.dashboard-section{margin-top:26px}.section-heading h2{font-size:22px}.section-heading p{font-size:13px}.learning-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.learning-card{padding:13px;min-height:162px;border-radius:12px}.module-icon{width:39px;height:39px;font-size:22px;border-radius:10px;margin-bottom:12px}.learning-card .module-arrow{top:14px;right:13px;font-size:17px}.module-copy strong{font-size:14px;line-height:1.25;overflow-wrap:anywhere}.module-copy small{font-size:11px;line-height:1.4}.school-grid{grid-template-columns:1fr;gap:8px}.school-card{padding:13px}.home-page .dashboard-footer{padding:18px;gap:12px}}
+@media(prefers-reduced-motion:reduce){.learning-card,.school-card{transition:none}}
+
+</style>
 </head>
 
-<body>
+<body class="home-page">
 
 <header class="navbar">
-    <div class="logo">
-        🏫 54-MAKTAB
-        <span>TATIL ONLINE</span>
-    </div>
+    <a class="brand-home" href="index.html"><span class="brand-mark">54</span><span><strong>TA’TIL ONLINE</strong><small>Umumiy o‘rta ta’lim maktabi</small></span></a>
 
     <nav>
         <a href="index.html" class="active">Bosh sahifa</a>
@@ -65,7 +79,7 @@
         <a href="pages/reyting.html">Reyting</a>
         <a href="pages/kitobxonlik.html">Kitobxonlik</a>
         <a href="pages/shaxmat.html">♟ Shaxmat</a>
-        <a href="pages/kirish.html">🔐 Kirish</a>
+        <a href="pages/kirish.html" class="nav-login">Kirish</a>
     </nav>
 </header>
 
@@ -76,122 +90,43 @@
     <button id="logoutBtn">Chiqish</button>
 </div>
 
-<section class="hero">
 
-    <h1>Bilim sari yo‘l — har kuni yangi imkoniyat!</h1>
-
-    <p>
-        54-maktab o‘quvchilari uchun yagona raqamli maydon.
-        O‘rganing, izlaning, kitob mutolaa qiling
-        va zakovatingizni sinab ko‘ring.
-    </p>
-
-    <div class="hero-btns">
-
-        <a href="pages/kirish.html"
-           class="student-login"
-           id="studentLogin">
-            🎓 O‘quvchi sifatida kirish
-        </a>
-
-        <a href="pages/sinflar.html"
-           class="btn primary">
-            🏫 Sinflarni ko‘rish
-        </a>
-
-        <a href="pages/shaxmat.html"
-           class="btn outline">
-            ♟ Shaxmat maydoni
-        </a>
-
+<main class="dashboard">
+  <section class="welcome-hero" aria-labelledby="home-title">
+    <div class="hero-content">
+      <div class="school-location">Namangan viloyati · To‘raqo‘rg‘on tumani</div>
+      <h1 id="home-title">Ta’tilni bilim bilan <span>mazmunli o‘tkazing.</span></h1>
+      <p>54-maktab o‘quvchilari uchun testlar, mutolaa, audio hikoyalar va shaxmat — barchasi bir joyda.</p>
+      <div class="hero-actions">
+        <a href="pages/kirish.html" class="primary-action" id="studentLogin">O‘quvchi sifatida kirish <span aria-hidden="true">→</span></a>
+        <a href="pages/markaz.html#test" class="secondary-action">Bilim markazi</a>
+      </div>
     </div>
-
-</section>
-
-<section class="stats" id="stats"></section>
-
-<section class="quick-links">
-
-    <h2>Platforma imkoniyatlari</h2>
-
-    <p class="section-intro">
-        Ta’lim, musobaqa va mustaqil rivojlanish —
-        barchasi bir joyda.
-    </p>
-
-    <div class="grid">
-
-        <a href="pages/markaz.html#test" class="card"><div class="icon">🧠</div><h3>Fan testlari</h3><p>Interaktiv fan testlari</p></a>
-<a href="pages/markaz.html#books" class="card"><div class="icon">📚</div><h3>Elektron kutubxona</h3><p>Elektron mutolaa</p></a>
-<a href="pages/markaz.html#audio" class="card"><div class="icon">🎧</div><h3>Audio olam</h3><p>Sinfga mos matnlar va audio manbalar</p></a>
-<a href="pages/markaz.html#stories" class="card"><div class="icon">📖</div><h3>Hikoyalar</h3><p>Tarbiyaviy hikoyalar</p></a>
-<a href="pages/markaz.html#ideas" class="card"><div class="icon">💡</div><h3>Takliflar markazi</h3><p>Taklif va tashabbuslar</p></a>
-<a href="pages/kirish.html" class="card">
-            <div class="icon">🎓</div>
-            <h3>O‘quvchi kabineti</h3>
-            <p>
-                Sinfingizni tanlang va ro‘yxatdan o‘zingizni belgilang.
-            </p>
-        </a>
-
-        <a href="pages/sinflar.html" class="card">
-            <div class="icon">🏫</div>
-            <h3>Sinflar burchagi</h3>
-            <p>
-                Sinflar kesimidagi ma’lumotlar
-                va statistikani ko‘ring.
-            </p>
-        </a>
-
-        <a href="pages/oqituvchilar.html" class="card">
-            <div class="icon">👩‍🏫</div>
-            <h3>Ustozlar jamoasi</h3>
-            <p>
-                Fan o‘qituvchilari va ularning
-                yo‘nalishlari.
-            </p>
-        </a>
-
-        <a href="pages/reyting.html" class="card">
-            <div class="icon">🏆</div>
-            <h3>Bilimlar reytingi</h3>
-            <p>
-                O‘quvchi va sinflar natijalarini
-                kuzating.
-            </p>
-        </a>
-
-        <a href="pages/kitobxonlik.html" class="card">
-            <div class="icon">📚</div>
-            <h3>Kitobxonlik reytingi</h3>
-            <p>
-                Mutolaa faollari va kitobxonlik
-                natijalari.
-            </p>
-        </a>
-
-        <a href="pages/shaxmat.html" class="card">
-            <div class="icon">♟</div>
-            <h3>Shaxmat maydoni</h3>
-            <p>
-                Shaxmat o‘ynang va mavjud partiyalarni kuzating.
-            </p>
-        </a>
-
-    </div>
-
-</section>
-
-<footer>
-    <p>
-        © 2026 · 54-sonli umumiy o‘rta ta’lim maktabi
-        · Tatil Online
-    </p>
-    <p>Namangan viloyati · To‘raqo‘rg‘on tumani</p>
-    <p>O‘IBDO‘ N. Talatbekov tomonidan yaratilgan</p>
-    <p><a href="pages/admin-ball.html">Administrator kirishi</a></p>
-</footer>
-
+    <aside class="daily-feature">
+      <div class="feature-icon" aria-hidden="true">✦</div>
+      <div class="feature-content"><h2>Bugungi mashq</h2><p>Sinfingizga mos savollarni yeching va kunlik faolligingizni kuzating.</p></div>
+      <a href="pages/markaz.html#test" class="feature-link">Mashqni boshlash <span aria-hidden="true">→</span></a>
+    </aside>
+  </section>
+  <section class="stats" id="stats" aria-label="Maktab statistikasi"></section>
+  <section class="dashboard-section" aria-labelledby="learning-title">
+    <div class="section-heading"><div><h2 id="learning-title">Bilim olish</h2><p>Mustaqil o‘rganish va mashq qilish uchun bo‘limni tanlang.</p></div></div>
+    <div class="learning-grid"><a class="learning-card mint" href="pages/markaz.html#test"><span class="module-icon" aria-hidden="true">🧠</span><span class="module-copy"><strong>Fan testlari</strong><small>1–11-sinflar uchun fan mashqlari</small></span><span class="module-arrow" aria-hidden="true">→</span></a>
+<a class="learning-card sand" href="pages/markaz.html#books"><span class="module-icon" aria-hidden="true">📚</span><span class="module-copy"><strong>Elektron kutubxona</strong><small>Sinfga mos mutolaa va tavsiya etilgan asarlar</small></span><span class="module-arrow" aria-hidden="true">→</span></a>
+<a class="learning-card sky" href="pages/markaz.html#audio"><span class="module-icon" aria-hidden="true">🎧</span><span class="module-copy"><strong>Audio olam</strong><small>Matnlarni tinglang va audio manbalarni oching</small></span><span class="module-arrow" aria-hidden="true">→</span></a>
+<a class="learning-card rose" href="pages/markaz.html#stories"><span class="module-icon" aria-hidden="true">📖</span><span class="module-copy"><strong>Hikoyalar</strong><small>Qisqa hikoyalar va tushunish savollari</small></span><span class="module-arrow" aria-hidden="true">→</span></a>
+<a class="learning-card lavender" href="pages/shaxmat.html"><span class="module-icon" aria-hidden="true">♟</span><span class="module-copy"><strong>Shaxmat maydoni</strong><small>Mantiqiy fikrlashni rivojlantiring</small></span><span class="module-arrow" aria-hidden="true">→</span></a>
+<a class="learning-card sand" href="pages/markaz.html#ideas"><span class="module-icon" aria-hidden="true">💡</span><span class="module-copy"><strong>Takliflar</strong><small>Fikr va tashabbus qoralamasini yozing</small></span><span class="module-arrow" aria-hidden="true">→</span></a></div>
+  </section>
+  <section class="dashboard-section" aria-labelledby="school-title">
+    <div class="section-heading"><div><h2 id="school-title">Maktab hayoti</h2><p>Sinflar, pedagoglar va o‘quv natijalari.</p></div></div>
+    <div class="school-grid"><a class="school-card" href="pages/sinflar.html"><span class="school-icon" aria-hidden="true">🏫</span><span><strong>Sinflar</strong><small>Sinflar va o‘quvchilar statistikasi</small></span><span class="module-arrow" aria-hidden="true">→</span></a>
+<a class="school-card" href="pages/oqituvchilar.html"><span class="school-icon" aria-hidden="true">👩‍🏫</span><span><strong>Ustozlar</strong><small>Maktab pedagoglari va fan yo‘nalishlari</small></span><span class="module-arrow" aria-hidden="true">→</span></a>
+<a class="school-card" href="pages/reyting.html"><span class="school-icon" aria-hidden="true">🏆</span><span><strong>Bilimlar reytingi</strong><small>Tasdiqlangan natijalar va ball mezonlari</small></span><span class="module-arrow" aria-hidden="true">→</span></a>
+<a class="school-card" href="pages/kitobxonlik.html"><span class="school-icon" aria-hidden="true">📚</span><span><strong>Kitobxonlik reytingi</strong><small>Mutolaa natijalari</small></span><span class="module-arrow" aria-hidden="true">→</span></a></div>
+  </section>
+</main>
+<footer class="dashboard-footer"><div><strong>54-maktab · TA’TIL ONLINE</strong><span>Namangan viloyati · To‘raqo‘rg‘on tumani</span></div><div><span>O‘IBDO‘ N. Talatbekov tomonidan yaratilgan</span><a href="pages/admin-ball.html">Administrator kirishi</a></div></footer>
 <script src="js/data.js"></script>
 <script src="js/app.js"></script>
 
