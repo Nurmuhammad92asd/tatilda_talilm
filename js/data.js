@@ -140,6 +140,36 @@ const TEACHERS = [
     "subject": "Boshlang'ich ta'lim",
     "classes": [],
     "experience": "Ma’lumot kiritilmagan"
+  },
+  {
+    "name": "PIRMATOVA SAPURA",
+    "subject": "Geografiya",
+    "classes": [],
+    "experience": "Ma’lumot kiritilmagan"
+  },
+  {
+    "name": "AZIMJONOVA ZULAYXO",
+    "subject": "Informatika",
+    "classes": [],
+    "experience": "Ma’lumot kiritilmagan"
+  },
+  {
+    "name": "ISOMUHAMEDOVA KAMILA",
+    "subject": "Sinf rahbari",
+    "classes": [],
+    "experience": "Ma’lumot kiritilmagan"
+  },
+  {
+    "name": "MULLABOYEVA MO‘TABAR",
+    "subject": "Sinf rahbari",
+    "classes": [],
+    "experience": "Ma’lumot kiritilmagan"
+  },
+  {
+    "name": "BOZOROVA MUHAYYO",
+    "subject": "Sinf rahbari",
+    "classes": [],
+    "experience": "Ma’lumot kiritilmagan"
   }
 ];
 

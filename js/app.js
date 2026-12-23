@@ -1,30 +1,16 @@
+const TATIL_PUBLIC_API = new URL('supabase-client.js', document.currentScript.src).href;
+let liveStaff=null,liveClassRows=null,liveLeaders=new Map();
 const CLASS_COUNTS = {"1-D":[16,11,5],"1-A":[18,8,10],"2-A":[20,12,8],"2-D":[25,12,13],"3-A":[26,16,10],"4-A":[16,9,7],"4-D":[17,10,7],"5-A":[19,8,11],"5-D":[14,6,8],"6-A":[21,7,14],"7-A":[25,12,13],"9-A":[25,13,12],"8-A":[18,10,8],"11-A":[13,5,8]};
-function renderStats() {
-  const el = document.getElementById('stats');
-  if (!el) return;
-  const classes = Object.keys(CLASS_COUNTS).sort((a,b)=>{
-    const [an,al]=a.split('-'), [bn,bl]=b.split('-');
-    return an-bn || al.localeCompare(bl);
-  });
-  const boys = Object.values(CLASS_COUNTS).reduce((n,c)=>n+c[1],0);
-  const girls = Object.values(CLASS_COUNTS).reduce((n,c)=>n+c[2],0);
-  el.innerHTML = `
-    <div class="stat-box"><h2>${boys+girls}</h2><p>Jami o'quvchi</p></div>
-    <div class="stat-box"><h2>${classes.length}</h2><p>Sinflar soni</p></div>
-    <div class="stat-box"><h2>${boys}</h2><p>O'g'il bolalar</p></div>
-    <div class="stat-box"><h2>${girls}</h2><p>Qiz bolalar</p></div>
-    <div class="stat-box"><h2>${TEACHERS.length}</h2><p>O'qituvchilar</p></div>
-  `;
+function renderStats(){
+ const el=document.getElementById('stats');if(!el)return;
+ const total=liveClassRows?liveClassRows.reduce((n,c)=>n+Number(c.learners),0):Object.values(CLASS_COUNTS).reduce((n,c)=>n+c[0],0);
+ const stats=[[total,"Jami o‘quvchi"],[getClasses().length,"Sinflar soni"],[(liveStaff||TEACHERS).length,"Ustozlar"],[liveClassRows?liveClassRows.reduce((n,c)=>n+Number(c.points),0):"—","Jami ball"],[liveClassRows?liveClassRows.filter(c=>Number(c.points)>0).length:"—","Ball olgan sinflar"]];
+ el.replaceChildren();for(const [value,label] of stats){const card=document.createElement('div');card.className='stat-box';const h=document.createElement('h2'),p=document.createElement('p');h.textContent=value;p.textContent=label;card.append(h,p);el.append(card)}
 }
 
-function getClasses() {
-  return Object.keys(CLASS_COUNTS).sort((a,b)=>{
-    const [an,al]=a.split('-'), [bn,bl]=b.split('-');
-    return an-bn || al.localeCompare(bl);
-  });
-}
+function getClasses(){return (liveClassRows?liveClassRows.map(c=>c.class_id):Object.keys(CLASS_COUNTS)).sort((a,b)=>parseInt(a)-parseInt(b)||a.localeCompare(b))}
 
-function classStats(cls) { const [total,boys,girls]=CLASS_COUNTS[cls]||[0,0,0]; return {total,boys,girls,avgScore:0}; }
+function classStats(cls){const current=liveClassRows?.find(c=>c.class_id===cls),[total,boys,girls]=CLASS_COUNTS[cls]||[0,0,0];return current?{total:Number(current.learners),boys:'—',girls:'—',avgScore:Number(current.average)}:{total,boys,girls,avgScore:0}}
 
 function classRanking() {
   const arr = getClasses().map(c => ({ cls: c, ...classStats(c) }));
@@ -101,71 +87,25 @@ function renderClassRanking() {
   `).join('');
 }
 
-function renderClasses() {
-  const grid = document.getElementById('classGrid');
-  if (!grid) return;
-  grid.innerHTML = getClasses().map(c => {
-    const st = classStats(c);
-    return `
-      <div class="class-card">
-        <h3>${c} sinf</h3>
-        <div class="meta">
-          👥 Jami: <strong>${st.total}</strong> o'quvchi<br>
-          👦 O'g'il: ${st.boys} · 👧 Qiz: ${st.girls}<br>
-          📊 O'rtacha ball: <strong>${st.avgScore}</strong>
-        </div>
-        <div class="links">
-          <a href="sinf.html?cls=${c}">O'quvchilar →</a>
-        </div>
-      </div>
-    `;
-  }).join('');
+function renderClasses(){
+ const grid=document.getElementById('classGrid');if(!grid)return;grid.replaceChildren();
+ for(const c of getClasses()){const st=classStats(c),card=document.createElement('div');card.className='class-card';const h=document.createElement('h3');h.textContent=c+' sinf';const info=document.createElement('div');info.className='meta';for(const line of ['👥 Jami: '+st.total+' o‘quvchi','📊 O‘rtacha ball: '+st.avgScore,'Sinf rahbari: '+(liveLeaders.get(c)||'Ma’lumot yuklanmagan')]){const p=document.createElement('p');p.textContent=line;info.append(p)}const a=document.createElement('a');a.href='sinf.html?cls='+encodeURIComponent(c);a.textContent='Sinfni ko‘rish →';card.append(h,info,a);grid.append(card)}
 }
 
-function renderOneClass() {
-  const params = new URLSearchParams(location.search);
-  const cls = params.get('cls');
-  const title = document.getElementById('classTitle');
-  const list = document.getElementById('classStudents');
-  const statsBox = document.getElementById('classStats');
-  if (!title || !cls) return;
-  const students = [];
-  const st = classStats(cls);
-  title.textContent = `${cls} sinf o'quvchilari`;
-  statsBox.innerHTML = `
-    <div class="stat-box"><h2>${st.total}</h2><p>Jami o'quvchi</p></div>
-    <div class="stat-box"><h2>${st.boys}</h2><p>O'g'il</p></div>
-    <div class="stat-box"><h2>${st.girls}</h2><p>Qiz</p></div>
-    <div class="stat-box"><h2>${st.avgScore}</h2><p>O'rtacha ball</p></div>
-  `;
-  list.innerHTML = '<tr><td colspan="8">Shaxsiy ro‘yxat himoyalangan. O‘quvchi kirish bo‘limidan foydalaning.</td></tr>' || students.map((s,i) => `
-    <tr>
-      <td>${i+1}</td>
-      <td>${s.name}</td>
-      <td>${s.gender === 'Erkak' ? '<span class="badge boy">O\'g\'il</span>' : '<span class="badge girl">Qiz</span>'}</td>
-      <td>${s.region || '—'}</td>
-      <td>${s.district || '—'}</td>
-      <td>${s.score} ball</td>
-      <td>${s.booksRead}</td>
-      <td>${s.registry ? '<span class="badge ok">Ha</span>' : '<span class="badge no">Yo\'q</span>'}</td>
-    </tr>
-  `).join('');
+function renderOneClass(){
+ const cls=new URLSearchParams(location.search).get('cls'),title=document.getElementById('classTitle'),list=document.getElementById('classStudents'),stats=document.getElementById('classStats');if(!title||!cls||!stats||!list)return;
+ const s=classStats(cls);title.textContent=cls+' sinf · '+(liveLeaders.get(cls)||'Sinf rahbari');stats.replaceChildren();
+ for(const [value,label] of [[s.total,'Jami o‘quvchi'],[s.avgScore,'O‘rtacha ball']]){const card=document.createElement('div');card.className='stat-box';const h=document.createElement('h2'),p=document.createElement('p');h.textContent=value;p.textContent=label;card.append(h,p);stats.append(card)}
+ const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=8;td.textContent='Shaxsiy ro‘yxat himoyalangan. Ustoz yoki o‘quvchi kirish bo‘limidan foydalaning.';tr.append(td);list.replaceChildren(tr);
 }
 
-function renderTeachers() {
-  const grid = document.getElementById('teacherGrid');
-  if (!grid) return;
-  grid.innerHTML = TEACHERS.map(t => `
-    <div class="teacher-card">
-      <div class="avatar">${t.name.charAt(0)}</div>
-      <h3>${t.name}</h3>
-      <div class="subject">${t.subject}</div>
-      <div class="info">
-        📚 Sinflar: ${t.classes.join(', ')}<br>
-        💼 Tajriba: ${t.experience}
-      </div>
-    </div>
-  `).join('');
+function renderTeachers(){
+ const grid=document.getElementById('teacherGrid');if(!grid)return;grid.replaceChildren();
+ const items=liveStaff||TEACHERS.map(t=>({full_name:t.name,subject:t.subject}));for(const t of items){const card=document.createElement('div');card.className='teacher-card';const avatar=document.createElement('div');avatar.className='avatar';avatar.textContent=t.full_name.charAt(0);const h=document.createElement('h3');h.textContent=t.full_name;const subject=document.createElement('div');subject.className='subject';subject.textContent=t.subject;card.append(avatar,h,subject);const leads=[...liveLeaders].filter(([c,name])=>name===t.full_name).map(([c])=>c);if(leads.length){const meta=document.createElement('p');meta.className='info';meta.textContent='Sinf rahbari: '+leads.join(', ');card.append(meta)}grid.append(card)}
+}
+async function refreshSchoolPublic(){
+ if(!['stats','classGrid','classStats','teacherGrid'].some(id=>document.getElementById(id)))return;
+ try{const {supabase}=await import(TATIL_PUBLIC_API);const [t,c,l]=await Promise.all([supabase.rpc('school_teachers_public'),supabase.rpc('school_class_points',{p_period:'all'}),supabase.rpc('school_class_leaders_public')]);if(!t.error)liveStaff=t.data;if(!c.error)liveClassRows=c.data;if(!l.error)liveLeaders=new Map(l.data.map(x=>[x.class_id,x.full_name]));renderStats();renderTeachers();renderClasses();renderOneClass();}catch{}
 }
 
 function renderKitobxonlik() {
@@ -191,6 +131,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderOneClass();
   renderTeachers();
   renderKitobxonlik();
+  refreshSchoolPublic();
 });
 // ===== YANGI: VAZIFALAR =====
 function renderTasks() {
