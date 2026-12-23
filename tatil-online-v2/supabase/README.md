@@ -36,8 +36,12 @@ A successful insert returns exactly one administrator row. Do not change an exis
 
 On 22 December 2026 the free hosted project contained 14 classes, 66 activities, 165 questions and 165 private answer keys, but zero real accounts. All 9 application tables use RLS. Hosted synthetic security/scoring smoke test rolled back its test users and submissions. Local tests cover roles, invite lifecycle, ranking, archiving and teaching workflows.
 
+## Current hosted inventory (23 December 2026)
+
+Read-only inspection found 14 classes, 273 roster entries, 66 activities, 165 questions and one profile. Roster entries are not authenticated student accounts. Do not repeat seed/import scripts or delete records to reconcile the counts. All public application tables inspected had RLS enabled; this is not a substitute for checking policies and RPC authorization.
+
 ## Privacy
-- No authentic roster has been imported. Current class labels are based on the prior project's class names only; review them before use.
+- The current hosted roster is private application data; never copy it into Git, public static assets or a public leaderboard. Review class labels and authorized access before use.
 - Each learner's name is visible to themselves and authorized staff, never displayed on a public leaderboard. Rankings require a verified active account. Actual learner rankings use randomly assigned aliases and explicit opt-in.
 - Keep old GitHub history and old deployments containing student records private/restrict access and arrange a documented cleanup before public launch. Removing it from the new tree alone cannot erase history or old deployments.
 - Only use school-approved, legally shareable books and links. Starter material is original learning content, not an official syllabus or standardized exam.

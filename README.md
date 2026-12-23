@@ -9,6 +9,13 @@
 ## O‘quv platformasi
 1–11-sinfga mos 66 faoliyat, 165 test savoli; haqiqiy Supabase hisoblari va bir martalik taklif kodlari; fanlar bo‘yicha shaxsiy rivojlanish; sinf/maktab reytingi; yozma vazifalarni baholash; sinflar monitoringi; maktab e’lonlari; tashqi dars/video havolalari; mahalliy shaxmat.
 
+## 2026-12-23: tekshirilgan holat
+
+- Vercel production hozir `main` branchidan ishlaydi; V2 branch avtomatik deploy qilinmaydi. Ikkalasini bitta release deb qabul qilmang.
+- Supabase: 14 sinf, 273 ta ro‘yxat yozuvi, 66 faoliyat, 165 test savoli va 1 profil mavjud. Ro‘yxat yozuvi faol login hisobi degani emas.
+- `tatil-online-v2/index.html` va tayyor `tatil-online/index.html` maktab nomi hamda muallif yozuvini bir xil saqlashi kerak.
+- Production almashtirishdan oldin ma’lumotlar maxfiyligi, autentifikatsiya va amaldagi funksiyalar mosligini tekshiring. Eski branch/tarixni avtomatik birlashtirmang.
+
 ## Ishga tushirishdan oldin
 1. Supabase'da email tasdiqlash va SMTP sozlang, aniq ishlab chiqarish URLini ruxsat eting. Birinchi administratorni tasdiqlangan hisobi bilan yaratish: [yo‘riqnoma](tatil-online-v2/supabase/README.md).
 2. Sinflar va original boshlang‘ich savollarni maktab mutaxassislari bilan ko‘rib chiqing.
