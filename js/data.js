@@ -34,18 +34,6 @@ const TEACHERS = [
     "experience": "Ma’lumot kiritilmagan"
   },
   {
-    "name": "ABDUG‘AFFOROVA NILUFARXON A’ZAMJON QIZI",
-    "subject": "Kimyo",
-    "classes": [],
-    "experience": "Ma’lumot kiritilmagan"
-  },
-  {
-    "name": "XOLMIRZAYEVA XOLIDA XOLBOY QIZI",
-    "subject": "Musiqa madaniyati",
-    "classes": [],
-    "experience": "Ma’lumot kiritilmagan"
-  },
-  {
     "name": "TURG‘UNPO‘LATOVA DILDORA SOLIJON QIZI",
     "subject": "Boshlang'ich ta'lim",
     "classes": [],
@@ -60,18 +48,6 @@ const TEACHERS = [
   {
     "name": "ASLONOVA MAXLIYOXON SHAVKATJON QIZI",
     "subject": "Ona tili va adabiyot (O‘zb)",
-    "classes": [],
-    "experience": "Ma’lumot kiritilmagan"
-  },
-  {
-    "name": "VOXIDOVA MATLUBA MARIBBEKOVNA",
-    "subject": "Ingliz tili",
-    "classes": [],
-    "experience": "Ma’lumot kiritilmagan"
-  },
-  {
-    "name": "ERKINJONOVA NILUFAR ANVARJON QIZI",
-    "subject": "Rus tili",
     "classes": [],
     "experience": "Ma’lumot kiritilmagan"
   },
@@ -162,12 +138,6 @@ const TEACHERS = [
   {
     "name": "AKRAMOVA MUSLIMAXON AXAD QIZI",
     "subject": "Boshlang'ich ta'lim",
-    "classes": [],
-    "experience": "Ma’lumot kiritilmagan"
-  },
-  {
-    "name": "SOLIYEVA UMIDA SODIQJON QIZI",
-    "subject": "Fizika",
     "classes": [],
     "experience": "Ma’lumot kiritilmagan"
   }
