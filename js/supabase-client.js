@@ -44,3 +44,19 @@ export async function getClasses() {
 
   return data;
 }
+
+const teacherVisits=new Map();
+export async function trackTeacherVisit(user=null){
+ try{
+  if(!user){const {data}=await supabase.auth.getSession();user=data.session?.user}
+  if(!user||user.is_anonymous)return false;
+  const day=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tashkent',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const key='teacher-visit:'+user.id+':'+day;
+  try{if(localStorage.getItem(key))return true}catch{}
+  if(teacherVisits.has(key))return teacherVisits.get(key);
+  const task=(async()=>{const {data,error}=await supabase.rpc('school_teacher_rating_activity');if(!error){try{localStorage.setItem(key,'1')}catch{}return !!data}return false})();
+  teacherVisits.set(key,task);
+  try{return await task}finally{teacherVisits.delete(key)}
+ }catch{return false}
+}
+supabase.auth.onAuthStateChange((event,session)=>{if(session?.user&&!session.user.is_anonymous)setTimeout(()=>trackTeacherVisit(session.user),0)});
