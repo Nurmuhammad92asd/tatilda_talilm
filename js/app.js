@@ -172,7 +172,7 @@ function renderKitobxonlik() {
   const tbody = document.getElementById('bookRankBody');
   if (!tbody) return;
   const arr = [...STUDENTS].filter(s=>s.booksRead>0).sort((a,b) => b.booksRead - a.booksRead).slice(0, 20);
-  tbody.innerHTML = arr.map((s,i) => `
+  tbody.innerHTML = !arr.length ? '<tr><td colspan="5">Hozircha tasdiqlangan kitobxonlik natijalari mavjud emas.</td></tr>' : arr.map((s,i) => `
     <tr>
       <td><strong>#${i+1}</strong></td>
       <td>${s.name}</td>
@@ -255,7 +255,7 @@ document.addEventListener('click', (e) => {
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(console.error);
+    navigator.serviceWorker.register(new URL('../sw.js', document.querySelector('script[src$="js/app.js"]').src).href).catch(console.error);
   });
 }
 
