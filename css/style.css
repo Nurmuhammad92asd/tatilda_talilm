@@ -899,3 +899,28 @@ table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;borde
 
 /* Mobile reading and navigation: keep all text and controls within the viewport. */
 @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.navbar nav{max-width:100%}.navbar nav a{white-space:normal;line-height:1.3}.container{min-width:0;max-width:100%}.hero-btns>a{min-height:44px;max-width:100%;white-space:normal;text-align:center}.card h3,.card p{overflow-wrap:break-word}table{max-width:100%}}
+
+/* Light mint theme — shared across the school platform. */
+:root{color-scheme:light;--ink:#173e2b;--muted:#486b58;--blue:#167044;--cyan:#35a96a;--paper:#f0faf3;--line:#cfe7d7;--shadow:0 14px 40px #28623d14}
+body{background:var(--paper);color:var(--ink)}
+.navbar{background:#e3f7e9;color:#154b2e;box-shadow:0 5px 20px #28623d12;border-bottom:1px solid #c9e7d2}
+.navbar .logo,.navbar .logo span{color:#185c38}.navbar nav a{color:#24553a}.navbar nav a:hover,.navbar nav a.active{background:#c9efd5;color:#14532d}
+.hero{background:radial-gradient(circle at 82% 20%,#c4f1cf,transparent 36%),linear-gradient(120deg,#f1fcf4,#d9f5e1 52%,#bcebc9);color:#154b2e}
+.hero:after{border-color:#5ba87530;box-shadow:0 0 0 50px #ffffff36,0 0 0 100px #ffffff26}
+.hero h1{color:#174e30}.hero p{color:#365f47}
+.btn.primary,.hero .student-login{background:#167044;color:#fff!important;box-shadow:0 8px 20px #16704430}
+.btn.primary:hover,.hero .student-login:hover{background:#125c37}
+.btn.outline{border-color:#91c8a3;background:#f4fff7;color:#185c38}.btn.outline:hover{background:#d8f5e0;color:#14532d}
+.stat-box{border-color:#d5ebdc}.stat-box h2{color:#167044}.stat-box p{color:#486b58}
+.card,.class-card,.teacher-card,.task-card,.news-card{background:#fff;border-color:#d4eadd;box-shadow:0 7px 22px #28623d0c}
+.card:hover,.class-card:hover,.teacher-card:hover{border-color:#91c8a3}.card:after{background:linear-gradient(135deg,#d6f7df,#e8f9ec)}
+.card .icon{background:linear-gradient(135deg,#d9f5e0,#eefcf1)}.card h3,.class-card h3,.teacher-card h3,.task-card h3,.news-card h3,.podium .place .name{color:#195b38}
+.card p,.class-card .meta,.teacher-card .info{color:#486b58}.class-card{border-top-color:#35a96a}.class-card .links a,.teacher-card .subject{color:#167044}
+.teacher-card .avatar{background:linear-gradient(135deg,#167044,#23874f);color:white}
+.page-header{background:linear-gradient(115deg,#ddf6e4,#bcebc9);color:#154b2e}.page-header h1{color:#154b2e}.page-header p{color:#365f47}
+table{border-color:#cfe7d7}th{background:#d4f0dc;color:#154b2e}td{border-bottom-color:#e5f1e9}tr:nth-child(even){background:#f4fbf6}tr:hover{background:#e7f8ed}
+.badge.boy{background:#e0f4e7;color:#195b38}
+.filter-bar select,.filter-bar input,.admin-form input,.admin-form select,.admin-form textarea{border-color:#b5d9c1;color:#173e2b}
+.admin-tabs button{background:#e2f5e8;color:#195b38}.admin-tabs button.active,.install-btn,.login-box button{background:#167044;color:#fff}
+footer{background:#e1f5e7;color:#365f47;border-top:1px solid #cfe7d7}footer a{color:#14532d}
+h2[style*="#1e3a8a"]{color:#195b38!important}
