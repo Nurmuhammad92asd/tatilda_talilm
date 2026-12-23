@@ -24,10 +24,11 @@ Deno.serve(async req=>{
  const {data:staff,error:staffError}=await lookup.maybeSingle();
  if(staffError||!staff||!staff.active)return respond({error:"DIRECTORY_ENTRY_REQUIRED"},400);
  const name=staff.full_name,login=staff.login,email=login+suffix;
- const words=["Maktab","Mushuk","Olma","Quyosh","Kitob","Qalam","Bog","Daraxt","Bulut","Bahor","Yoz","Kuz","Qish","Yulduz","Oy","Suv","Anor","Uzum","Gilos","Lola","Gul","Qush","Daryo","Tog","Sariq","Yashil","Kok","Oq","Binafsha","Non","Asal","Choy","Shakar","Savat","Daftar","Ilm","Bilim","Dars","Sinf","Dost","Orzu","Umid","Tabassum","Nur","Tong","Shamol","Yomgir","Buloq","Olcha","Qovun","Nok","Terak","Chinor","Zamin","Osmon","Yaylov","Koprik","Qor","Kapalak","Bulbul","Rayhon","Atlas","Ipak","Zar"];
- const bytes=crypto.getRandomValues(new Uint8Array(7));
- const pin=String(1000+((bytes[3]*256+bytes[4])%9000));
- const password=[words[bytes[0]&63],words[bytes[1]&63],words[bytes[2]&63],pin].join("-");
+ // Temporary, easy-to-type eight-character password; every account gets its own random value.
+ const randomIndex=(n:number)=>{const buf=new Uint32Array(1);const limit=Math.floor(0x100000000/n)*n;do{crypto.getRandomValues(buf)}while(buf[0]>=limit);return buf[0]%n;};
+ const consonants="bdfghjklmnprstvz",vowels="aeiou";
+ const syllable=()=>consonants[randomIndex(consonants.length)]+vowels[randomIndex(vowels.length)];
+ const password=syllable()+syllable()+String(randomIndex(10000)).padStart(4,"0");
  if(body?.action==="reset"){
   if(!staff.auth_user_id)return respond({error:"NO_ACCOUNT"},400);
   const {data:target}=await db.from("school_profiles").select("role").eq("id",staff.auth_user_id).maybeSingle();
