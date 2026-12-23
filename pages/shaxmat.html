@@ -10,75 +10,141 @@
 
 .chess-intro h2,.board-top{color:#195b38}.chess-intro p{color:#486b58}.board-card,.side-card{border-color:#cfe7d7;box-shadow:0 10px 28px #28623d12}.turn-pill{background:#d9f5e0;color:#195b38}.chessboard{border-color:#39734c}.square.light{background:#edf7dd}.square.dark{background:#83b88a}
 
-</style>
-</head>
-<body>
+
+.player-name{font-size:16px;font-weight:800;color:#195b38;overflow-wrap:anywhere}.player-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}.player-bar.active{border-left:4px solid #40a65e;padding-left:8px}.room-row{padding:10px 0;border-bottom:1px solid #dfebe2}.room-row p{margin:4px 0;overflow-wrap:anywhere}.room-row button{margin:4px 4px 0 0}.side-card input{width:100%;box-sizing:border-box;margin:8px 0;padding:11px;border:1px solid #cfe7d7;border-radius:10px;color:#163b25;background:white}.side-card button:disabled{opacity:.5;cursor:not-allowed}.square:disabled{cursor:default;opacity:1}.piece{font-size:clamp(28px,6vw,55px)}.piece.white{color:#fff;text-shadow:0 1px 2px #202020,1px 0 #202020,-1px 0 #202020,0 -1px #202020}.piece.black{color:#17251b}.chess-layout{grid-template-columns:minmax(0,620px) minmax(0,1fr)}@media(max-width:850px){.chess-layout{grid-template-columns:1fr}.piece{font-size:clamp(27px,9vw,50px)}}[hidden]{display:none!important}
+</style></head><body>
 <header class="navbar"><div class="logo">🏫 54-MAKTAB <span>TATIL ONLINE</span></div><nav><a href="../index.html">Bosh sahifa</a><a href="sinflar.html">Sinflar</a><a href="reyting.html">Reyting</a><a href="shaxmat.html" class="active">♟ Shaxmat</a></nav></header>
-<section class="page-header"><h1>♟ Shaxmat maydoni</h1><p>Strategik fikrlang, raqibingizni hurmat qiling va har bir yurishda yangi imkoniyat yarating.</p></section>
+<section class="page-header"><h1>♟ Jonli shaxmat</h1><p>Ikki o‘yinchi, bitta taxta — qolganlar jonli tomoshabin!</p></section>
 <main class="chess-wrap">
-<div class="chess-intro"><div><h2>O‘yin boshlansin!</h2><p>Bir qurilmada ikki kishi o‘ynashi yoki Lichess orqali do‘stingiz bilan onlayn partiya boshlashingiz mumkin.</p></div><a class="btn primary" href="https://lichess.org/" target="_blank" rel="noopener">🌐 Onlayn raqib topish</a></div>
-<div class="chess-layout">
-<section class="board-card">
-<div class="board-top"><span>OQ ♔ <span style="color:#9aa7bf">vs</span> QORA ♚</span><span class="turn-pill" id="turnLabel">Oq yuradi</span></div>
+<div class="chess-intro"><div><h2>54-maktab shaxmat maydoni</h2><p id="connection" role="status">Ulanmoqda…</p></div><a class="btn primary" href="shaxmat.html">Barcha partiyalar</a></div>
+<div class="chess-layout"><section class="board-card">
+<div class="player-bar" id="topPlayer"><span class="player-name" id="topName">♚ Qora — kutilmoqda</span></div>
 <div class="chessboard" id="board" aria-label="Shaxmat taxtasi"></div>
-<div class="promotion" id="promotion"><button data-piece="q">♕</button><button data-piece="r">♖</button><button data-piece="b">♗</button><button data-piece="n">♘</button></div>
-<div class="board-controls"><button class="primary-action" id="newGame">↻ Yangi o‘yin</button><button id="undoMove">↶ Yurishni qaytarish</button><button id="flipBoard">⇅ Taxtani aylantirish</button><button id="copyPgn">PGN nusxalash</button><button id="sharePosition">Tomosha havolasi</button></div>
-<p class="hint">Bu taxta ikki o‘yinchi bir qurilmada navbatma-navbat o‘ynashi uchun. Yurishlar shaxmat qoidalari asosida tekshiriladi.</p>
-</section>
+<div class="player-bar" id="bottomPlayer"><span class="player-name" id="bottomName">♔ Oq — kutilmoqda</span><span class="turn-pill" id="turnLabel">Oq yuradi</span></div>
+<div class="promotion" id="promotion"><button data-piece="q">♛</button><button data-piece="r">♜</button><button data-piece="b">♝</button><button data-piece="n">♞</button></div>
+<div class="board-controls"><button id="flipBoard">⇅ Taxtani aylantirish</button><button class="primary-action" id="share" hidden>👁 Tomosha havolasi</button><button id="copyPgn">PGN nusxalash</button></div>
+<p class="hint" id="boardHint">Partiya oching yoki mavjud partiyani tanlang.</p></section>
 <aside>
-<div class="side-card"><h3>♟ Partiya holati</h3><div class="status-text" id="gameStatus">Oq donalar yurishni boshlaydi.</div><div class="move-list" id="moveList">Hozircha yurishlar yo‘q.</div></div>
-<div class="side-card"><h3>👀 Jonli partiyani tomosha qilish</h3><p class="hint">Lichess’da boshlangan partiya havolasini kiriting. Tomoshabinlar ushbu sahifaga o‘sha havola bilan kirib, partiyani jonli kuzatishi mumkin.</p><div class="share-row"><input id="gameUrl" placeholder="https://lichess.org/partiyaID"><button class="primary-action" id="loadGame">Ko‘rsatish</button></div><div id="liveArea" style="margin-top:12px"></div></div>
-<div class="side-card"><h3>📺 Lichess TV — jonli shaxmat</h3><p class="hint">Hozir dunyo bo‘ylab o‘ynalayotgan partiyalarni tomosha qiling.</p><iframe class="live-frame" src="https://lichess.org/tv/frame?theme=blue&bg=light" allowtransparency="true" frameborder="0" title="Lichess TV jonli shaxmat"></iframe></div>
-</aside>
-</div>
-</main>
+<div class="side-card"><h3 id="formTitle">Yangi partiya</h3><form id="nameForm"><label for="playerName">Ism familiyangiz</label><input id="playerName" required maxlength="80" placeholder="Masalan: Ali Valiyev" autocomplete="name"><p class="hint">Ism-familiyangiz partiya tomoshabinlariga ko‘rinadi.</p><button class="primary-action" id="seatButton">♔ Oq bo‘lib partiya ochish</button></form><p role="status" id="actionMessage" class="hint"></p></div>
+<div class="side-card"><h3>Partiya holati</h3><div class="status-text" id="gameStatus" role="status">Partiyani tanlang.</div><div class="move-list" id="moveList">Hozircha yurishlar yo‘q.</div></div>
+<div class="side-card"><h3>👀 So‘nggi partiyalar</h3><div id="rooms">Yuklanmoqda…</div></div>
+</aside></div></main>
 <footer><p>© 2026 · 54-sonli umumiy o‘rta ta’lim maktabi · Tatil Online</p></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
-<script>
-(function(){
- const game=new Chess(),board=document.getElementById('board'),turnLabel=document.getElementById('turnLabel'),status=document.getElementById('gameStatus'),moves=document.getElementById('moveList');
- const glyph={wp:'♙',wn:'♘',wb:'♗',wr:'♖',wq:'♕',wk:'♔',bp:'♟',bn:'♞',bb:'♝',br:'♜',bq:'♛',bk:'♚'};
- let selected=null,targets=[],flipped=false,pendingPromotion=null;
- const files=['a','b','c','d','e','f','g','h'];
- function render(){
-  board.innerHTML='';
-  for(let row=0;row<8;row++)for(let col=0;col<8;col++){
-   const r=flipped?7-row:row,c=flipped?7-col:col,sq=files[c]+(8-r),piece=game.get(sq);
-   const cell=document.createElement('button');cell.type='button';cell.className='square '+((r+c)%2?'dark':'light');
-   if(selected===sq)cell.classList.add('selected');
-   if(targets.includes(sq))cell.classList.add(piece?'capture':'legal');
-   cell.setAttribute('aria-label',sq);
-   if(piece){const span=document.createElement('span');span.className='piece';span.textContent=glyph[piece.color+piece.type];cell.appendChild(span)}
-   cell.addEventListener('click',()=>tap(sq));board.appendChild(cell);
-  }
-  turnLabel.textContent=game.turn()==='w'?'Oq yuradi':'Qora yuradi';
-  status.textContent=game.in_checkmate()?'Mot! '+(game.turn()==='w'?'Qora':'Oq')+' g‘alaba qozondi.':game.in_draw()?'Durrang!':game.in_check()?'Shohga shoh!':game.turn()==='w'?'Oq donalar navbatida.':'Qora donalar navbatida.';
-  const hist=game.history();moves.innerHTML=hist.length?hist.reduce((out,m,i)=>{if(i%2===0)out+='<span>'+(Math.floor(i/2)+1)+'. '+m+'</span>';else out+='<span>'+m+'</span>';return out},''):'Hozircha yurishlar yo‘q.';
-  document.getElementById('promotion').classList.toggle('show',!!pendingPromotion);
+<script type="module">
+import {supabase,guestLogin} from '../js/supabase-client.js';
+const $=id=>document.getElementById(id), game=new Chess();
+const glyph={wp:'♙',wn:'♘',wb:'♗',wr:'♖',wq:'♕',wk:'♔',bp:'♟',bn:'♞',bb:'♝',br:'♜',bq:'♛',bk:'♚'};
+const files='abcdefgh', params=new URLSearchParams(location.search);
+const validId=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const roomId=validId.test(params.get('room')||'')?params.get('room'):null, watch=params.get('watch')==='1';
+const publicCols='id,white_name,black_name,moves,updated_at';
+let uid=null, room=null, role=null, selected=null, targets=[], flipped=false, pending=null, busy=false, loading=false, invalid=false, signature='', channelReady=false;
+function url(id, spectator=false){const u=new URL(location.href);u.search='';u.searchParams.set('room',id);if(spectator)u.searchParams.set('watch','1');return u.toString()}
+function ownTurn(){return !!(room&&room.black_name&&role&&!watch&&!busy&&!invalid&&game.turn()===role&&!game.game_over())}
+function render(){
+ const top=flipped?'w':'b',bottom=flipped?'b':'w';
+ const name=c=>c==='w'?'♔ '+(room?.white_name||'Oq — kutilmoqda'):'♚ '+(room?.black_name||'Qora — kutilmoqda');
+ $('topName').textContent=name(top);$('bottomName').textContent=name(bottom);
+ $('topPlayer').classList.toggle('active',game.turn()===top);$('bottomPlayer').classList.toggle('active',game.turn()===bottom);
+ $('board').replaceChildren();
+ for(let row=0;row<8;row++)for(let col=0;col<8;col++){
+   const r=flipped?7-row:row,c=flipped?7-col:col,sq=files[c]+(8-r),piece=game.get(sq),cell=document.createElement('button');
+   cell.type='button';cell.className='square '+((r+c)%2?'dark':'light');cell.disabled=!ownTurn();cell.setAttribute('aria-label',sq);
+   if(selected===sq)cell.classList.add('selected');if(targets.includes(sq))cell.classList.add(piece?'capture':'legal');
+   if(piece){const span=document.createElement('span');span.className='piece '+(piece.color==='w'?'white':'black');span.textContent=glyph[piece.color+piece.type];cell.append(span)}
+   cell.onclick=()=>tap(sq);$('board').append(cell);
  }
- function tap(sq){
-  if(game.game_over()||pendingPromotion)return;
-  const piece=game.get(sq);
-  if(selected&&targets.includes(sq)){
-   const moving=game.get(selected);
-   if(moving&&moving.type==='p'&&(sq.endsWith('8')||sq.endsWith('1'))){pendingPromotion={from:selected,to:sq};return render()}
-   const result=game.move({from:selected,to:sq,promotion:'q'});selected=null;targets=[];if(result)render();return;
-  }
-  if(piece&&piece.color===game.turn()){selected=sq;targets=game.moves({square:sq,verbose:true}).map(m=>m.to)}else{selected=null;targets=[]}
-  render();
+ $('promotion').classList.toggle('show',!!pending&&ownTurn());
+ $('turnLabel').textContent=game.turn()==='w'?'Oq yuradi':'Qora yuradi';
+ $('gameStatus').textContent=invalid?'Partiya tarixida xato bor.':!room?'Partiyani tanlang.':!room.black_name?'Qora o‘yinchi kutilmoqda…':game.in_checkmate()?'Mot! '+(game.turn()==='w'?room.black_name:room.white_name)+' g‘olib!':game.in_draw()?'Durrang!':game.in_check()?'Shoh!':(game.turn()==='w'?room.white_name:room.black_name)+' yurishi kerak.';
+ $('moveList').textContent=game.history().map((m,i)=>(i%2===0?(Math.floor(i/2)+1)+'. ':'')+m).join(' ')||'Hozircha yurishlar yo‘q.';
+ $('boardHint').textContent=!room?'Partiya oching yoki mavjud partiyani tanlang.':watch||(!role&&room.black_name)?'Tomoshabin rejimi — yurishlarni faqat o‘yinchilar bajaradi.':role?(role==='w'?'Siz oq donalardasiz.':'Siz qora donalardasiz.')+' '+(ownTurn()?'Sizning navbatingiz!':''):'Qora tarafga qo‘shiling yoki tomosha qiling.';
+ $('share').hidden=!room;$('nameForm').hidden=!!roomId&&(watch||!!role||!room||!!room.black_name);
+ $('formTitle').textContent=!roomId?'Yangi partiya':watch?'Tomoshabin':role?'Siz o‘yinchisiz':room?.black_name?'Partiya band':'Qora tarafga qo‘shiling';
+ $('seatButton').textContent=roomId?'♚ Qora bo‘lib qo‘shilish':'♔ Oq bo‘lib partiya ochish';$('seatButton').disabled=busy;
+}
+function tap(sq){
+ if(!ownTurn()||pending)return;const p=game.get(sq);
+ if(selected&&targets.includes(sq)){
+ const moving=game.get(selected),move={from:selected,to:sq};
+ if(moving.type==='p'&&/[18]$/.test(sq)){pending=move;render();return}submitMove(move);return;
  }
- document.querySelectorAll('#promotion button').forEach(b=>b.addEventListener('click',()=>{if(!pendingPromotion)return;game.move({from:pendingPromotion.from,to:pendingPromotion.to,promotion:b.dataset.piece});pendingPromotion=null;selected=null;targets=[];render()}));
- document.getElementById('newGame').onclick=()=>{game.reset();selected=null;targets=[];pendingPromotion=null;render()};
- document.getElementById('undoMove').onclick=()=>{game.undo();selected=null;targets=[];pendingPromotion=null;render()};
- document.getElementById('flipBoard').onclick=()=>{flipped=!flipped;render()};
- document.getElementById('copyPgn').onclick=async()=>{try{await navigator.clipboard.writeText(game.pgn());status.textContent='Partiya PGN nusxalandi.'}catch(e){status.textContent='Nusxalash uchun brauzer ruxsati kerak.'}};
- document.getElementById('sharePosition').onclick=async()=>{const url=new URL(location.href);url.searchParams.set('fen',game.fen());url.searchParams.set('watch','1');try{await navigator.clipboard.writeText(url.toString());status.textContent='Joriy pozitsiya havolasi nusxalandi. Bu jonli emas, ayni holat nusxasi.'}catch(e){status.textContent=url.toString()}};
- const params=new URLSearchParams(location.search);if(params.get('fen')){try{game.load(params.get('fen'));if(params.get('watch')==='1'){document.getElementById('newGame').disabled=true;document.getElementById('undoMove').disabled=true;status.textContent='Tomosha rejimi: bu havolada saqlangan pozitsiya ko‘rsatilmoqda.'}}catch(e){}}
- const gameParam=params.get('game');if(gameParam){document.getElementById('gameUrl').value='https://lichess.org/'+gameParam;loadLichess(gameParam)}
- function loadLichessFromInput(){const raw=document.getElementById('gameUrl').value.trim();const m=raw.match(/lichess\.org\/(?:embed\/game\/)?([A-Za-z0-9]{8})/);if(!m){document.getElementById('liveArea').innerHTML='<p class="hint">Lichess partiya havolasini to‘g‘ri kiriting.</p>';return}loadLichess(m[1]);const u=new URL(location.href);u.searchParams.set('game',m[1]);history.replaceState({},'',u)}
- function loadLichess(id){document.getElementById('liveArea').innerHTML='<iframe class="live-frame" src="https://lichess.org/embed/game/'+id+'?theme=blue&bg=light" allowtransparency="true" frameborder="0" title="Jonli Lichess partiyasi"></iframe><p class="hint">Ushbu sahifa havolasini ulashing — boshqalar ham partiyani tomosha qiladi.</p>'}
- document.getElementById('loadGame').onclick=loadLichessFromInput;
- render();
-})();
-</script>
-</body></html>
+ selected=p&&p.color===role?sq:null;targets=selected?game.moves({square:selected,verbose:true}).map(m=>m.to):[];render();
+}
+async function submitMove(move){
+ if(!ownTurn())return;
+ const probe=new Chess();for(const m of room.moves){if(!probe.move({from:m.slice(0,2),to:m.slice(2,4),promotion:m[4]||'q'}))return}
+ if(!probe.move({...move,promotion:move.promotion||'q'}))return;
+ const uci=move.from+move.to+(move.promotion||'');
+ const old=room.moves.slice();
+ busy=true;pending=null;selected=null;targets=[];render();
+ try{
+ const {data,error}=await supabase.from('school_chess_games').update({moves:[...old,uci]}).eq('id',roomId).eq('moves', '{'+old.join(',')+'}').select('id').maybeSingle();
+ if(error||!data)throw error||new Error('Partiya yangilandi, qayta urinib ko‘ring.');
+ $('actionMessage').textContent='';
+ }catch(e){$('actionMessage').textContent='Yurish yuborilmadi. '+(e.message||'Qayta urinib ko‘ring.')}
+ finally{busy=false;await refreshRoom();render()}
+}
+document.querySelectorAll('#promotion button').forEach(b=>b.onclick=()=>{if(pending)submitMove({...pending,promotion:b.dataset.piece})});
+$('flipBoard').onclick=()=>{flipped=!flipped;render()};
+async function copy(value){try{await navigator.clipboard.writeText(value);$('actionMessage').textContent='Nusxalandi!'}catch{prompt('Havolani yoki matnni nusxalang:',value)}}
+$('share').onclick=()=>room&&copy(url(room.id,true));$('copyPgn').onclick=()=>copy(game.pgn());
+async function refreshRoom(){
+ if(!roomId||loading)return;loading=true;
+ try{
+ const cols=publicCols+(uid?',white_id,black_id':'');
+ const {data,error}=await supabase.from('school_chess_games').select(cols).eq('id',roomId).maybeSingle();
+ if(error)throw error;if(!data){$('connection').textContent='Partiya topilmadi.';return}
+ const nextRole=data.white_id&&data.white_id===uid?'w':data.black_id&&data.black_id===uid?'b':null;
+ const sig=JSON.stringify([data.white_name,data.black_name,data.moves,nextRole]);
+ if(nextRole!==role&&nextRole==='b')flipped=true;
+ role=nextRole;room=data;
+ if(sig!==signature){signature=sig;game.reset();invalid=false;for(const m of data.moves){if(!game.move({from:m.slice(0,2),to:m.slice(2,4),promotion:m[4]||'q'})){invalid=true;break}}selected=null;targets=[];pending=null;render()}
+ $('connection').textContent=channelReady?'🟢 Jonli ulangan':'🟢 Partiya sinxronlanmoqda';
+ }catch(e){$('connection').textContent='Ulanish uzildi. Qayta ulanmoqda…'}
+ finally{loading=false}
+}
+async function refreshRooms(){
+ const {data,error}=await supabase.from('school_chess_games').select(publicCols).order('updated_at',{ascending:false}).limit(15);
+ if(error){$('rooms').textContent='Partiyalarni yuklab bo‘lmadi.';return}
+ $('rooms').replaceChildren();
+ if(!data.length){$('rooms').textContent='Hozircha partiyalar yo‘q.';return}
+ for(const g of data){
+ const item=document.createElement('div');item.className='room-row';
+ const line=document.createElement('p');line.textContent=g.white_name+' — '+(g.black_name||'Raqib kutilmoqda');item.append(line);
+ const detail=document.createElement('p');detail.className='hint';detail.textContent=g.moves.length+' yurish';item.append(detail);
+ const join=document.createElement('button');join.textContent=g.black_name?'Partiyani ochish':'O‘ynash';join.onclick=()=>location.href=url(g.id);item.append(join);
+ const view=document.createElement('button');view.textContent='Tomosha';view.onclick=()=>location.href=url(g.id,true);item.append(view);$('rooms').append(item)
+ }
+}
+$('nameForm').onsubmit=async e=>{
+ e.preventDefault();if(busy||watch)return;
+ const name=$('playerName').value.trim().replace(/\s+/g,' ');
+ if(name.split(' ').length<2||name.length>80){$('actionMessage').textContent='Ism va familiya kiriting.';return}
+ busy=true;render();$('actionMessage').textContent='Ulanmoqda…';
+ try{
+ uid=(await guestLogin()).id;
+ if(!roomId){
+ const {data,error}=await supabase.from('school_chess_games').insert({white_name:name}).select('id').single();
+ if(error)throw error;location.href=url(data.id);
+ }else{
+ const {data,error}=await supabase.from('school_chess_games').update({black_id:uid,black_name:name}).eq('id',roomId).is('black_id',null).select('id').maybeSingle();
+ if(error||!data)throw error||new Error('Qora taraf band.');$('actionMessage').textContent='Partiyaga qo‘shildingiz!';location.href=url(roomId);
+ }
+ }catch(e){$('actionMessage').textContent='Amal bajarilmadi: '+(e.message||'Qayta urinib ko‘ring.')}
+ finally{busy=false;await refreshRoom();render()}
+};
+async function init(){
+ const {data}=await supabase.auth.getSession();uid=data.session?.user?.id||null;
+ render();await Promise.all([refreshRooms(),refreshRoom()]);
+ if(!roomId)$('connection').textContent='🟢 Partiyalar maydoni';
+ if(roomId){
+  supabase.channel('chess-'+roomId).on('postgres_changes',{event:'UPDATE',schema:'public',table:'school_chess_games',filter:'id=eq.'+roomId},()=>refreshRoom()).subscribe(s=>{channelReady=s==='SUBSCRIBED';refreshRoom()});
+  setInterval(()=>{if(!document.hidden)refreshRoom()},4000);
+ }
+ setInterval(()=>{if(!document.hidden)refreshRooms()},12000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshRoom();refreshRooms()}});
+}
+render();init().catch(()=>{$('connection').textContent='Ulanishda xato. Sahifani yangilang.'});
+</script></body></html>
