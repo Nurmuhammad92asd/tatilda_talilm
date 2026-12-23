@@ -1,0 +1,56 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "sh scripts/prepare-site.sh",
+  "installCommand": "echo 'Static HTML site; no dependencies to install'",
+  "outputDirectory": "public",
+  "headers": [
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/pages/(kirish|admin-ball).html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/admin.html",
+      "destination": "/pages/admin-ball.html",
+      "permanent": false
+    },
+    {
+      "source": "/kirish.html",
+      "destination": "/pages/kirish.html",
+      "permanent": false
+    },
+    {
+      "source": "/oquvchi.html",
+      "destination": "/pages/kirish.html",
+      "permanent": false
+    }
+  ]
+}

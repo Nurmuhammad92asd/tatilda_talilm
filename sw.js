@@ -1,5 +1,9 @@
-const CACHE_NAME='tatil-online-root-v2';
-const ASSETS=['./','./index.html','./css/style.css','./js/data.js','./js/app.js','./pages/sinflar.html','./pages/sinf.html','./pages/oqituvchilar.html','./pages/reyting.html','./pages/kitobxonlik.html','./pages/shaxmat.html'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(ASSETS)).catch(console.error));self.skipWaiting()});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE_NAME).map(k=>caches.delete(k)))));self.clients.claim()});
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(resp=>resp||fetch(e.request).then(res=>{if(res.ok)caches.open(CACHE_NAME).then(c=>c.put(e.request,res.clone()));return res}).catch(()=>caches.match('./index.html'))))});
+// Retire the legacy cache-first worker so old login pages and private data are not retained.
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', event => event.waitUntil((async () => {
+  for (const name of await caches.keys()) {
+    if (/tatil|talilm|school/i.test(name)) await caches.delete(name);
+  }
+  await self.clients.claim();
+  await self.registration.unregister();
+})()));

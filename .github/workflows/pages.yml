@@ -25,13 +25,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Prepare website
-        run: |
-          mkdir -p public
-          cp index.html public/
-          cp -r css js pages public/
-          cp sw.js public/
-          touch public/.nojekyll
-          find public -type f -iname '*.csv' -delete
+        run: sh scripts/prepare-site.sh
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
